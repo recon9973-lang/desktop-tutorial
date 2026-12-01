@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-01T03:01:22.790Z",
-  "run_id": "41267387612",
+  "generated_at": "2026-12-01T12:51:38.362Z",
+  "run_id": "46650121802",
   "engines": [
     "perplexity",
     "openai",
@@ -29,25 +29,25 @@
           "perplexity": "error",
           "openai": "none",
           "claude": "none",
-          "gemini": "none"
+          "gemini": "mentioned"
         },
         "1": {
           "perplexity": "none",
           "openai": "none",
-          "gemini": "none",
+          "gemini": "mentioned",
           "claude": "none"
         },
         "2": {
           "perplexity": "none",
           "openai": "none",
-          "claude": "none",
-          "gemini": "none"
+          "gemini": "mentioned",
+          "claude": "none"
         },
         "3": {
-          "perplexity": "mentioned",
-          "openai": "none",
-          "gemini": "none",
-          "claude": "none"
+          "perplexity": "none",
+          "openai": "cited",
+          "claude": "none",
+          "gemini": "none"
         },
         "4": {
           "perplexity": "cited",
@@ -58,14 +58,14 @@
       },
       "summary": {
         "total_cells": 19,
-        "exposed": 5,
+        "exposed": 8,
         "disc_cells": 15,
-        "disc_exposed": 1,
+        "disc_exposed": 4,
         "errors": 1,
-        "tot_pct": 26,
-        "disc_pct": 7,
+        "tot_pct": 42,
+        "disc_pct": 27,
         "sov_pct": 100,
-        "sov_self": 5,
+        "sov_self": 8,
         "sov_comp": 0,
         "sov_breakdown": {}
       }
@@ -84,8 +84,8 @@
         "0": {
           "perplexity": "none",
           "openai": "none",
-          "claude": "none",
-          "gemini": "error"
+          "gemini": "none",
+          "claude": "none"
         },
         "1": {
           "perplexity": "none",
@@ -96,32 +96,32 @@
         "2": {
           "perplexity": "none",
           "openai": "none",
-          "gemini": "error",
+          "gemini": "none",
           "claude": "none"
         },
         "3": {
           "perplexity": "none",
           "openai": "none",
           "claude": "none",
-          "gemini": "error"
+          "gemini": "none"
         },
         "4": {
           "openai": "mentioned",
           "perplexity": "mentioned",
-          "claude": "mentioned",
-          "gemini": "error"
+          "gemini": "mentioned",
+          "claude": "mentioned"
         }
       },
       "summary": {
-        "total_cells": 16,
-        "exposed": 3,
-        "disc_cells": 13,
+        "total_cells": 20,
+        "exposed": 4,
+        "disc_cells": 16,
         "disc_exposed": 0,
-        "errors": 4,
-        "tot_pct": 19,
+        "errors": 0,
+        "tot_pct": 20,
         "disc_pct": 0,
         "sov_pct": 100,
-        "sov_self": 3,
+        "sov_self": 4,
         "sov_comp": 0,
         "sov_breakdown": {}
       }
