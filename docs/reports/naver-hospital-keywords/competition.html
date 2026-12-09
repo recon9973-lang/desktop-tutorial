@@ -1,0 +1,1652 @@
+<title>병원 마케팅 경쟁 압력 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#f7f8f6; --surface:#ffffff; --surface-2:#eef1ed; --sunken:#e9ede9;
+  --ink:#151a18; --ink-2:#414a47; --ink-3:#6d7a75;
+  --rule:#dfe4df; --rule-strong:#c3ccc6;
+  --accent:#0f5f52; --accent-soft:#e0efe9;
+  --red:#a8332f; --blue:#256abf; --aqua:#1baf7a; --grey:#8d9c96;
+  --red-soft:#fbeeec; --blue-soft:#eaf1fa; --aqua-soft:#e4f4ee; --grey-soft:#eff2f0;
+  --shadow:0 1px 2px rgba(20,30,26,.05),0 8px 24px -16px rgba(20,30,26,.25);
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;
+  --ground:#121513; --surface:#1a1e1c; --surface-2:#232825; --sunken:#171b19;
+  --ink:#eef2ef; --ink-2:#b9c2be; --ink-3:#8b958f;
+  --rule:#2c322e; --rule-strong:#3d443f;
+  --accent:#5cc0a8; --accent-soft:#17332c;
+  --red:#e88b87; --blue:#6da7ec; --aqua:#49c79a; --grey:#7d8a84;
+  --red-soft:#2e1a19; --blue-soft:#17253a; --aqua-soft:#15302a; --grey-soft:#202523;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#121513; --surface:#1a1e1c; --surface-2:#232825; --sunken:#171b19;
+  --ink:#eef2ef; --ink-2:#b9c2be; --ink-3:#8b958f;
+  --rule:#2c322e; --rule-strong:#3d443f;
+  --accent:#5cc0a8; --accent-soft:#17332c;
+  --red:#e88b87; --blue:#6da7ec; --aqua:#49c79a; --grey:#7d8a84;
+  --red-soft:#2e1a19; --blue-soft:#17253a; --aqua-soft:#15302a; --grey-soft:#202523;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 90px}
+.col{max-width:720px}
+h1,h2,h3{font-family:"Gowun Batang",Batang,serif;font-weight:700;text-wrap:balance;line-height:1.3;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{padding:62px 0 34px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500}
+h1{font-size:clamp(32px,5vw,52px);margin:14px 0 0;letter-spacing:-.01em}
+.standfirst{max-width:650px;margin:20px 0 0;font-size:17.5px;color:var(--ink-2)}
+section{padding-top:58px}
+h2{font-size:clamp(23px,3vw,31px);margin-top:10px}
+h3{font-size:18px;margin:34px 0 10px}
+p{margin:15px 0}
+.lede{font-size:17px;color:var(--ink-2)}
+.warn{border-left:3px solid var(--red);background:var(--red-soft);
+  padding:18px 22px;border-radius:0 3px 3px 0;margin:24px 0;font-size:15px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:18px 22px;border-radius:0 3px 3px 0;margin:24px 0;font-size:15px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:24px;box-shadow:var(--shadow)}
+.scroll{overflow-x:auto}
+figure{margin:32px 0 0}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:12px;line-height:1.6}
+.fig-title{font-weight:600;font-size:15px;color:var(--ink);margin-bottom:2px;display:block}
+
+/* 있는 것 / 없는 것 */
+.have{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:26px}
+.have>div{background:var(--surface);padding:22px}
+.have h3{margin:0 0 12px;font-size:16px}
+.have ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+.have li{margin:7px 0}
+.have .no h3{color:var(--red)}
+@media(max-width:620px){.have{grid-template-columns:1fr}}
+
+/* 4분면 */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;
+  padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.ctrl-lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+.ctrl button{font-family:inherit;font-size:13.5px;font-weight:500;padding:4px 11px;
+  border-radius:2px;border:1px solid var(--rule-strong);background:var(--surface);
+  color:var(--ink-2);cursor:pointer;line-height:1.5}
+.ctrl button:hover{border-color:var(--accent);color:var(--ink)}
+.ctrl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
+  color:var(--ground);font-weight:600}
+.ctrl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#quad svg{display:block;width:100%;height:auto;min-width:620px}
+#quad{overflow-x:auto}
+.qlegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:15px;padding-top:14px;
+  border-top:1px solid var(--rule);font-size:13.5px}
+.qlegend span{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
+.qlegend i{width:11px;height:11px;border-radius:50%;flex:none}
+
+/* 랭킹 카드 */
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
+.rank{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:20px;box-shadow:var(--shadow)}
+.rank h3{margin:0;font-size:17px;display:flex;align-items:center;gap:9px}
+.rank h3 i{width:11px;height:11px;border-radius:50%;flex:none}
+.rank .sub{font-size:12.5px;color:var(--ink-3);margin:5px 0 14px;line-height:1.5}
+.rank ol{margin:0;padding-left:20px;font-size:14px}
+.rank li{margin:6px 0;color:var(--ink-2)}
+.rank b{color:var(--ink);font-weight:600}
+.rank .n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:13px}
+.up{color:var(--blue)} .dn{color:var(--red)}
+
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:500;
+  border-bottom:1px solid var(--rule-strong);background:var(--surface)}
+tbody tr:hover{background:var(--sunken)}
+td.n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;
+  padding:2px 7px;border-radius:2px}
+.bar-wrap{display:flex;align-items:center;gap:10px}
+.bar-track{flex:1;height:18px;background:var(--sunken);border-radius:2px;min-width:90px}
+.bar-fill{height:100%;border-radius:2px;background:var(--accent)}
+
+#tip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:var(--ground);
+  padding:8px 11px;border-radius:3px;font-size:12.5px;line-height:1.55;
+  font-family:"IBM Plex Mono",monospace;white-space:nowrap;opacity:0;transition:opacity .1s;
+  box-shadow:0 6px 20px -8px rgba(0,0,0,.5)}
+#tip.on{opacity:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:24px 0 0}
+.steps li{counter-increment:s;position:relative;padding:18px 20px 18px 60px;
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:28px;height:28px;
+  border-radius:50%;background:var(--accent);color:var(--ground);display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500}
+.steps b{display:block;font-size:15.5px;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--ink-2)}
+footer{margin-top:66px;padding-top:24px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--ink-3)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">네이버 데이터랩 36개월 · 수요 구조 분석</div>
+  <h1>병원 마케팅 경쟁 압력 지도</h1>
+  <p class="standfirst">「어디가 경쟁이 센가」에 답하려면 수요만으로는 부족하다.
+    그래도 수요 구조만으로 읽어낼 수 있는 것이 있다 — <b>큰데 줄어드는 시장</b>은
+    남의 몫을 뺏어야만 성장할 수 있고, 그곳이 가장 비싸다.</p>
+</header>
+
+<section class="col" id="premise">
+  <div class="eyebrow">먼저 전제</div>
+  <h2>이 지도가 재는 것과 재지 못하는 것</h2>
+  <div class="warn"><strong>경쟁도 = 수요 ÷ 공급.</strong> 이 분석에는 <b>공급 데이터가 없다.</b>
+    병원 수·광고 입찰가·콘텐츠 포화도를 구하지 못했다. 따라서 아래는
+    <b>수요 구조로 추론한 경쟁 압력 대리지표</b>이지 측정된 경쟁도가 아니다.
+    두 칸의 「압력」이 같아 보여도 한쪽에 병원이 3배 많으면 실제 경쟁은 전혀 다르다.</div>
+  <div class="have">
+    <div><h3>있는 것 — 수요 쪽</h3>
+      <ul>
+        <li><b>수요 규모</b> 36개월 평균 상대지수</li>
+        <li><b>수요 방향</b> 3년 변화율</li>
+        <li><b>수요 안정성</b> 변동계수(CV)</li>
+        <li><b>수요 집중도</b> 진료과별 도시 쏠림(HHI)</li>
+        <li><b>계절 진폭</b> 월별 지수</li>
+      </ul></div>
+    <div class="no"><h3>없는 것 — 공급 쪽</h3>
+      <ul>
+        <li><b>병원 수</b> 심평원 진료과목별 기관 수</li>
+        <li><b>광고 입찰가</b> 검색광고 CPC·경쟁정도</li>
+        <li><b>콘텐츠 포화도</b> 블로그·카페 문서 수</li>
+        <li><b>플레이스 밀집도</b> 반경 내 등록 업체 수</li>
+        <li><b>절대 검색량</b> 월간검색수(회)</li>
+      </ul></div>
+  </div>
+  <p class="lede">그래서 이 문서는 두 가지를 한다. 먼저 <b>수요 구조로 읽히는 압력 지형</b>을 그리고,
+    마지막에 <b>진짜 경쟁도를 재려면 무엇을 어떻게 붙여야 하는지</b> 계산식까지 설계해 둔다.</p>
+  <div class="note"><strong>범위도 「전지역」이 아니다.</strong> 수집된 것은
+    7대 특·광역시 × 7개 진료과 49칸과 중소도시·상권 11개뿐이다. 전국 229개 시군구가 아니고,
+    47개 진료과목 전체도 아니다. 데이터랩 수집 도구가 이 작업 환경에서 빠져 범위를 넓히지 못했다.</div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">압력 지형</div>
+    <h2>규모 × 방향, 네 개의 땅</h2>
+    <p class="lede">가로축은 수요 규모(로그 눈금), 세로축은 3년 변화율이다.
+      세로 점선은 49칸의 <b>규모 중앙값</b>, 가로 점선은 <b>성장 0%</b>.
+      오른쪽 아래 — <b>크지만 줄어드는 칸</b>이 구조적으로 가장 비싼 자리다.</p>
+  </div>
+  <figure>
+    <div class="panel">
+      <div class="ctrl" id="quad-ctrl">
+        <span class="ctrl-lab">진료과</span><span id="qc-dept"></span>
+      </div>
+      <div id="quad"></div>
+      <div class="qlegend" id="quad-legend"></div>
+    </div>
+    <figcaption><span class="fig-title">그림 1 · 수요 규모 × 3년 변화율 4분면</span>
+      점 하나가 「지역명+진료과」 키워드 하나다. 색은 사분면을 되짚어 주는 것이지 색만으로
+      구분하게 하지 않는다 — 위치가 이미 같은 정보를 담고 있다. 가로축이 로그 눈금인 것은
+      최소 11.6과 최대 233.8이 20배 차이라 선형으로는 작은 칸이 뭉개지기 때문이다.</figcaption>
+  </figure>
+  <div class="col">
+    <div class="note"><strong>「레드오션」은 별칭이지 측정값이 아니다.</strong>
+      큰 시장은 광고주가 몰린다는 것이 일반적 경험이고, 수요가 줄면 남의 몫을 뺏어야만
+      성장할 수 있어 경쟁이 격해진다 — 이 두 가정 위에 붙인 이름이다. 공급을 재면 바뀔 수 있다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">사분면별</div>
+    <h2>어디가 비싸고 어디가 비어 있나</h2>
+  </div>
+  <div class="ranks" id="rank-cards"></div>
+  <div class="col">
+    <p>가장 비싼 자리 상위를 <b>상권 키워드가 차지한다</b> — 서면피부과(219.4, −9.3%),
+      강남피부과(215.2, −18.6%), 부평치과(106.5, −25.3%). 규모가 광역시명의 2배인데
+      방향은 아래다. 수도권·대도시 핵심 상권에서 지역명 검색 자체가 빠지는 중이고,
+      그 줄어든 파이를 두고 싸우는 구조다.</p>
+    <p>반대로 <b>블루오션 후보는 9칸뿐</b>이고 전부 규모가 중앙값 아래다.
+      대전성형외과(50.5, +39.2%) · 부산안과(48.6, +42.3%) · 대전한의원(39.0, +38.0%)이
+      대표적이다. 「작지만 빠르게 크는」 자리라 지금 들어가면 싸게 선점할 수 있지만,
+      <b>절대 규모가 작아 단독으로는 매출을 받치기 어렵다.</b></p>
+    <div class="warn"><strong>상권 키워드는 공정 비교가 아니다.</strong>
+      수집된 상권 키워드는 강남·서면·부평 4개뿐이다. 대구 동성로, 대전 둔산동 등은
+      아예 재지 않았다. 상권 칸이 상위를 독식한 것은 그 네 곳이 특별해서가 아니라
+      <b>다른 상권을 안 쟀기 때문</b>일 수 있다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">쏠림</div>
+    <h2>진료과마다 격전지가 다르다</h2>
+    <p class="lede">같은 진료과 안에서 수요가 한 도시로 쏠릴수록, 그 도시가 전국 광고비를 빨아들인다.
+      허핀달 지수(HHI)로 쟀다 — 7개 도시 점유율의 제곱합이고, 1429면 완전 균등, 10000이면 한 도시 독점이다.</p>
+  </div>
+  <figure>
+    <div class="panel scroll"><table id="tbl-hhi"></table></div>
+    <figcaption><span class="fig-title">그림 2 · 진료과별 수요 집중도와 1위 도시</span>
+      막대는 HHI, 오른쪽은 1위 도시의 점유율과 서울 점유율이다.</figcaption>
+  </figure>
+  <div class="col">
+    <p>세 과가 갈린다. <b>안과(2252)·내과(2062)·정형외과(2030)</b>는 서울이 36~37%를 가져가는
+      서울 쏠림 구조다. 이 세 과는 <b>서울이 곧 격전지</b>이고, 지방에서는 상대적으로 경쟁이 얕다.</p>
+    <p>반면 <b>성형외과는 1위가 대구(29.6%)이고 서울은 7.9%에 불과하다.</b>
+      피부과도 1위가 대전(24.3%), 서울 10.4%다. 「성형·피부는 강남」이라는 통념과
+      지역명 검색의 실제 분포는 다르다 — 강남을 찾는 사람은 <b>「서울피부과」가 아니라
+      「강남피부과」로 검색</b>하기 때문이고, 그래서 광역시명 키워드만 보면 서울이 작아 보인다.</p>
+    <div class="note">실무 함의 — 안과·내과·정형외과 광고주에게는 「서울 아니면 숨통이 트인다」가,
+      피부과·성형외과 광고주에게는 「광역시명 말고 상권명을 봐야 한다」가 맞는 조언이다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">이동</div>
+    <h2>수도권 프리미엄이 빠지고 있다</h2>
+    <p class="lede">7개 도시 합계에서 서울이 차지하는 비중이 3년간 어떻게 변했는가.</p>
+  </div>
+  <figure>
+    <div class="panel scroll"><table id="tbl-shift"></table></div>
+    <figcaption><span class="fig-title">그림 3 · 진료과별 서울 비중 변화 (1년차 → 3년차)</span>
+      7대 도시 합산 대비 서울 몫. 한의원 하나만 늘었다.</figcaption>
+  </figure>
+  <div class="col">
+    <p><b>일곱 과 중 여섯이 서울 비중을 잃었다.</b> 정형외과 −5.9%p로 가장 크고,
+      피부과 −3.8%p · 안과 −3.7%p · 성형외과 −3.7%p가 뒤따른다. 한의원만 +1.6%p로 늘었는데,
+      한의원은 7개 과 중 전체 수요가 가장 크게 줄어든 과(−24.5%)라 <b>지방이 더 빨리 빠진 결과</b>로
+      읽는 편이 자연스럽다. 서울이 좋아진 게 아니다.</p>
+    <div class="warn"><strong>이 표가 「서울이 쉬워졌다」는 뜻은 아니다.</strong>
+      서울의 몫이 준 것은 맞지만 절대 규모는 여전히 안과·내과·정형외과에서 1위다.
+      그리고 비중 하락의 상당 부분은 <b>검색이 상권명으로 분화</b>한 결과일 수 있는데,
+      서울 상권은 강남 하나만 쟀기 때문에 확인되지 않았다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">설계</div>
+    <h2>진짜 경쟁도를 재려면</h2>
+    <p class="lede">수요는 다 쟀다. 공급 세 가지를 붙이면 대리지표가 아니라 실측 경쟁도가 된다.
+      각각 어디서 어떻게 얻는지와, 붙인 뒤의 계산식이다.</p>
+  </div>
+  <ol class="steps">
+    <li><b>절대 검색량 — 네이버 검색광고 키워드도구</b>
+      <span>지금은 상대지수뿐이라 「월 몇 회」를 모른다. 키워드도구에서 월간검색수(PC/모바일)와
+      <b>경쟁정도·예상 CPC</b>를 함께 받는다. 경쟁정도는 네이버가 직접 매기는 값이라
+      이 분석의 추론을 바로 검증할 수 있다. 계정만 있으면 즉시 가능하다.</span></li>
+    <li><b>병원 수 — 심평원 요양기관 개설 현황</b>
+      <span>공공데이터포털의 의료기관 목록 API로 시군구 × 진료과목별 기관 수를 받는다.
+      진료과목이 요청 필터로만 제공되므로 과목별로 각각 조회해 역집계해야 한다.
+      API 키 발급이 필요하다.</span></li>
+    <li><b>콘텐츠 포화도 — 네이버 검색 API</b>
+      <span>키워드별 블로그·카페 문서 수를 받는다. 문서가 많을수록 상위 노출이 어렵고
+      SEO 진입 비용이 올라간다. 이 작업 환경에서는 해당 도구가 빠져 수집하지 못했다.</span></li>
+  </ol>
+  <div class="col">
+    <h3>붙인 뒤의 계산식</h3>
+    <div class="panel" style="margin-top:14px">
+      <p class="mono" style="font-size:14px;margin:0 0 14px">
+        병원당 수요 &nbsp;=&nbsp; 월간검색수 ÷ 해당 지역·과목 병원 수</p>
+      <p class="mono" style="font-size:14px;margin:0 0 14px">
+        진입 비용 &nbsp;=&nbsp; 예상 CPC × 경쟁정도 가중 &nbsp;+&nbsp; 콘텐츠 포화도 가중</p>
+      <p class="mono" style="font-size:14px;margin:0">
+        <b>경쟁도 지수 &nbsp;=&nbsp; 진입 비용 ÷ 병원당 수요</b></p>
+    </div>
+    <p>이 값이 높을수록 「한 명의 환자를 데려오는 데 드는 돈」이 비싸다. 지금 그린 4분면은
+      이 식의 <b>분모 절반</b>만 쓴 그림이다. 세 가지를 붙이면 같은 49칸이 전혀 다르게 배열될 수 있고,
+      특히 <b>병원 수가 많은 지역은 지금 위치보다 훨씬 오른쪽(비싼 쪽)으로 이동</b>할 것이다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">전체 데이터</div>
+    <h2>60칸 원표</h2>
+  </div>
+  <figure>
+    <div class="panel scroll"><table id="tbl-all"></table></div>
+    <figcaption>열 제목을 누르면 정렬된다. 규모는 36개월 평균 상대지수(서울피부과 평균 = 100),
+      변화는 1년차(2023.09–2024.08) 대비 3년차(2025.09–2026.08), CV는 36개월 변동계수다.</figcaption>
+  </figure>
+</section>
+
+<footer>
+  출처 — 네이버 데이터랩 검색어트렌드 API, 83개 키워드 × 36개월(2023.09–2026.08), 2026-09-09 수집.<br>
+  산출 스크립트 <span class="mono">competition.mjs</span> · 원자료 <span class="mono">raw-datalab.csv</span> ·
+  전체 보고서 <span class="mono">docs/reports/naver-hospital-keywords/</span><br>
+  이 문서는 검색 수요 통계만 다루며, 의료광고법에 따라 치료 효과·전후 비교·최상급 표현을 쓰지 않는다.
+</footer>
+</div>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="dataset">{
+ "meta": {
+  "질문": "병원 마케팅 경쟁도가 높은 곳은 어디인가",
+  "한계": "경쟁도 = 수요 ÷ 공급. 공급(병원 수·광고 입찰가·콘텐츠 포화도)은 이 분석에 없다. 아래는 수요 구조로 추론한 대리지표이며 측정된 경쟁도가 아니다.",
+  "범위": "7대 특·광역시 × 7개 진료과 49칸 + 중소도시·상권 11개. 전국 229개 시군구가 아니다.",
+  "기준선": {
+   "규모중앙값": 56.4,
+   "성장": "0%"
+  }
+ },
+ "quadrants": {
+  "레드오션": [
+   {
+    "key": "서면피부과",
+    "scope": "상권",
+    "avg": 219.4,
+    "g31": -9.3,
+    "cv": 32
+   },
+   {
+    "key": "강남피부과",
+    "scope": "상권",
+    "avg": 215.2,
+    "g31": -18.6,
+    "cv": 22
+   },
+   {
+    "key": "서울안과",
+    "scope": "7대도시",
+    "avg": 214.5,
+    "g31": -15,
+    "cv": 11
+   },
+   {
+    "key": "서울정형외과",
+    "scope": "7대도시",
+    "avg": 176.8,
+    "g31": -11.6,
+    "cv": 9
+   },
+   {
+    "key": "대구치과",
+    "scope": "7대도시",
+    "avg": 122.2,
+    "g31": -7.2,
+    "cv": 46
+   },
+   {
+    "key": "부평치과",
+    "scope": "상권",
+    "avg": 106.5,
+    "g31": -25.3,
+    "cv": 52
+   },
+   {
+    "key": "서울피부과",
+    "scope": "7대도시",
+    "avg": 100,
+    "g31": -18.2,
+    "cv": 11
+   },
+   {
+    "key": "부산치과",
+    "scope": "7대도시",
+    "avg": 92.1,
+    "g31": -19.5,
+    "cv": 46
+   },
+   {
+    "key": "울산치과",
+    "scope": "7대도시",
+    "avg": 90.6,
+    "g31": -22.7,
+    "cv": 48
+   },
+   {
+    "key": "서울치과",
+    "scope": "7대도시",
+    "avg": 86.9,
+    "g31": -15.7,
+    "cv": 10
+   },
+   {
+    "key": "인천피부과",
+    "scope": "7대도시",
+    "avg": 83.8,
+    "g31": -17.9,
+    "cv": 32
+   },
+   {
+    "key": "서울내과",
+    "scope": "7대도시",
+    "avg": 76.4,
+    "g31": -26.1,
+    "cv": 19
+   },
+   {
+    "key": "광주치과",
+    "scope": "7대도시",
+    "avg": 67.6,
+    "g31": -5.8,
+    "cv": 41
+   },
+   {
+    "key": "대구안과",
+    "scope": "7대도시",
+    "avg": 66.5,
+    "g31": -4.9,
+    "cv": 8
+   },
+   {
+    "key": "인천치과",
+    "scope": "7대도시",
+    "avg": 63.8,
+    "g31": -10.9,
+    "cv": 26
+   },
+   {
+    "key": "인천한의원",
+    "scope": "7대도시",
+    "avg": 59.2,
+    "g31": -52.9,
+    "cv": 55
+   }
+  ],
+  "격전 성장지": [
+   {
+    "key": "대전피부과",
+    "scope": "7대도시",
+    "avg": 233.8,
+    "g31": 29.6,
+    "cv": 38
+   },
+   {
+    "key": "수원피부과",
+    "scope": "중소도시",
+    "avg": 194.2,
+    "g31": 72.1,
+    "cv": 43
+   },
+   {
+    "key": "대구피부과",
+    "scope": "7대도시",
+    "avg": 161,
+    "g31": 12.6,
+    "cv": 19
+   },
+   {
+    "key": "수원치과",
+    "scope": "중소도시",
+    "avg": 155.8,
+    "g31": 0.7,
+    "cv": 36
+   },
+   {
+    "key": "강남치과",
+    "scope": "상권",
+    "avg": 154.5,
+    "g31": 44.4,
+    "cv": 71
+   },
+   {
+    "key": "청주치과",
+    "scope": "중소도시",
+    "avg": 149.1,
+    "g31": 26.8,
+    "cv": 69
+   },
+   {
+    "key": "광주피부과",
+    "scope": "7대도시",
+    "avg": 139.7,
+    "g31": 27.1,
+    "cv": 27
+   },
+   {
+    "key": "울산피부과",
+    "scope": "7대도시",
+    "avg": 135.8,
+    "g31": 29.2,
+    "cv": 21
+   },
+   {
+    "key": "창원피부과",
+    "scope": "중소도시",
+    "avg": 134.9,
+    "g31": 4.3,
+    "cv": 32
+   },
+   {
+    "key": "광주안과",
+    "scope": "7대도시",
+    "avg": 132.1,
+    "g31": 1.9,
+    "cv": 9
+   },
+   {
+    "key": "대구성형외과",
+    "scope": "7대도시",
+    "avg": 118.8,
+    "g31": 37.3,
+    "cv": 34
+   },
+   {
+    "key": "천안치과",
+    "scope": "중소도시",
+    "avg": 109.1,
+    "g31": 15.5,
+    "cv": 78
+   },
+   {
+    "key": "부산피부과",
+    "scope": "7대도시",
+    "avg": 108.1,
+    "g31": 26.6,
+    "cv": 41
+   },
+   {
+    "key": "대전치과",
+    "scope": "7대도시",
+    "avg": 104.8,
+    "g31": 19.2,
+    "cv": 27
+   },
+   {
+    "key": "부산성형외과",
+    "scope": "7대도시",
+    "avg": 77.7,
+    "g31": 82.2,
+    "cv": 45
+   },
+   {
+    "key": "대전정형외과",
+    "scope": "7대도시",
+    "avg": 76.4,
+    "g31": 20.3,
+    "cv": 27
+   },
+   {
+    "key": "대구정형외과",
+    "scope": "7대도시",
+    "avg": 65.2,
+    "g31": 31.6,
+    "cv": 40
+   },
+   {
+    "key": "광주성형외과",
+    "scope": "7대도시",
+    "avg": 56.4,
+    "g31": 13.9,
+    "cv": 32
+   }
+  ],
+  "블루오션 후보": [
+   {
+    "key": "제주피부과",
+    "scope": "중소도시",
+    "avg": 50.5,
+    "g31": 33.9,
+    "cv": 24
+   },
+   {
+    "key": "대전성형외과",
+    "scope": "7대도시",
+    "avg": 50.5,
+    "g31": 39.2,
+    "cv": 25
+   },
+   {
+    "key": "부산정형외과",
+    "scope": "7대도시",
+    "avg": 49.7,
+    "g31": 24.2,
+    "cv": 32
+   },
+   {
+    "key": "부산안과",
+    "scope": "7대도시",
+    "avg": 48.6,
+    "g31": 42.3,
+    "cv": 41
+   },
+   {
+    "key": "울산정형외과",
+    "scope": "7대도시",
+    "avg": 45.5,
+    "g31": 16.1,
+    "cv": 17
+   },
+   {
+    "key": "울산안과",
+    "scope": "7대도시",
+    "avg": 42.9,
+    "g31": 6.1,
+    "cv": 25
+   },
+   {
+    "key": "대전한의원",
+    "scope": "7대도시",
+    "avg": 39,
+    "g31": 38,
+    "cv": 38
+   },
+   {
+    "key": "광주한의원",
+    "scope": "7대도시",
+    "avg": 22.6,
+    "g31": 11,
+    "cv": 26
+   },
+   {
+    "key": "수원내과",
+    "scope": "중소도시",
+    "avg": 22,
+    "g31": 0.8,
+    "cv": 23
+   }
+  ],
+  "철수 검토": [
+   {
+    "key": "대전안과",
+    "scope": "7대도시",
+    "avg": 55,
+    "g31": -24.1,
+    "cv": 17
+   },
+   {
+    "key": "광주정형외과",
+    "scope": "7대도시",
+    "avg": 46.6,
+    "g31": -2.3,
+    "cv": 20
+   },
+   {
+    "key": "대구한의원",
+    "scope": "7대도시",
+    "avg": 43.3,
+    "g31": -35.1,
+    "cv": 33
+   },
+   {
+    "key": "인천성형외과",
+    "scope": "7대도시",
+    "avg": 43.2,
+    "g31": -32.2,
+    "cv": 67
+   },
+   {
+    "key": "부산한의원",
+    "scope": "7대도시",
+    "avg": 41.3,
+    "g31": -36.1,
+    "cv": 55
+   },
+   {
+    "key": "대전내과",
+    "scope": "7대도시",
+    "avg": 33,
+    "g31": -27,
+    "cv": 19
+   },
+   {
+    "key": "서울성형외과",
+    "scope": "7대도시",
+    "avg": 31.6,
+    "g31": -22.8,
+    "cv": 20
+   },
+   {
+    "key": "인천정형외과",
+    "scope": "7대도시",
+    "avg": 31.4,
+    "g31": -18.8,
+    "cv": 26
+   },
+   {
+    "key": "울산한의원",
+    "scope": "7대도시",
+    "avg": 29.5,
+    "g31": -2.4,
+    "cv": 50
+   },
+   {
+    "key": "울산내과",
+    "scope": "7대도시",
+    "avg": 27.8,
+    "g31": -31.9,
+    "cv": 25
+   },
+   {
+    "key": "서울한의원",
+    "scope": "7대도시",
+    "avg": 27.2,
+    "g31": -11.3,
+    "cv": 10
+   },
+   {
+    "key": "울산성형외과",
+    "scope": "7대도시",
+    "avg": 23.7,
+    "g31": -28.2,
+    "cv": 21
+   },
+   {
+    "key": "대구내과",
+    "scope": "7대도시",
+    "avg": 22.9,
+    "g31": -19.2,
+    "cv": 21
+   },
+   {
+    "key": "부산내과",
+    "scope": "7대도시",
+    "avg": 19.6,
+    "g31": -23.1,
+    "cv": 19
+   },
+   {
+    "key": "인천안과",
+    "scope": "7대도시",
+    "avg": 19.5,
+    "g31": -8.9,
+    "cv": 41
+   },
+   {
+    "key": "광주내과",
+    "scope": "7대도시",
+    "avg": 18.7,
+    "g31": -13.4,
+    "cv": 14
+   },
+   {
+    "key": "인천내과",
+    "scope": "7대도시",
+    "avg": 11.6,
+    "g31": -11.5,
+    "cv": 24
+   }
+  ]
+ },
+ "hhi": [
+  {
+   "dept": "안과",
+   "hhi": 2252,
+   "top": "서울",
+   "topShare": 37.1,
+   "seoulShare": 37.1
+  },
+  {
+   "dept": "내과",
+   "hhi": 2062,
+   "top": "서울",
+   "topShare": 36.4,
+   "seoulShare": 36.4
+  },
+  {
+   "dept": "정형외과",
+   "hhi": 2030,
+   "top": "서울",
+   "topShare": 36,
+   "seoulShare": 36
+  },
+  {
+   "dept": "성형외과",
+   "hhi": 1815,
+   "top": "대구",
+   "topShare": 29.6,
+   "seoulShare": 7.9
+  },
+  {
+   "dept": "피부과",
+   "hhi": 1591,
+   "top": "대전",
+   "topShare": 24.3,
+   "seoulShare": 10.4
+  },
+  {
+   "dept": "한의원",
+   "hhi": 1561,
+   "top": "인천",
+   "topShare": 22.6,
+   "seoulShare": 10.4
+  },
+  {
+   "dept": "치과",
+   "hhi": 1491,
+   "top": "대구",
+   "topShare": 19.5,
+   "seoulShare": 13.8
+  }
+ ],
+ "seoulShift": [
+  {
+   "dept": "정형외과",
+   "y1": 39.4,
+   "y3": 33.5,
+   "delta": -5.9
+  },
+  {
+   "dept": "피부과",
+   "y1": 12.9,
+   "y3": 9.1,
+   "delta": -3.8
+  },
+  {
+   "dept": "안과",
+   "y1": 39,
+   "y3": 35.3,
+   "delta": -3.7
+  },
+  {
+   "dept": "성형외과",
+   "y1": 10.2,
+   "y3": 6.5,
+   "delta": -3.7
+  },
+  {
+   "dept": "치과",
+   "y1": 15.2,
+   "y3": 14.2,
+   "delta": -1
+  },
+  {
+   "dept": "내과",
+   "y1": 36.5,
+   "y3": 35.6,
+   "delta": -0.9
+  },
+  {
+   "dept": "한의원",
+   "y1": 9.4,
+   "y3": 11,
+   "delta": 1.6
+  }
+ ],
+ "all": [
+  {
+   "key": "대전피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "대전",
+   "avg": 233.8,
+   "g31": 29.6,
+   "cv": 38,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "서면피부과",
+   "scope": "상권",
+   "dept": "피부과",
+   "region": "서면",
+   "avg": 219.4,
+   "g31": -9.3,
+   "cv": 32,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "강남피부과",
+   "scope": "상권",
+   "dept": "피부과",
+   "region": "강남",
+   "avg": 215.2,
+   "g31": -18.6,
+   "cv": 22,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "서울안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "서울",
+   "avg": 214.5,
+   "g31": -15,
+   "cv": 11,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "수원피부과",
+   "scope": "중소도시",
+   "dept": "피부과",
+   "region": "수원",
+   "avg": 194.2,
+   "g31": 72.1,
+   "cv": 43,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "서울정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "서울",
+   "avg": 176.8,
+   "g31": -11.6,
+   "cv": 9,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "대구피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "대구",
+   "avg": 161,
+   "g31": 12.6,
+   "cv": 19,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "수원치과",
+   "scope": "중소도시",
+   "dept": "치과",
+   "region": "수원",
+   "avg": 155.8,
+   "g31": 0.7,
+   "cv": 36,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "강남치과",
+   "scope": "상권",
+   "dept": "치과",
+   "region": "강남",
+   "avg": 154.5,
+   "g31": 44.4,
+   "cv": 71,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "청주치과",
+   "scope": "중소도시",
+   "dept": "치과",
+   "region": "청주",
+   "avg": 149.1,
+   "g31": 26.8,
+   "cv": 69,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "광주피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "광주",
+   "avg": 139.7,
+   "g31": 27.1,
+   "cv": 27,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "울산피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "울산",
+   "avg": 135.8,
+   "g31": 29.2,
+   "cv": 21,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "창원피부과",
+   "scope": "중소도시",
+   "dept": "피부과",
+   "region": "창원",
+   "avg": 134.9,
+   "g31": 4.3,
+   "cv": 32,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "광주안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "광주",
+   "avg": 132.1,
+   "g31": 1.9,
+   "cv": 9,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "대구치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "대구",
+   "avg": 122.2,
+   "g31": -7.2,
+   "cv": 46,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "대구성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "대구",
+   "avg": 118.8,
+   "g31": 37.3,
+   "cv": 34,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "천안치과",
+   "scope": "중소도시",
+   "dept": "치과",
+   "region": "천안",
+   "avg": 109.1,
+   "g31": 15.5,
+   "cv": 78,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "부산피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "부산",
+   "avg": 108.1,
+   "g31": 26.6,
+   "cv": 41,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "부평치과",
+   "scope": "상권",
+   "dept": "치과",
+   "region": "부평",
+   "avg": 106.5,
+   "g31": -25.3,
+   "cv": 52,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "대전치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "대전",
+   "avg": 104.8,
+   "g31": 19.2,
+   "cv": 27,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "서울피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "서울",
+   "avg": 100,
+   "g31": -18.2,
+   "cv": 11,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "부산치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "부산",
+   "avg": 92.1,
+   "g31": -19.5,
+   "cv": 46,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "울산치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "울산",
+   "avg": 90.6,
+   "g31": -22.7,
+   "cv": 48,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "서울치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "서울",
+   "avg": 86.9,
+   "g31": -15.7,
+   "cv": 10,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "인천피부과",
+   "scope": "7대도시",
+   "dept": "피부과",
+   "region": "인천",
+   "avg": 83.8,
+   "g31": -17.9,
+   "cv": 32,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "부산성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "부산",
+   "avg": 77.7,
+   "g31": 82.2,
+   "cv": 45,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "서울내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "서울",
+   "avg": 76.4,
+   "g31": -26.1,
+   "cv": 19,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "대전정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "대전",
+   "avg": 76.4,
+   "g31": 20.3,
+   "cv": 27,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "광주치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "광주",
+   "avg": 67.6,
+   "g31": -5.8,
+   "cv": 41,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "대구안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "대구",
+   "avg": 66.5,
+   "g31": -4.9,
+   "cv": 8,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "대구정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "대구",
+   "avg": 65.2,
+   "g31": 31.6,
+   "cv": 40,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "인천치과",
+   "scope": "7대도시",
+   "dept": "치과",
+   "region": "인천",
+   "avg": 63.8,
+   "g31": -10.9,
+   "cv": 26,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "인천한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "인천",
+   "avg": 59.2,
+   "g31": -52.9,
+   "cv": 55,
+   "quadrant": "레드오션"
+  },
+  {
+   "key": "광주성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "광주",
+   "avg": 56.4,
+   "g31": 13.9,
+   "cv": 32,
+   "quadrant": "격전 성장지"
+  },
+  {
+   "key": "대전안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "대전",
+   "avg": 55,
+   "g31": -24.1,
+   "cv": 17,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "제주피부과",
+   "scope": "중소도시",
+   "dept": "피부과",
+   "region": "제주",
+   "avg": 50.5,
+   "g31": 33.9,
+   "cv": 24,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "대전성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "대전",
+   "avg": 50.5,
+   "g31": 39.2,
+   "cv": 25,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "부산정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "부산",
+   "avg": 49.7,
+   "g31": 24.2,
+   "cv": 32,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "부산안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "부산",
+   "avg": 48.6,
+   "g31": 42.3,
+   "cv": 41,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "광주정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "광주",
+   "avg": 46.6,
+   "g31": -2.3,
+   "cv": 20,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "울산정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "울산",
+   "avg": 45.5,
+   "g31": 16.1,
+   "cv": 17,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "대구한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "대구",
+   "avg": 43.3,
+   "g31": -35.1,
+   "cv": 33,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "인천성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "인천",
+   "avg": 43.2,
+   "g31": -32.2,
+   "cv": 67,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "울산안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "울산",
+   "avg": 42.9,
+   "g31": 6.1,
+   "cv": 25,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "부산한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "부산",
+   "avg": 41.3,
+   "g31": -36.1,
+   "cv": 55,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "대전한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "대전",
+   "avg": 39,
+   "g31": 38,
+   "cv": 38,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "대전내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "대전",
+   "avg": 33,
+   "g31": -27,
+   "cv": 19,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "서울성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "서울",
+   "avg": 31.6,
+   "g31": -22.8,
+   "cv": 20,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "인천정형외과",
+   "scope": "7대도시",
+   "dept": "정형외과",
+   "region": "인천",
+   "avg": 31.4,
+   "g31": -18.8,
+   "cv": 26,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "울산한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "울산",
+   "avg": 29.5,
+   "g31": -2.4,
+   "cv": 50,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "울산내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "울산",
+   "avg": 27.8,
+   "g31": -31.9,
+   "cv": 25,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "서울한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "서울",
+   "avg": 27.2,
+   "g31": -11.3,
+   "cv": 10,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "울산성형외과",
+   "scope": "7대도시",
+   "dept": "성형외과",
+   "region": "울산",
+   "avg": 23.7,
+   "g31": -28.2,
+   "cv": 21,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "대구내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "대구",
+   "avg": 22.9,
+   "g31": -19.2,
+   "cv": 21,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "광주한의원",
+   "scope": "7대도시",
+   "dept": "한의원",
+   "region": "광주",
+   "avg": 22.6,
+   "g31": 11,
+   "cv": 26,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "수원내과",
+   "scope": "중소도시",
+   "dept": "내과",
+   "region": "수원",
+   "avg": 22,
+   "g31": 0.8,
+   "cv": 23,
+   "quadrant": "블루오션 후보"
+  },
+  {
+   "key": "부산내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "부산",
+   "avg": 19.6,
+   "g31": -23.1,
+   "cv": 19,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "인천안과",
+   "scope": "7대도시",
+   "dept": "안과",
+   "region": "인천",
+   "avg": 19.5,
+   "g31": -8.9,
+   "cv": 41,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "광주내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "광주",
+   "avg": 18.7,
+   "g31": -13.4,
+   "cv": 14,
+   "quadrant": "철수 검토"
+  },
+  {
+   "key": "인천내과",
+   "scope": "7대도시",
+   "dept": "내과",
+   "region": "인천",
+   "avg": 11.6,
+   "g31": -11.5,
+   "cv": 24,
+   "quadrant": "철수 검토"
+  }
+ ]
+}</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('dataset').textContent);
+const DEPTS = ['치과','한의원','피부과','정형외과','안과','내과','성형외과'];
+const QORDER = ['레드오션','격전 성장지','블루오션 후보','철수 검토'];
+const QCOL = { '레드오션':'--red', '격전 성장지':'--blue', '블루오션 후보':'--aqua', '철수 검토':'--grey' };
+const QDESC = {
+  '레드오션': '규모 중앙값 이상 + 수요 감소 — 남의 몫을 뺏어야 크는 자리',
+  '격전 성장지': '규모 중앙값 이상 + 수요 증가 — 돈이 몰리지만 파이도 커지는 자리',
+  '블루오션 후보': '규모 중앙값 미만 + 수요 증가 — 싸게 선점할 수 있으나 절대 규모가 작다',
+  '철수 검토': '규모 중앙값 미만 + 수요 감소 — 들일 이유를 따로 찾아야 하는 자리',
+};
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f1 = n => n.toFixed(1);
+const pct = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(1) + '%';
+
+const tip = document.getElementById('tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.classList.add('on');
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY - r.height - 12;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y < 8) y = e.clientY + 18;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
+const hideTip = () => tip.classList.remove('on');
+addEventListener('scroll', hideTip, { passive: true });
+
+/* ── 1. 4분면 산점도 ─────────────────────────────── */
+let deptFilter = '전체';
+function drawQuad() {
+  const host = document.getElementById('quad');
+  const rows = D.all;
+  const W = 1040, H = 560, ML = 62, MR = 26, MT = 22, MB = 54;
+  const xs = rows.map(r => r.avg), ys = rows.map(r => r.g31);
+  const lx = v => Math.log10(v);
+  const x0 = lx(Math.min(...xs) * 0.82), x1 = lx(Math.max(...xs) * 1.14);
+  const y0 = Math.min(...ys) - 8, y1 = Math.max(...ys) + 8;
+  const px = v => ML + (lx(v) - x0) / (x1 - x0) * (W - ML - MR);
+  const py = v => MT + (1 - (v - y0) / (y1 - y0)) * (H - MT - MB);
+  const medX = px(D.meta.기준선.규모중앙값), zeroY = py(0);
+
+  const xticks = [20, 50, 100, 200].filter(t => t >= Math.min(...xs) * 0.82);
+  const yticks = []; for (let t = -60; t <= 90; t += 30) if (t >= y0 && t <= y1) yticks.push(t);
+
+  const bands = [
+    { x: ML, y: MT, w: medX - ML, h: zeroY - MT, c: '--aqua-soft', t: '블루오션 후보', ta: 'start' },
+    { x: medX, y: MT, w: W - MR - medX, h: zeroY - MT, c: '--blue-soft', t: '격전 성장지', ta: 'end' },
+    { x: ML, y: zeroY, w: medX - ML, h: H - MB - zeroY, c: '--grey-soft', t: '철수 검토', ta: 'start' },
+    { x: medX, y: zeroY, w: W - MR - medX, h: H - MB - zeroY, c: '--red-soft', t: '레드오션', ta: 'end' },
+  ].map(b => `<rect x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${Math.max(0,b.w).toFixed(1)}"
+      height="${Math.max(0,b.h).toFixed(1)}" style="fill:var(${b.c})"/>
+    <text x="${(b.ta === 'start' ? b.x + 12 : b.x + b.w - 12).toFixed(1)}"
+      y="${(b.y + (b.h > 0 ? 24 : 0)).toFixed(1)}" text-anchor="${b.ta}"
+      style="fill:var(--ink-3);font-size:12px;font-family:'IBM Plex Mono',monospace;
+      letter-spacing:.1em">${b.t}</text>`).join('');
+
+  const grid = yticks.map(t => `<line x1="${ML}" y1="${py(t).toFixed(1)}" x2="${W-MR}" y2="${py(t).toFixed(1)}"
+      style="stroke:var(--rule)" stroke-width="1"/>
+    <text x="${ML-10}" y="${(py(t)+4).toFixed(1)}" text-anchor="end" style="fill:var(--ink-3);
+      font-size:11px;font-family:'IBM Plex Mono',monospace">${t > 0 ? '+' : ''}${t}%</text>`).join('')
+    + xticks.map(t => `<text x="${px(t).toFixed(1)}" y="${H-MB+22}" text-anchor="middle"
+      style="fill:var(--ink-3);font-size:11px;font-family:'IBM Plex Mono',monospace">${t}</text>`).join('');
+
+  const guides = `<line x1="${medX.toFixed(1)}" y1="${MT}" x2="${medX.toFixed(1)}" y2="${H-MB}"
+      style="stroke:var(--rule-strong)" stroke-width="1" stroke-dasharray="5 4"/>
+    <line x1="${ML}" y1="${zeroY.toFixed(1)}" x2="${W-MR}" y2="${zeroY.toFixed(1)}"
+      style="stroke:var(--rule-strong)" stroke-width="1" stroke-dasharray="5 4"/>`;
+
+  const shown = r => deptFilter === '전체' || r.dept === deptFilter;
+  const dots = rows.map((r, i) => {
+    const on = shown(r);
+    return `<circle class="qdot" data-i="${i}" cx="${px(r.avg).toFixed(1)}" cy="${py(r.g31).toFixed(1)}"
+      r="${r.scope === '7대도시' ? 6.5 : 5.5}"
+      style="fill:var(${QCOL[r.quadrant]});stroke:var(--surface);opacity:${on ? (r.scope==='7대도시'?.92:.7) : .1}"
+      stroke-width="1.8"/>`;
+  }).join('');
+
+  // 눈에 띄는 칸만 직접 라벨 (사분면별 규모 1~2위)
+  const labelled = QORDER.flatMap(q => rows.filter(r => r.quadrant === q && shown(r)).slice(0, 2));
+  // 라벨을 늘 오른쪽에 붙이면 두 군데서 부딪힌다 — 지면 오른쪽 끝의 사분면 이름과,
+  // 중앙선 바로 왼쪽 점의 라벨이 반대편 영역을 침범하는 경우. 그럴 때만 왼쪽으로 뒤집는다.
+  const labels = labelled.map(r => {
+    const x = px(r.avg);
+    const flip = x > W - MR - 130 || (x < medX && x > medX - 130);
+    return `<text x="${(flip ? x - 11 : x + 11).toFixed(1)}" y="${(py(r.g31)+4).toFixed(1)}"
+      text-anchor="${flip ? 'end' : 'start'}"
+      style="fill:var(--ink-2);font-size:11.5px;font-family:'IBM Plex Sans KR',sans-serif">${r.key}</text>`;
+  }).join('');
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="수요 규모와 3년 변화율 4분면 산점도, ${rows.length}개 키워드">
+      ${bands}${grid}${guides}${dots}${labels}
+      <text x="${W-MR}" y="${H-10}" text-anchor="end" style="fill:var(--ink-3);font-size:11.5px;
+        font-family:'IBM Plex Mono',monospace">수요 규모 (상대지수 · 로그 눈금) →</text>
+      <text x="${ML-10}" y="${MT-6}" text-anchor="end" style="fill:var(--ink-3);font-size:11.5px;
+        font-family:'IBM Plex Mono',monospace">3년 변화</text>
+    </svg>`;
+  host.querySelectorAll('.qdot').forEach(el => {
+    const r = rows[+el.dataset.i];
+    el.addEventListener('mousemove', e => showTip(e,
+      `<b>${r.key}</b> · ${r.scope}<br>규모 ${f1(r.avg)} · 변화 ${pct(r.g31)}<br>CV ${r.cv}% · ${r.quadrant}`));
+    el.addEventListener('mouseleave', hideTip);
+  });
+
+  document.getElementById('quad-legend').innerHTML = QORDER.map(q =>
+    `<span><i style="background:var(${QCOL[q]})"></i>${q} <b style="color:var(--ink);font-weight:600;
+      margin-left:3px">${rows.filter(r=>r.quadrant===q).length}칸</b></span>`).join('')
+    + `<span style="color:var(--ink-3)">큰 점 = 7대 도시 · 작은 점 = 중소도시·상권</span>`;
+}
+function renderCtrl() {
+  const host = document.getElementById('qc-dept');
+  host.innerHTML = '';
+  ['전체', ...DEPTS].forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = d;
+    b.setAttribute('aria-pressed', String(deptFilter === d));
+    b.addEventListener('click', () => { deptFilter = d; renderCtrl(); drawQuad(); });
+    host.appendChild(b);
+  });
+}
+renderCtrl(); drawQuad();
+
+/* ── 2. 사분면 랭킹 카드 ─────────────────────────── */
+document.getElementById('rank-cards').innerHTML = QORDER.map(q => {
+  const rows = D.quadrants[q];
+  return `<div class="rank">
+    <h3><i style="background:var(${QCOL[q]})"></i>${q} <span class="n" style="color:var(--ink-3);
+      font-weight:400">${rows.length}칸</span></h3>
+    <div class="sub">${QDESC[q]}</div>
+    <ol>${rows.slice(0, 6).map(r => `<li><b>${r.key}</b>
+      <span class="n">${f1(r.avg)}</span>
+      <span class="n ${r.g31 >= 0 ? 'up' : 'dn'}">${pct(r.g31)}</span></li>`).join('')}</ol>
+  </div>`;
+}).join('');
+
+/* ── 3. HHI 표 ───────────────────────────────────── */
+{
+  const maxH = Math.max(...D.hhi.map(h => h.hhi));
+  document.getElementById('tbl-hhi').innerHTML =
+    `<thead><tr><th>진료과</th><th>집중도 HHI</th><th></th><th>1위 도시</th><th>1위 점유율</th>
+      <th>서울 점유율</th></tr></thead><tbody>` +
+    D.hhi.map(h => `<tr><td><b>${h.dept}</b></td>
+      <td class="n">${h.hhi}</td>
+      <td style="width:38%"><div class="bar-wrap"><div class="bar-track">
+        <div class="bar-fill" style="width:${(h.hhi/maxH*100).toFixed(1)}%"></div></div></div></td>
+      <td>${h.top}</td><td class="n">${f1(h.topShare)}%</td>
+      <td class="n">${f1(h.seoulShare)}%</td></tr>`).join('') + '</tbody>';
+}
+
+/* ── 4. 서울 비중 변화 ───────────────────────────── */
+document.getElementById('tbl-shift').innerHTML =
+  `<thead><tr><th>진료과</th><th>1년차 서울 비중</th><th>3년차 서울 비중</th><th>변화</th></tr></thead><tbody>` +
+  D.seoulShift.map(s => `<tr><td><b>${s.dept}</b></td>
+    <td class="n">${f1(s.y1)}%</td><td class="n">${f1(s.y3)}%</td>
+    <td class="n ${s.delta >= 0 ? 'up' : 'dn'}">${pct(s.delta)}p</td></tr>`).join('') + '</tbody>';
+
+/* ── 5. 전체 표 (정렬) ───────────────────────────── */
+{
+  const el = document.getElementById('tbl-all');
+  const cols = [
+    { k: 'key', t: '키워드' }, { k: 'scope', t: '범위' }, { k: 'dept', t: '진료과' },
+    { k: 'avg', t: '규모', f: f1 }, { k: 'g31', t: '3년 변화', f: pct,
+      cls: v => v >= 0 ? 'up' : 'dn' },
+    { k: 'cv', t: 'CV', f: v => v + '%' }, { k: 'quadrant', t: '사분면' },
+  ];
+  let key = 'avg', dir = -1;
+  const render = () => {
+    const sorted = [...D.all].sort((a, b) => typeof a[key] === 'string'
+      ? a[key].localeCompare(b[key]) * -dir : (a[key] - b[key]) * dir);
+    el.innerHTML = `<thead><tr>${cols.map(c =>
+        `<th data-k="${c.k}" style="cursor:pointer">${c.t}</th>`).join('')}</tr></thead><tbody>` +
+      sorted.map(r => `<tr>${cols.map(c => `<td class="${['avg','g31','cv'].includes(c.k) ? 'n' : ''}
+        ${c.cls ? c.cls(r[c.k]) : ''}">${c.f ? c.f(r[c.k]) : r[c.k]}</td>`).join('')}</tr>`).join('')
+      + '</tbody>';
+    el.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {
+      const k = th.dataset.k; dir = (k === key) ? -dir : -1; key = k; render();
+    }));
+  };
+  render();
+}
+})();
+</script>
