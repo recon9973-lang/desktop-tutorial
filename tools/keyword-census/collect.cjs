@@ -63,8 +63,12 @@ function targets(levelName) {
     console.error(`단계 이름이 틀렸다. 가능한 값:\n  ${Object.keys(T.levels).map((s) => `"${s}"`).join('\n  ')}`);
     process.exit(2);
   }
+  // 단계마다 쓸 축이 좁혀져 있으면 그것만 쓴다 (예: 읍면동은 진료과만)
+  const only = (T.level_axes || {})[levelName];
+  const axes = Object.entries(T.axes).filter(([a]) => !only || only.includes(a));
+  if (only) console.log(`  축 제한: ${axes.map(([a]) => a).join(' · ')}`);
   const out = [];
-  for (const [axis, terms] of Object.entries(T.axes))
+  for (const [axis, terms] of axes)
     for (const r of regions) for (const t of terms)
       out.push({ keyword: (r + t).replace(/\s+/g, ''), region: r, axis, term: t });
   return out;
