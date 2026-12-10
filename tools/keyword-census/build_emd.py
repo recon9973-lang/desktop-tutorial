@@ -56,6 +56,8 @@ if __name__ == '__main__':
         'n': len(cand),
         'duplicated_names': len(dup),
         'names': cand,
+        # 이름 → 몇 곳인지. 보고서가 상위 동네 표에 「여러 곳 합계」를 표시할 때 읽는다.
+        'dup_counts': {n: len(v) for n, v in sorted(dup.items())},
         'dup_sample': {k: dup[k] for k in sorted(dup, key=lambda x: -len(dup[x]))[:20]},
     }
     json.dump(out, open('emd.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
