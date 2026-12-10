@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>병의원 지역키워드 전수조사</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -19,6 +16,11 @@
   --good:#0b8f74; --warn:#eb6834;
   --on1:#151a18; --on2:#151a18; --on3:#ffffff; --on4:#ffffff;
   --shadow:0 1px 2px rgba(20,30,26,.05),0 8px 24px -16px rgba(20,30,26,.25);
+  /* 내려받지 않고 기기에 이미 깔린 글꼴을 쓴다 — 어디서 열어도 같은 모양,
+     인터넷이 없어도 깨지지 않는다. 윈도우는 맑은 고딕, 맥·아이폰은 애플SD산돌고딕,
+     안드로이드는 본고딕이 잡힌다. */
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Apple SD Gothic Neo',
+    'Noto Sans KR','Malgun Gothic','맑은 고딕',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
   color-scheme:dark;
@@ -47,11 +49,11 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);
-  font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  font-family:var(--sans);
   font-size:16px;line-height:1.75;letter-spacing:-.003em;
   font-variant-numeric:tabular-nums}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;letter-spacing:-.02em;line-height:1.3}
+h1,h2,h3{font-family:var(--sans);letter-spacing:-.025em;line-height:1.3;font-weight:700}
 a{color:var(--accent)}
 
 /* 머리말 */
@@ -70,7 +72,7 @@ h1{font-size:clamp(28px,5.4vw,44px);margin:0 0 16px;font-weight:700}
 .hero div{background:var(--surface);padding:18px 16px}
 .hero .n{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.15;
   font-variant-numeric:normal;
-  font-family:"Noto Serif KR",serif;color:var(--ink)}
+  font-family:var(--sans);color:var(--ink)}
 .hero .l{font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.45}
 .hero .l .cmp{display:block;font-size:11.5px;color:var(--ink-3);opacity:.72;margin-top:2px}
 
@@ -97,9 +99,9 @@ p{margin:0 0 14px;max-width:66ch}
 .sum .b{background:var(--surface);border:1px solid var(--rule);border-radius:12px;
   padding:18px 20px;box-shadow:var(--shadow)}
 .sum .q{font-size:12.5px;color:var(--ink-3);margin:0 0 8px;line-height:1.45}
-.sum .a{font-size:clamp(22px,3.6vw,28px);font-weight:700;font-family:"Noto Serif KR",serif;
+.sum .a{font-size:clamp(22px,3.6vw,28px);font-weight:700;font-family:var(--sans);
   line-height:1.15;color:var(--ink);font-variant-numeric:normal}
-.sum .a small{font-size:14px;font-weight:400;color:var(--ink-3);font-family:"Noto Sans KR",sans-serif}
+.sum .a small{font-size:14px;font-weight:400;color:var(--ink-3);font-family:var(--sans)}
 .sum .d{font-size:13px;color:var(--ink-2);margin:9px 0 0;line-height:1.6}
 
 /* 세그먼트 막대 — 하나를 쪼갠 것 */
@@ -115,12 +117,12 @@ p{margin:0 0 14px;max-width:66ch}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:2px 0 0}
 .vs .sd{background:var(--sunken);border-radius:10px;padding:14px 16px;text-align:center}
 .vs .sd .k{font-size:12px;color:var(--ink-3);display:block;margin-bottom:4px}
-.vs .sd .n2{font-size:clamp(19px,3.4vw,25px);font-weight:700;font-family:"Noto Serif KR",serif;
+.vs .sd .n2{font-size:clamp(19px,3.4vw,25px);font-weight:700;font-family:var(--sans);
   line-height:1.15;font-variant-numeric:normal;display:block}
 .vs .sd .u{font-size:11.5px;color:var(--ink-3);display:block;margin-top:3px}
 .vs .md{display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-size:13px;font-weight:700;color:var(--c2);white-space:nowrap;padding:0 2px}
-.vs .md .big{font-size:clamp(17px,3vw,22px);font-family:"Noto Serif KR",serif;
+.vs .md .big{font-size:clamp(17px,3vw,22px);font-family:var(--sans);
   font-variant-numeric:normal}
 @media (max-width:460px){.vs{grid-template-columns:1fr}.vs .md{padding:4px 0}}
 
@@ -129,9 +131,28 @@ p{margin:0 0 14px;max-width:66ch}
 .cv .area{fill:var(--c1-soft)}
 .cv .line{fill:none;stroke:var(--c1);stroke-width:2;stroke-linejoin:round}
 .cv .gl{stroke:var(--rule);stroke-width:1}
-.cv .ax{fill:var(--ink-3);font-size:11px;font-family:"Noto Sans KR",sans-serif}
+.cv .ax{fill:var(--ink-3);font-size:11px;font-family:var(--sans)}
 .cv .mk{fill:var(--c1);stroke:var(--surface);stroke-width:2}
-.cv .mlab{fill:var(--ink);font-size:11.5px;font-weight:700;font-family:"Noto Sans KR",sans-serif}
+.cv .mlab{fill:var(--ink);font-size:11.5px;font-weight:700;font-family:var(--sans)}
+
+/* 행정구역 계단 */
+.lad{display:flex;flex-direction:column;gap:8px;margin:2px 0 0}
+.lad .rw{display:grid;grid-template-columns:minmax(92px,auto) 1fr minmax(78px,auto);
+  gap:14px;align-items:center;background:var(--sunken);border-radius:10px;
+  padding:13px 15px;border-left:4px solid var(--rule-strong)}
+.lad .rw.on{border-left-color:var(--c1);background:var(--c1-soft)}
+.lad .rw.up{border-left-color:var(--c3);background:var(--c3-soft)}
+.lad .nm{font-weight:700;font-size:14px;line-height:1.3}
+.lad .nm small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.lad .ex{font-size:13px;color:var(--ink-2);line-height:1.5;min-width:0}
+.lad .ex code{background:var(--surface);border:1px solid var(--rule);border-radius:5px;
+  padding:1px 6px;font-size:12.5px;font-family:var(--sans);white-space:nowrap}
+.lad .sh{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:normal;white-space:nowrap}
+.lad .sh small{display:block;font-weight:400;font-size:11px;color:var(--ink-3)}
+@media (max-width:620px){
+  .lad .rw{grid-template-columns:1fr auto;gap:4px 10px;padding:12px}
+  .lad .ex{grid-column:1/-1}
+}
 
 /* 단계 표시 */
 .step{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;
@@ -184,7 +205,7 @@ summary:hover{color:var(--accent)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;
   padding:16px 18px;box-shadow:var(--shadow)}
-.card h4{margin:0 0 8px;font-size:14.5px;font-family:"Noto Serif KR",serif}
+.card h4{margin:0 0 8px;font-size:14.5px;font-family:var(--sans)}
 .card p{font-size:13.5px;color:var(--ink-2);margin:0}
 
 footer{padding:36px 0 64px;font-size:13px;color:var(--ink-3)}
@@ -348,6 +369,21 @@ function segbar(parts){
   return box;
 }
 
+/* 행정구역 계단 — 큰 칸 안에 작은 칸 */
+function ladder(rows){
+  const d = document.createElement('div'); d.className='lad';
+  rows.forEach((r,i)=>{
+    const el = document.createElement('div');
+    el.className = 'rw ' + (r.cls||'');
+    el.style.marginLeft = (i*18) + 'px';
+    el.innerHTML = `<span class="nm">${esc(r.nm)}<small>${esc(r.sub)}</small></span>`
+      + `<span class="ex">${r.ex}</span>`
+      + `<span class="sh">${esc(r.sh)}<small>${esc(r.shs)}</small></span>`;
+    d.appendChild(el);
+  });
+  return d;
+}
+
 /* 두 수를 맞세운다 */
 function vsblock(a, b, mid){
   const sd = x => `<div class="sd"><span class="k">${esc(x.k)}</span>`
@@ -445,7 +481,32 @@ const hiSgg = sgg.filter(x=>x.sgg_ratio>=90).map(x=>x.sido);
 
 $('s-place').innerHTML = `<span class="step">① 어느 이름으로 검색하나</span>
   <h2>「경기피부과」로 검색하는 사람은 거의 없다</h2>
-  <p class="lede">환자는 도 이름을 쓰지 않습니다. 자기 동네 이름을 칩니다.</p>`;
+  <p class="lede">환자는 도 이름을 쓰지 않습니다. 자기 동네 이름을 칩니다.</p>
+  <h3>먼저 — 시·도와 시·군·구가 뭐가 다른가</h3>
+  <p>우리나라 주소는 <b>큰 칸 안에 작은 칸</b>이 들어가는 구조입니다.
+     「경기도 수원시 정자동」이라면 경기도가 가장 큰 칸, 수원시가 그 안, 정자동이 더 안쪽입니다.
+     <b>어느 칸의 이름을 검색창에 치느냐</b>가 이 보고서의 주제입니다.</p>`;
+$('s-place').appendChild(fig('주소의 세 칸과, 각 칸으로 만든 검색어',
+  '비중은 이번에 잰 전체 검색 ' + nf(M.total) + '회를 100으로 놓은 값입니다.',
+  ladder([
+    {cls:'up', nm:'시 · 도', sub:`가장 큰 칸 · ${M.regions_sido}곳`,
+     ex:`서울 · 경기 · 부산 처럼 <b>도와 광역시</b>입니다. 검색어로 만들면 <code>경기피부과</code>`,
+     sh:f1(totSido/M.total*100)+'%', shs:'이만큼만 쓴다'},
+    {cls:'on', nm:'시 · 군 · 구', sub:`그 안의 도시 · ${M.regions_sgg}곳`,
+     ex:`수원시 · 강남구 · 부천시 처럼 <b>시·군·구</b>입니다. 검색어로 만들면 <code>수원피부과</code>`,
+     sh:f1(totSgg/M.total*100)+'%', shs:'여기에 몰린다'},
+    {cls:'',  nm:'읍 · 면 · 동', sub:'더 안쪽 · 생활권 이름',
+     ex:`정자동 · 역삼동 · 수지 처럼 <b>동네</b>입니다. 검색어로 만들면 <code>정자동피부과</code>`,
+     sh: D.emd ? f1(D.emd.share)+'%' : '—', shs: D.emd ? '동네 이름' : '아직 안 쟀다'},
+  ])));
+$('s-place').insertAdjacentHTML('beforeend', `
+  <div class="key"><span class="t">헷갈리기 쉬운 곳</span>
+    <p><b>광역시는 「시·도」입니다.</b> 부산·대구·인천은 이름에 「시」가 붙지만 가장 큰 칸입니다.
+       그 안의 <b>해운대구·수성구</b>가 시·군·구 칸입니다.</p>
+    <p><b>서울의 「구」가 시·군·구 칸입니다.</b> 강남구·마포구가 수원시·천안시와 같은 줄입니다.
+       그래서 이 보고서에서 「동네 이름」이라고 하면 <b>강남·수원을 함께 가리킵니다.</b></p>
+    <p><b>세종은 칸이 하나 없습니다.</b> 세종특별자치시는 아래에 시·군·구가 없어서
+       바로 읍·면·동으로 내려갑니다. 뒤에 나오는 「세종 0%」는 그 때문입니다.</p></div>`);
 $('s-place').appendChild(fig('병원 검색에 쓰인 지역 이름',
   '전체 검색 ' + nf(M.total) + '회를 지역 이름 종류로 나눈 것. 막대 하나가 전체입니다.',
   segbar([
