@@ -7,14 +7,14 @@
 - **이어갈 작업(RESUME)**: 이 가지(`main`)에 짝이 없다 — 인계 22개 중 제 것을 찾아 «<!-- 가지: main -->» 를 한 줄 달아라
 
 ## 최근 커밋 (8)
+- 2026-12-11 fix(census): 수집 결과 push 가 거절되면 리베이스 후 재시도 (#312)
+- 2026-12-10 chore: PROJECT_STATE 자동 갱신 [skip ci]
 - 2026-12-11 feat(census): 전국 227개 시군구로 수집 범위 확장 + 누적 수집 (#311)
 - 2026-12-10 chore(census): 검색광고 전수조사 결과 갱신 (1단계 · 시도)
 - 2026-12-10 chore: PROJECT_STATE 자동 갱신 [skip ci]
 - 2026-12-11 feat(census): 병의원 키워드 전수조사 수집을 Actions 로 실행 (#310)
 - 2026-12-01 chore(diag): AI 노출 실측 스냅샷·추이 갱신 (run 46650121802)
 - 2026-11-01 chore(diag): AI 노출 실측 스냅샷·추이 갱신 (run 41267387612)
-- 2026-10-06 data: 상권 원자료 수집 (pop)
-- 2026-10-01 chore(diag): AI 노출 실측 스냅샷·추이 갱신 (run 36808148638)
 
 ## 워크플로 (23)
 - `ai-expose-check.yml` · '0 0 1 * *' · 수동
@@ -85,4 +85,4 @@
 `ADMIN_SECRET` · `AIRTABLE_API_KEY` · `AIRTABLE_LEAD_BASE` · `AIRTABLE_LEAD_TABLE` · `AIRTABLE_TOKEN` · `ALIMTALK_API_KEY` · `ALIMTALK_API_URL` · `ANTHROPIC_API_KEY` · `ANTHROPIC_JUDGE_MODEL` · `ANTHROPIC_MODEL` · `BLOG_IMAGE_MODE` · `BUILD_TS` · `CARD_FORCE` · `CHROME_BIN` · `CLOVA_OCR_INVOKE_URL` · `CLOVA_OCR_SECRET` · `CRON_SECRET` · `DATA_GO_KR_KEY` · `GEMINI_MODEL` · `GITHUB_BRANCH` · `GITHUB_OWNER` · `GITHUB_REPO` · `GITHUB_SHA` · `GITHUB_TOKEN` · `GOOGLE_PAGESPEED_KEY` · `GOOGLE_PSI_KEY` · `GOOGLE_VISION_API_KEY` · `GROWTHOPS_MONITOR_URLS` · `GSC_CLIENT_EMAIL` · `GSC_PRIVATE_KEY` · `GSC_SERVICE_ACCOUNT_JSON` · `GSC_SITE_URL` · `HIGGSFIELD_API_KEY` · `HIGGSFIELD_VIDEO_PATH` · `IG_ID` · `KAKAO_API_KEY` · `KAKAO_SENDER_KEY` · `KAKAO_TEMPLATE_RECOMMENDATION` · `KAKAO_TEMPLATE_REMINDER` · `KV_REST_API_TOKEN` · `…(+41)`
 
 ---
-*생성: 커밋 965fc38 기준. 값·비밀은 포함하지 않음.*
+*생성: 커밋 9238e3e 기준. 값·비밀은 포함하지 않음.*
