@@ -121,4 +121,17 @@ jobs:
             exit 0
           fi
           git commit -m "chore(census): 검색광고 전수조사 결과 갱신 (${{ github.event.inputs.level }})"
-          git push origin HEAD:"${GITHUB_REF_NAME}"
+          # 전국 시군구 수집은 20분 넘게 걸린다. 그 사이 다른 워크플로(PROJECT_STATE
+          # 자동 갱신 등)가 main 에 커밋하면 push 가 non-fast-forward 로 거절되고
+          # 수집 결과가 통째로 날아간다. 실제로 한 번 겪었다 — 리베이스 후 재시도한다.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --no-edit origin "${GITHUB_REF_NAME}" \
+               && git push origin HEAD:"${GITHUB_REF_NAME}"; then
+              echo "커밋 완료 (시도 $i)"
+              exit 0
+            fi
+            echo "push 거절 — ${i}회차, 재시도"
+            sleep $((i * 5))
+          done
+          echo "::error::5회 재시도 후에도 push 실패"
+          exit 1
