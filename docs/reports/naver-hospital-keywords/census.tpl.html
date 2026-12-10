@@ -1,0 +1,564 @@
+<title>병의원 키워드 전수조사 설계</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#f7f8f6; --surface:#ffffff; --surface-2:#eef1ed; --sunken:#e9ede9;
+  --ink:#151a18; --ink-2:#414a47; --ink-3:#6d7a75;
+  --rule:#dfe4df; --rule-strong:#c3ccc6;
+  --accent:#0f5f52; --accent-soft:#e0efe9;
+  --red:#a8332f; --red-soft:#fbeeec; --blue:#256abf; --blue-soft:#eaf1fa;
+  --amber:#eb6834; --amber-soft:#fff4ec; --aqua:#1baf7a;
+  --shadow:0 1px 2px rgba(20,30,26,.05),0 8px 24px -16px rgba(20,30,26,.25);
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;
+  --ground:#121513; --surface:#1a1e1c; --surface-2:#232825; --sunken:#171b19;
+  --ink:#eef2ef; --ink-2:#b9c2be; --ink-3:#8b958f;
+  --rule:#2c322e; --rule-strong:#3d443f;
+  --accent:#5cc0a8; --accent-soft:#17332c;
+  --red:#e88b87; --red-soft:#2e1a19; --blue:#6da7ec; --blue-soft:#17253a;
+  --amber:#f08a5f; --amber-soft:#2e2019; --aqua:#49c79a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#121513; --surface:#1a1e1c; --surface-2:#232825; --sunken:#171b19;
+  --ink:#eef2ef; --ink-2:#b9c2be; --ink-3:#8b958f;
+  --rule:#2c322e; --rule-strong:#3d443f;
+  --accent:#5cc0a8; --accent-soft:#17332c;
+  --red:#e88b87; --red-soft:#2e1a19; --blue:#6da7ec; --blue-soft:#17253a;
+  --amber:#f08a5f; --amber-soft:#2e2019; --aqua:#49c79a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 90px}
+.col{max-width:730px}
+h1,h2,h3{font-family:"Gowun Batang",Batang,serif;font-weight:700;text-wrap:balance;line-height:1.3;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{padding:60px 0 32px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:500}
+h1{font-size:clamp(32px,5vw,52px);margin:14px 0 0;letter-spacing:-.01em}
+.standfirst{max-width:660px;margin:20px 0 0;font-size:17.5px;color:var(--ink-2)}
+.meta{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border:1px solid var(--rule);
+  border-radius:3px;background:var(--surface);overflow:hidden}
+.meta div{flex:1 1 200px;padding:14px 18px;border-right:1px solid var(--rule)}
+.meta div:last-child{border-right:0}
+.meta dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);margin:0}
+.meta dd{margin:5px 0 0;font-size:14px;font-weight:500;line-height:1.5}
+section{padding-top:56px}
+h2{font-size:clamp(23px,3vw,31px);margin-top:10px}
+h3{font-size:18px;margin:34px 0 10px}
+p{margin:15px 0} .lede{font-size:17px;color:var(--ink-2)}
+.warn{border-left:3px solid var(--red);background:var(--red-soft);padding:18px 22px;
+  border-radius:0 3px 3px 0;margin:24px 0;font-size:15px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:18px 22px;
+  border-radius:0 3px 3px 0;margin:24px 0;font-size:15px}
+.amber{border-left:3px solid var(--amber);background:var(--amber-soft);padding:18px 22px;
+  border-radius:0 3px 3px 0;margin:24px 0;font-size:15px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:24px;box-shadow:var(--shadow)}
+.scroll{overflow-x:auto}
+figure{margin:30px 0 0}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:12px;line-height:1.6}
+.fig-title{font-weight:600;font-size:15px;color:var(--ink);margin-bottom:2px;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:500;border-bottom:1px solid var(--rule-strong)}
+tbody tr:hover{background:var(--sunken)}
+td.n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:26px}
+.phase>div{background:var(--surface);padding:20px}
+.phase .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:500}
+.phase h3{margin:8px 0 8px;font-size:16.5px}
+.phase p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:26px}
+.axis{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px;
+  box-shadow:var(--shadow)}
+.axis h3{margin:0 0 4px;font-size:17px}
+.axis .cnt{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3)}
+.axis .ex{margin-top:12px;font-size:13px;color:var(--ink-2);line-height:1.8}
+.axis .ex b{color:var(--ink);font-weight:500}
+.steps{counter-reset:s;list-style:none;padding:0;margin:24px 0 0}
+.steps li{counter-increment:s;position:relative;padding:18px 20px 18px 62px;
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:30px;height:30px;
+  border-radius:50%;background:var(--accent);color:var(--ground);display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500}
+.steps b{display:block;font-size:15.5px;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--ink-2)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:24px}
+.ideas>div{background:var(--surface);padding:17px 19px}
+.ideas b{display:block;font-size:14.5px;margin-bottom:4px}
+.ideas span{font-size:13px;color:var(--ink-2);line-height:1.6}
+pre{background:var(--sunken);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;
+  overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;margin:16px 0}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em}
+svg{display:block;width:100%;height:auto}
+#tip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:var(--ground);
+  padding:8px 11px;border-radius:3px;font-size:12.5px;line-height:1.55;
+  font-family:"IBM Plex Mono",monospace;white-space:nowrap;opacity:0;transition:opacity .1s}
+#tip.on{opacity:1}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">리서치 · 기술 · 기획 · 브레인스토밍</div>
+  <h1>병의원 키워드 전수조사 설계</h1>
+  <p class="standfirst">「정형외과」가 아니라 「대구정형외과」가 중요하다 — 이 전제는 맞는가.
+    기존 83개 키워드로 먼저 검증한 뒤, 전국 <b>지역 × (진료과·증상·병명)</b>을
+    실제로 훑을 수 있는 수집 시스템을 설계했다.</p>
+  <div class="meta">
+    <div><dt>파일럿 데이터</dt><dd id="m-pilot"></dd></div>
+    <div><dt>설계 규모</dt><dd id="m-scale"></dd></div>
+    <div><dt>1차 지표</dt><dd>월간 검색수(회) · 검색광고 API</dd></div>
+    <div><dt>상태</dt><dd>설계 완료 · 수집 미착수</dd></div>
+  </div>
+</header>
+
+<section class="col" id="status">
+  <div class="eyebrow">먼저 상태</div>
+  <h2>지금 할 수 있는 것과 없는 것</h2>
+  <div class="warn"><strong>전수조사 데이터는 아직 없다.</strong>
+    이 작업 환경에서 네이버 데이터랩·검색 API 도구가 빠졌고, 검색광고 API 키도 없다.
+    <b>지역+증상·지역+병명 키워드는 단 한 건도 수집된 적이 없다.</b>
+    따라서 아래 수치 중 「실측」이라 표시된 것은 전부 기존 83개 키워드에서 나온 것이고,
+    전수조사 결과가 아니다. 없는 숫자를 지어내지 않았다.</div>
+  <p class="lede">그래서 이 문서는 세 가지를 한다. <b>①</b> 기존 데이터로 「지역 키워드가 더 중요하다」는
+    전제가 어디까지 맞는지 검증하고, <b>②</b> 전수조사의 규모·비용·순서를 숫자로 산정하고,
+    <b>③</b> 키만 꽂으면 도는 수집기를 만들어 둔다. AI 검색 시대에 이 데이터가 어디에 쓰이는지도 함께 설계했다.</p>
+  <div class="phase">
+    <div><span class="tag">리서치</span><h3>무엇을 믿을 수 있나</h3>
+      <p>검색광고 API 인증 방식을 공식 샘플 저장소에서 직접 확인했다. 공식 스펙 문서는 SPA 렌더링과
+        도메인 차단으로 자동 확인이 불가능해, 미확인 항목은 코드에 그대로 표시해 뒀다.</p></div>
+    <div><span class="tag">기술</span><h3>무엇으로 모으나</h3>
+      <p>데이터랩(상대지수)이 아니라 검색광고 키워드도구(절대 검색수)가 본선이다.
+        레이트리밋·체크포인트·재개를 갖춘 수집기를 작성했다.</p></div>
+    <div><span class="tag">기획</span><h3>얼마나 모으나</h3>
+      <p>지역 축을 시도 → 시군구 → 읍면동으로 넓힐 때 조합 수가 어떻게 폭증하는지 계산하고,
+        단계적으로 자르는 순서를 정했다.</p></div>
+    <div><span class="tag">보고</span><h3>무엇을 읽어내나</h3>
+      <p>전수조사가 열어주는 분석 12가지를 정리하고, AI 검색(AEO·GEO)에서
+        지역+증상·병명 축이 왜 핵심인지 연결했다.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">검증 · 실측</div>
+    <h2>전제는 과마다 다르게 맞는다</h2>
+    <p class="lede">「전국 진료과명」 하나와 「7대 광역시명+진료과」 일곱 개의 합을 같은 자로 비교했다.
+      배율이 1에 가까울수록 <b>지역 키워드가 이미 전국 키워드만큼 크다</b>는 뜻이다.</p>
+  </div>
+  <figure>
+    <div class="panel"><div id="ratio-chart"></div></div>
+    <figcaption><span class="fig-title">그림 1 · 전국 단독 ÷ 7대 도시 지역 키워드 합산 (실측)</span>
+      막대가 짧을수록 지역 키워드의 비중이 크다. 막대에 마우스를 올리면 전국·지역 원값이 나온다.
+      7대 광역시 <b>광역시명만</b> 더한 값이라 시군구·상권을 넣으면 모든 막대가 더 짧아진다.</figcaption>
+  </figure>
+  <div class="col">
+    <p><b>성형외과는 이미 0.98배다.</b> 7대 도시 광역시명만 더했는데도 전국 단독 키워드와 같은 크기가 됐다.
+      시군구·상권까지 넣으면 <b>지역 키워드 합이 전국 키워드를 넘어선다</b>는 뜻이고,
+      말씀하신 전제가 가장 강하게 맞는 과다.</p>
+    <p>반대쪽 끝에 <b>내과가 24.3배</b>로 서 있다. 같은 논리로 읽으면 내과는 지역명으로 검색되지 않는 과다.
+      그런데 이것이 「내과는 로컬이 아니다」라는 뜻일까. 아니다 —
+      <b>내과를 찾는 사람은 「감기」「복통」처럼 증상으로 검색</b>하고, 그 증상 키워드에 지역을 붙이는
+      행동이 따로 있다. 이 분석에는 증상 축이 없어서 그 몫이 통째로 비어 있다.</p>
+    <div class="note"><strong>이것이 전수조사가 필요한 첫 번째 이유다.</strong>
+      진료과 축만으로는 과마다 포착률이 24배까지 벌어진다. 증상·병명 축을 더해야
+      「이 과의 로컬 수요가 실제로 얼마인가」를 같은 기준으로 비교할 수 있다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">검증 · 실측</div>
+    <h2>지역 축을 좁힐수록 합이 커진다</h2>
+    <p class="lede">광역시명 하나를 상권명 하나로 바꿨을 뿐인데 규모가 2배 안팎으로 뛴다.
+      자치구를 전부 재면 어디까지 올라갈지는 <b>재봐야 안다</b>.</p>
+  </div>
+  <figure>
+    <div class="panel"><div id="pair-chart"></div></div>
+    <figcaption><span class="fig-title">그림 2 · 광역시명 vs 상권명 (실측 · 4쌍)</span>
+      수집된 상권 키워드는 이 네 개뿐이다. 동성로·둔산동·구월동 등은 재지 않았다.</figcaption>
+  </figure>
+  <div class="col">
+    <p>서울 하나만 놓고 봐도 「서울피부과 100.0」에 「강남피부과 215.2」를 더하면 벌써 315다.
+      서울 자치구는 25개이고, 그중 피부과 수요가 몰리는 곳이 강남만일 리 없다.
+      <b>지역 축을 어디까지 쪼갤 때 합산이 전국 키워드를 역전하는가</b> — 이것이 전수조사의
+      두 번째 질문이고, 이 질문에 답하면 광고 예산을 어느 입도(granularity)로 짤지가 정해진다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">기획</div>
+    <h2>세 개의 축, 세 단계의 지역</h2>
+    <p class="lede">전수조사의 대상은 <b>지역 × 용어</b>다. 용어 축을 셋으로 나눈 이유는
+      환자가 병원을 찾는 경로가 셋이기 때문이다.</p>
+  </div>
+  <div class="axes" id="axis-cards"></div>
+  <div class="col">
+    <p>지역 축은 한 번에 전국을 훑지 않는다. <b>시도 17 → 시군구 → 읍면동·상권</b> 순으로 넓히면서
+      각 단계에서 「다음 단계로 내려갈 가치가 있는가」를 검색수로 판정한다.
+      검색수가 바닥인 지역을 더 쪼개는 것은 호출만 쓰고 얻는 게 없다.</p>
+  </div>
+  <figure>
+    <div class="panel scroll"><table id="tbl-scale"></table></div>
+    <figcaption><span class="fig-title">그림 3 · 지역 단계별 조합 수와 소요 (설계값)</span>
+      지역 1곳당 조합 = 진료과 <span id="n-dept"></span> + 증상 <span id="n-sym"></span> +
+      병명 <span id="n-dis"></span> = <span id="n-per"></span>개.
+      배치는 요청당 5개 키워드 기준이고, 소요 시간은 초당 0.6회 호출이 끊기지 않는다는 가정이다.
+      시군구·읍면동 수는 행정구역 개편으로 바뀌므로 근사값이며, 실제 목록은 행정표준코드에서 받는다.</figcaption>
+  </figure>
+  <div class="col">
+    <div class="amber"><strong>읍면동까지 38만 조합, 연속 수집으로 약 1.5일이다.</strong>
+      생각보다 짧다 — 시간은 이 설계의 병목이 아니다. 진짜 문제는 두 가지다.
+      하나는 <b>호출 제한</b>이다. 위 소요는 끊김 없는 이상값이고, 실제로는 1014·1016에 걸려
+      백오프가 붙으므로 며칠로 늘어날 수 있다. 다른 하나가 더 크다 —
+      <b>38만 조합의 대부분은 검색수가 0이다.</b> 「전국 모든 행정동 × 모든 용어」를 다 긁으면
+      쓰레기가 9할이고, 그걸 걸러내는 일이 수집보다 비싸진다.
+      그래서 <b>단계마다 검색수 바닥 지역을 쳐내는 가지치기</b>가 설계의 핵심이다 —
+      시군구 단계에서 하위 40%를 떨어내면 3단계 조합이 1/3로 줄고, 남은 것의 밀도는 올라간다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">기술</div>
+    <h2>왜 데이터랩이 아니라 검색광고 API인가</h2>
+  </div>
+  <figure>
+    <div class="panel"><div id="pipe"></div></div>
+    <figcaption><span class="fig-title">그림 4 · 2단 수집 구조</span>
+      1차로 절대 검색수를 전수로 긁고, 그중 상위만 2차로 추이·계절성을 덧입힌다.</figcaption>
+  </figure>
+  <div class="col">
+    <p>데이터랩 검색어트렌드는 <b>요청 안의 최댓값을 100으로 둔 상대지수</b>만 준다.
+      요청이 다르면 값을 비교할 수 없어, 수만 개 키워드를 한 자로 재려면 모든 요청에 앵커를 끼우고
+      사후 보정해야 한다. 기존 83개 키워드 분석이 실제로 그렇게 만들어졌다.
+      그래도 <b>「월 몇 회」는 끝내 알 수 없다.</b></p>
+    <p>전수조사의 1차 지표는 절대 검색수여야 한다. 광고 예산을 붙이려면 「이 키워드가 월 1,200회」여야지
+      「지수 161」로는 아무것도 못 한다. 그래서 <b>검색광고 키워드도구가 본선</b>이고,
+      데이터랩은 상위 키워드의 계절·추이를 덧입히는 보조로 돌린다.</p>
+    <h3>검증된 것과 확인이 남은 것</h3>
+    <p><b>인증은 공식 샘플 저장소에서 직접 확인했다.</b>
+      서명은 <code>base64(HMAC-SHA256("{timestamp}.{method}.{uri}", secret))</code>이고
+      헤더는 <code>X-Timestamp</code> · <code>X-API-KEY</code> · <code>X-Customer</code> ·
+      <code>X-Signature</code>, 기준 주소는 <code>https://api.searchad.naver.com</code>다.
+      재시도가 필요한 에러코드도 확인했다 — <b>1014</b>(최대 허용개수 초과)와 <b>1016</b>(Too many connections).</p>
+    <div class="warn"><strong>엔드포인트 경로와 응답 필드명은 자동 확인에 실패했다.</strong>
+      공식 스펙 사이트가 JavaScript로 렌더링되는 SPA이고 개발자 문서 도메인은 접근이 차단돼 있다.
+      수집기 코드에서 이 부분만 <code>SPEC</code> 블록 하나로 몰아 두고
+      「실행 전 공식 문서와 1회 대조할 것」이라고 적어 뒀다. 나머지 코드는 그 블록만 맞으면 그대로 돈다.</div>
+    <pre id="spec-code"></pre>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">기술</div>
+    <h2>수집기가 이미 해결해 둔 것</h2>
+  </div>
+  <div class="phase">
+    <div><span class="tag">재개</span><h3>중단되면 이어서</h3>
+      <p>배치마다 완료 표시를 남긴다. 며칠짜리 수집이 끊겨도 처음부터 다시 돌지 않는다.</p></div>
+    <div><span class="tag">백오프</span><h3>막히면 물러섰다가</h3>
+      <p>1014·1016과 429·5xx에서 1초 → 2 → 4초로 늘려가며 최대 60초까지 기다린 뒤 재시도한다.</p></div>
+    <div><span class="tag">정제</span><h3>「&lt; 10」을 숫자로</h3>
+      <p>검색수가 적으면 문자열이 온다. 보수적으로 환산하고, 연관키워드 확장분은 버려
+        요청한 조합만 남긴다.</p></div>
+    <div><span class="tag">저장</span><h3>바로 질의 가능하게</h3>
+      <p>SQLite에 지역·축·용어를 분해해 넣는다. 수집 도중에도 집계를 돌릴 수 있다.</p></div>
+  </div>
+  <div class="col">
+    <p class="lede" style="margin-top:22px">저장소의 <code>tools/keyword-census/</code>에 있다.
+      키 세 개를 환경변수로 넣고 단계 이름만 주면 돈다.</p>
+    <pre>export NAVER_AD_API_KEY=... NAVER_AD_SECRET=... NAVER_AD_CUSTOMER=...
+python3 collect.py "1단계 · 시도"      # 1,887조합 · 378배치 · 약 11분
+python3 collect.py "2단계 · 7대도시 자치구"
+python3 collect.py "3단계 · 주요 상권"</pre>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">AI 검색</div>
+    <h2>왜 증상·병명 축이 AI 시대의 핵심인가</h2>
+    <p class="lede">사람이 AI에게 병원을 물을 때 쓰는 말은 「대구정형외과」가 아니라
+      <b>「대구에서 허리디스크 잘 보는 데 어디야」</b>다. 전수조사의 증상·병명 축이
+      그대로 AI 질의의 원형(原形)이다.</p>
+  </div>
+  <div class="ideas" id="ai-grid"></div>
+  <div class="col">
+    <div class="amber"><strong>단, 네이버 AI 브리핑은 건강 정보를 가려 쓴다.</strong>
+      업계 자료에 따르면 네이버는 건강 영역에서 상급종합병원·학회 등 공신력 있는 출처만으로
+      요약을 만든다고 설명한다. <b>병원 블로그 글이 브리핑에 직접 인용되기는 어렵다</b>는 뜻이다.
+      또 병원명이나 「지역+진료과」 질의에서는 브리핑 자리 자체가 거의 없고 플레이스 순위가 승부처라는
+      관찰도 있다. 이 자료들은 대행사 블로그가 출처라 공식 확인은 되지 않았다.</div>
+    <p>그래서 AI 축의 실질적 쓸모는 「브리핑에 인용되기」가 아니라 두 가지다.
+      첫째 <b>질문 세트 설계</b> — 전수조사에서 검색수가 확인된 증상·병명을 질문형으로 바꿔
+      홈페이지 FAQ와 블로그 제목에 심는다. 둘째 <b>수요 발견</b> — 지금까지 아무도 재지 않은
+      「지역+증상」 조합에서 검색수가 나오는 지점을 찾는 것이다. 이건 AI가 아니라 사람이 쓰는 검색어이고,
+      그래서 광고로 바로 살 수 있다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="eyebrow">브레인스토밍</div>
+    <h2>전수조사가 열어주는 것</h2>
+    <p class="lede">지금 83개로는 못 하고, 전수 데이터가 있어야 가능한 분석들이다.</p>
+  </div>
+  <div class="ideas" id="idea-grid"></div>
+</section>
+
+<section class="col">
+  <div class="eyebrow">실행</div>
+  <h2>선행조건 세 가지와 순서</h2>
+  <ol class="steps">
+    <li><b>네이버 검색광고 API 키 (필수 · 즉시 가능)</b>
+      <span>manage.searchad.naver.com → 도구 → API 사용 관리에서 발급한다.
+      광고 계정만 있으면 되고 비용은 없다. 발급 즉시 1단계(시도 17개, 약 11분)를 돌려
+      데이터가 실제로 어떤 모양으로 오는지부터 확인한다 —
+      이때 <code>SPEC</code> 블록의 필드명 대조가 함께 끝난다.</span></li>
+    <li><b>행정표준코드 지역 목록 (2단계부터)</b>
+      <span>행정안전부 행정표준코드관리시스템에서 법정동·행정동 코드를 받아
+      <code>regions_full.csv</code>로 넣는다. 지금 코드에 들어 있는 시군구·상권 목록은
+      코드 동작 확인용 씨앗이지 전국 전수가 아니다.</span></li>
+    <li><b>용어 축 큐레이션 (품질을 가르는 지점)</b>
+      <span>증상·병명 각 40개는 씨앗이다. 실제로는 진료과별로 환자가 쓰는 말
+      (「디스크」vs「추간판탈출증」)을 골라야 하고, 이 선택이 전수조사의 품질을 거의 결정한다.
+      1단계 결과의 연관키워드를 역으로 읽어 축을 넓히는 방법이 가장 빠르다.</span></li>
+  </ol>
+  <div class="note"><strong>권하는 순서</strong> — 1단계(시도)를 먼저 돌려 ① 스펙 대조 ② 축 품질 확인
+    ③ 「지역 키워드 합이 전국을 언제 역전하는가」의 1차 답을 얻는다. 여기까지 반나절이면 끝난다.
+    그 결과를 보고 2·3단계의 범위를 정하는 것이 38만 조합을 무작정 긁는 것보다 훨씬 빠르다.</div>
+</section>
+
+<footer>
+  파일럿 출처 — 네이버 데이터랩 검색어트렌드 API, 83개 키워드 × 36개월(2023.09–2026.08), 2026-09-09 수집.
+  「실측」 표시가 있는 수치만 이 데이터에서 나왔고, 전수조사 수치는 아직 없다.<br>
+  인증 방식 출처 — <span class="mono">github.com/naver/searchad-apidoc</span> 공식 샘플 (직접 확인).
+  엔드포인트·필드명은 미확인.<br>
+  수집기 — <span class="mono">tools/keyword-census/</span> · 파일럿 분석 — <span class="mono">docs/reports/naver-hospital-keywords/</span><br>
+  이 문서는 검색 수요 통계와 수집 설계만 다루며, 의료광고법에 따라 치료 효과·전후 비교·최상급 표현을 쓰지 않는다.
+</footer>
+</div>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('dataset').textContent);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f1 = n => n.toFixed(1), nf = n => n.toLocaleString('ko-KR');
+const tip = document.getElementById('tip');
+const showTip = (e, h) => { tip.innerHTML = h; tip.classList.add('on');
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY - r.height - 12;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y < 8) y = e.clientY + 18;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
+const hideTip = () => tip.classList.remove('on');
+addEventListener('scroll', hideTip, { passive: true });
+
+document.getElementById('m-pilot').textContent =
+  `${D.pilot.keywords}개 키워드 · ${D.pilot.months}개월 (${D.pilot.period})`;
+document.getElementById('m-scale').textContent =
+  `지역 1곳당 ${D.taxonomy.perRegion}조합 · 시군구 기준 ${nf(D.scale[1].combos)}`;
+
+/* ── 그림 1 · 배율 막대 ───────────────────────────── */
+{
+  const rows = D.ratios, W = 1040, RH = 46, ML = 92, MR = 104, MT = 26;
+  const H = MT + rows.length * RH + 34;
+  const max = Math.max(...rows.map(r => r.ratio));
+  const bw = W - ML - MR;
+  const px = v => (v / max) * bw;
+  const one = ML + px(1);
+  const bars = rows.map((r, i) => {
+    const y = MT + i * RH, w = Math.max(2, px(r.ratio));
+    const col = r.ratio <= 1.5 ? '--aqua' : r.ratio >= 10 ? '--red' : '--blue';
+    return `<rect class="rbar" data-i="${i}" x="${ML}" y="${y}" width="${w.toFixed(1)}" height="26"
+        rx="2" style="fill:var(${col})" opacity=".9"/>
+      <text x="${ML - 12}" y="${y + 18}" text-anchor="end" style="fill:var(--ink);font-size:14px;
+        font-weight:500;font-family:'IBM Plex Sans KR',sans-serif">${r.dept}</text>
+      <text x="${(ML + w + 10).toFixed(1)}" y="${y + 18}" style="fill:var(--ink);font-size:13.5px;
+        font-weight:500;font-family:'IBM Plex Mono',monospace">${r.ratio.toFixed(2)}배</text>`;
+  }).join('');
+  document.getElementById('ratio-chart').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="진료과별 전국 대비 지역 키워드 배율">
+      <line x1="${one.toFixed(1)}" y1="${MT - 8}" x2="${one.toFixed(1)}" y2="${MT + rows.length * RH - 8}"
+        style="stroke:var(--rule-strong)" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="${(one + 6).toFixed(1)}" y="${MT - 12}" style="fill:var(--ink-3);font-size:11px;
+        font-family:'IBM Plex Mono',monospace">1배 — 지역 합이 전국과 같아지는 선</text>
+      ${bars}</svg>`;
+  document.querySelectorAll('.rbar').forEach(el => {
+    const r = rows[+el.dataset.i];
+    el.addEventListener('mousemove', e => showTip(e,
+      `<b>${r.dept}</b><br>전국 단독 ${f1(r.nat)} (3년 ${r.natG >= 0 ? '+' : ''}${r.natG}%)<br>` +
+      `지역 합산 ${f1(r.loc)} (3년 ${r.locG >= 0 ? '+' : ''}${r.locG}%)<br>배율 ${r.ratio.toFixed(2)}배`));
+    el.addEventListener('mouseleave', hideTip);
+  });
+}
+
+/* ── 그림 2 · 상권 쌍 ─────────────────────────────── */
+{
+  const rows = D.pairs, W = 1040, RH = 54, ML = 118, MR = 120, MT = 20;
+  const H = MT + rows.length * RH + 16;
+  const max = Math.max(...rows.map(r => r.dv)) * 1.06;
+  const bw = W - ML - MR, px = v => (v / max) * bw;
+  const bars = rows.map(r => {
+    const i = rows.indexOf(r), y = MT + i * RH;
+    return `<text x="${ML - 12}" y="${y + 16}" text-anchor="end" style="fill:var(--ink-3);
+        font-size:12.5px;font-family:'IBM Plex Sans KR',sans-serif">${r.metro}</text>
+      <rect x="${ML}" y="${y + 4}" width="${px(r.mv).toFixed(1)}" height="15" rx="2"
+        style="fill:var(--ink-3)" opacity=".5"/>
+      <text x="${(ML + px(r.mv) + 8).toFixed(1)}" y="${y + 16}" style="fill:var(--ink-3);
+        font-size:12px;font-family:'IBM Plex Mono',monospace">${f1(r.mv)}</text>
+      <text x="${ML - 12}" y="${y + 38}" text-anchor="end" style="fill:var(--ink);font-size:13px;
+        font-weight:600;font-family:'IBM Plex Sans KR',sans-serif">${r.dist}</text>
+      <rect x="${ML}" y="${y + 26}" width="${px(r.dv).toFixed(1)}" height="15" rx="2"
+        style="fill:var(--accent)"/>
+      <text x="${(ML + px(r.dv) + 8).toFixed(1)}" y="${y + 38}" style="fill:var(--ink);
+        font-size:12.5px;font-weight:600;font-family:'IBM Plex Mono',monospace">${f1(r.dv)}
+        <tspan style="fill:var(--accent)"> ${r.x.toFixed(2)}배</tspan></text>`;
+  }).join('');
+  document.getElementById('pair-chart').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="광역시명과 상권명 키워드 규모 비교">${bars}</svg>`;
+}
+
+/* ── 축 카드 ─────────────────────────────────────── */
+{
+  const ax = [
+    ['진료과', D.taxonomy.depts, '병원을 과로 찾는 경로', ['대구정형외과','부산피부과','강남치과']],
+    ['증상', D.taxonomy.symptoms, '아픈 곳으로 찾는 경로 — 과를 모를 때', ['대구허리통증','부산무릎통증','수원두통']],
+    ['병명', D.taxonomy.diseases, '진단을 알고 찾는 경로 — 전환이 가장 가깝다', ['대구디스크','부산임플란트','대전라식']],
+  ];
+  document.getElementById('axis-cards').innerHTML = ax.map(([n, c, d, ex]) =>
+    `<div class="axis"><h3>${n}</h3><div class="cnt">씨앗 ${c}개</div>
+      <div class="ex" style="color:var(--ink-3);margin-top:8px">${d}</div>
+      <div class="ex">${ex.map(e => `<b>${e}</b>`).join(' · ')}</div></div>`).join('');
+}
+
+/* ── 그림 3 · 규모 표 ────────────────────────────── */
+{
+  const QPS = 0.6, PER_CALL = 5;
+  const rows = D.scale.map(s => {
+    const batches = Math.ceil(s.combos / PER_CALL);
+    const sec = batches / QPS;
+    const t = sec < 3600 ? `${Math.round(sec / 60)}분`
+      : sec < 86400 ? `${(sec / 3600).toFixed(1)}시간` : `${(sec / 86400).toFixed(1)}일`;
+    return { ...s, batches, t };
+  });
+  document.getElementById('tbl-scale').innerHTML =
+    `<thead><tr><th>지역 단계</th><th>지역 수</th><th>조합 수</th><th>API 배치</th>
+      <th>연속 수집 소요</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td><b>${r.label}</b></td><td class="n">${nf(r.n)}</td>
+      <td class="n">${nf(r.combos)}</td><td class="n">${nf(r.batches)}</td>
+      <td class="n">${r.t}</td></tr>`).join('') + '</tbody>';
+  document.getElementById('n-dept').textContent = D.taxonomy.depts;
+  document.getElementById('n-sym').textContent = D.taxonomy.symptoms;
+  document.getElementById('n-dis').textContent = D.taxonomy.diseases;
+  document.getElementById('n-per').textContent = D.taxonomy.perRegion;
+}
+
+/* ── 그림 4 · 파이프라인 ─────────────────────────── */
+{
+  const W = 1040, H = 268, bw = 206, bh = 86, y = 58, gap = 44;
+  const boxes = [
+    ['조합 생성', 'taxonomy.py', '지역 × 용어\n중복 제거', '--ink-3'],
+    ['1차 · 절대 검색수', '검색광고 키워드도구', '월간검색수 PC/모바일\n경쟁정도 · 광고수', '--accent'],
+    ['가지치기', '검색수 하위 컷', '다음 단계로 내려갈\n지역만 남긴다', '--amber'],
+    ['2차 · 추이', '데이터랩 검색어트렌드', '상위 키워드만\n계절·3년 추이', '--blue'],
+  ];
+  const parts = boxes.map(([t, s, b, c], i) => {
+    const x = 20 + i * (bw + gap);
+    const arrow = i < boxes.length - 1
+      ? `<path d="M${x + bw + 10} ${y + bh / 2} L${x + bw + gap - 10} ${y + bh / 2}"
+          style="stroke:var(--rule-strong);fill:none" stroke-width="1.5"/>
+         <path d="M${x + bw + gap - 16} ${y + bh / 2 - 5} L${x + bw + gap - 10} ${y + bh / 2}
+          L${x + bw + gap - 16} ${y + bh / 2 + 5}" style="stroke:var(--rule-strong);fill:none"
+          stroke-width="1.5" stroke-linejoin="round"/>` : '';
+    return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4"
+        style="fill:var(--surface-2);stroke:var(${c})" stroke-width="1.5"/>
+      <text x="${x + 16}" y="${y + 26}" style="fill:var(${c});font-size:13.5px;font-weight:600;
+        font-family:'IBM Plex Sans KR',sans-serif">${t}</text>
+      <text x="${x + 16}" y="${y + 45}" style="fill:var(--ink-2);font-size:11.5px;
+        font-family:'IBM Plex Mono',monospace">${s}</text>
+      ${b.split('\n').map((l, k) => `<text x="${x + 16}" y="${y + 63 + k * 15}"
+        style="fill:var(--ink-3);font-size:11px;font-family:'IBM Plex Sans KR',sans-serif">${l}</text>`).join('')}
+      ${arrow}`;
+  }).join('');
+  document.getElementById('pipe').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2단 수집 파이프라인 구조도">
+      <text x="20" y="28" style="fill:var(--ink-3);font-size:11.5px;letter-spacing:.1em;
+        font-family:'IBM Plex Mono',monospace">수집 파이프라인</text>
+      ${parts}
+      <text x="20" y="${y + bh + 34}" style="fill:var(--ink-3);font-size:12px;
+        font-family:'IBM Plex Sans KR',sans-serif">1차는 전수 — 절대 검색수가 있어야 광고 예산을 붙일 수 있다.</text>
+      <text x="20" y="${y + bh + 54}" style="fill:var(--ink-3);font-size:12px;
+        font-family:'IBM Plex Sans KR',sans-serif">2차는 선별 — 데이터랩은 상대지수뿐이라 전수에 쓰면 비교가 깨진다.</text>
+    </svg>`;
+}
+
+/* ── SPEC 코드 블록 ──────────────────────────────── */
+document.getElementById('spec-code').textContent =
+`SPEC = {                          # ← 실행 전 공식 문서와 대조할 유일한 블록
+    'uri': '/keywordstool',
+    'hint_param': 'hintKeywords',
+    'max_hints_per_call': 5,
+    'list_field': 'keywordList',
+    'fields': {
+        'relKeyword': 'keyword',
+        'monthlyPcQcCnt': 'pc',       # 월간 검색수 (PC)
+        'monthlyMobileQcCnt': 'mobile',
+        'compIdx': 'comp',            # 경쟁정도 — 낮음/중간/높음
+        'plAvgDepth': 'ad_depth',     # 월평균 노출 광고수
+    },
+}`;
+
+/* ── AI / 브레인스토밍 그리드 ────────────────────── */
+{
+  const ai = [
+    ['질문형 키워드 변환', '「대구허리통증」의 검색수가 확인되면 「대구에서 허리 통증 어느 과로 가야 하나요」를 FAQ 제목으로 쓴다. 검색수가 근거가 된다.'],
+    ['증상 → 과 매핑표', '전수 데이터에서 증상 키워드가 어느 과 키워드와 함께 움직이는지 보면, AI가 참조할 「증상-진료과」 사실 구조를 만들 수 있다.'],
+    ['플레이스가 승부처인 구간 식별', '브리핑 자리가 없는 질의(병원명·지역+진료과)와 있는 질의(증상·병명)를 나눠 예산을 다르게 붙인다.'],
+    ['스키마 대상 선정', 'MedicalClinic·FAQPage 스키마를 어느 페이지에 넣을지를 검색수 순으로 정한다. 전부 넣는 것은 비용만 든다.'],
+  ];
+  document.getElementById('ai-grid').innerHTML = ai.map(([b, s]) =>
+    `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const ideas = [
+    ['역전점 지도', '지역 축을 어디까지 쪼갤 때 지역 합이 전국 키워드를 넘는가. 과마다 다를 것이고, 그 입도가 곧 예산 단위다.'],
+    ['증상 포착률', '내과 24.3배가 증상 축을 더하면 몇 배까지 내려오는가. 과별 「진료과명으로 안 잡히는 수요」의 크기.'],
+    ['공급 대비 수요', '심평원 병원 수를 붙이면 병원 1곳당 검색수가 나온다. 이것이 진짜 경쟁도다.'],
+    ['CPC 지도', '검색광고가 주는 경쟁정도·노출광고수로 지역×과 단위 진입 비용을 지도화한다.'],
+    ['상권 발견', '아무도 안 쟀지만 검색수가 나오는 상권명을 찾는다. 선점 비용이 가장 싼 자리.'],
+    ['증상-병명 전환 경로', '「허리통증」 → 「디스크」 → 「척추관협착증」으로 말이 바뀌는 길목. 단계마다 환자의 결심 정도가 다르다.'],
+    ['계절 캘린더 전국판', '과 × 지역 × 월. 지금은 7대 도시 7개 과만 있다.'],
+    ['인구 대비 과잉·과소', '지역 인구로 나눠 검색이 인구보다 많은/적은 지역을 찾는다. 원정 진료 수요의 단서.'],
+    ['신규 개원 입지 점수', '수요 - 공급 - 진입비용을 한 점수로. 개원 컨설팅 상품이 된다.'],
+    ['브랜드 vs 일반어 비중', '「OO병원」 검색과 「지역+과」 검색의 비율. 브랜드가 약한 병원일수록 일반어 의존도가 높다.'],
+    ['이탈 경보', '특정 지역·과의 검색수가 추세를 벗어나 꺾이면 알림. 담당 계정의 조기 경보.'],
+    ['제안서 자동화', '지역·과만 넣으면 수요·경쟁·계절·예산안이 나오는 제안서 생성기. 지금 수작업으로 하는 일.'],
+  ];
+  document.getElementById('idea-grid').innerHTML = ideas.map(([b, s]) =>
+    `<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+})();
+</script>
