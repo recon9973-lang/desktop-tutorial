@@ -28,6 +28,7 @@ on:
           - '1단계 · 시도'
           - '2단계 · 7대도시 자치구'
           - '3단계 · 주요 상권'
+          - '4단계 · 전국 시군구'
       bids_top:
         description: '입찰가(CPC) 보강 상위 N개 — 0이면 건너뜀'
         required: false
@@ -43,7 +44,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 330   # 전국 시군구 5,040회 기준 20~30분
     steps:
       - uses: actions/checkout@v4
 
@@ -75,6 +76,11 @@ jobs:
       - name: 키워드 조합 생성
         working-directory: tools/keyword-census
         run: python3 taxonomy.py
+
+      - name: 앞선 단계 결과 되읽기 (누적)
+        run: |
+          node tools/keyword-census/collect.cjs --import \
+            docs/reports/naver-hospital-keywords/census-raw.csv
 
       - name: 검색량 수집
         working-directory: tools/keyword-census
