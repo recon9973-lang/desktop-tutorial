@@ -17,6 +17,7 @@
   --c1:#0b8f74; --c2:#eb6834; --c3:#256abf; --c4:#a8332f;
   --c1-soft:#e2f2ee; --c2-soft:#fdeee6; --c3-soft:#e9f0fb; --c4-soft:#fbecea;
   --good:#0b8f74; --warn:#eb6834;
+  --on1:#151a18; --on2:#151a18; --on3:#ffffff; --on4:#ffffff;
   --shadow:0 1px 2px rgba(20,30,26,.05),0 8px 24px -16px rgba(20,30,26,.25);
 }
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
@@ -28,6 +29,7 @@
   --c1:#2fae92; --c2:#e5763f; --c3:#5293de; --c4:#d96f6b;
   --c1-soft:#163029; --c2-soft:#2e1d13; --c3-soft:#14263a; --c4-soft:#2e1a19;
   --good:#2fae92; --warn:#e5763f;
+  --on1:#121513; --on2:#121513; --on3:#121513; --on4:#121513;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
 }}
 :root[data-theme="dark"]{
@@ -39,6 +41,7 @@
   --c1:#2fae92; --c2:#e5763f; --c3:#5293de; --c4:#d96f6b;
   --c1-soft:#163029; --c2-soft:#2e1d13; --c3-soft:#14263a; --c4-soft:#2e1a19;
   --good:#2fae92; --warn:#e5763f;
+  --on1:#121513; --on2:#121513; --on3:#121513; --on4:#121513;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box}
@@ -66,6 +69,7 @@ h1{font-size:clamp(28px,5.4vw,44px);margin:0 0 16px;font-weight:700}
   overflow:hidden;margin:32px 0 8px}
 .hero div{background:var(--surface);padding:18px 16px}
 .hero .n{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.15;
+  font-variant-numeric:normal;
   font-family:"Noto Serif KR",serif;color:var(--ink)}
 .hero .l{font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.45}
 .hero .l .cmp{display:block;font-size:11.5px;color:var(--ink-3);opacity:.72;margin-top:2px}
@@ -86,6 +90,52 @@ p{margin:0 0 14px;max-width:66ch}
 .key .t{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.02em;
   display:block;margin-bottom:7px}
 .warnbox{border-left-color:var(--c2)} .warnbox .t{color:var(--c2)}
+
+/* 질문-답 카드 */
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:4px 0 26px}
+@media (max-width:620px){.sum{grid-template-columns:1fr}}
+.sum .b{background:var(--surface);border:1px solid var(--rule);border-radius:12px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.sum .q{font-size:12.5px;color:var(--ink-3);margin:0 0 8px;line-height:1.45}
+.sum .a{font-size:clamp(22px,3.6vw,28px);font-weight:700;font-family:"Noto Serif KR",serif;
+  line-height:1.15;color:var(--ink);font-variant-numeric:normal}
+.sum .a small{font-size:14px;font-weight:400;color:var(--ink-3);font-family:"Noto Sans KR",sans-serif}
+.sum .d{font-size:13px;color:var(--ink-2);margin:9px 0 0;line-height:1.6}
+
+/* 세그먼트 막대 — 하나를 쪼갠 것 */
+.seg{display:flex;height:28px;margin:2px 0 0}
+.seg i{display:flex;align-items:center;padding:0 9px;font-size:12.5px;font-weight:700;
+  font-style:normal;white-space:nowrap;overflow:hidden;border-radius:4px;
+  font-variant-numeric:normal;cursor:default}
+.seg i+i{margin-left:2px}
+.seglg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin-top:11px}
+.seglg span{display:inline-flex;align-items:center;gap:6px}
+
+/* 대비 블록 — 두 수를 맞세운다 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:2px 0 0}
+.vs .sd{background:var(--sunken);border-radius:10px;padding:14px 16px;text-align:center}
+.vs .sd .k{font-size:12px;color:var(--ink-3);display:block;margin-bottom:4px}
+.vs .sd .n2{font-size:clamp(19px,3.4vw,25px);font-weight:700;font-family:"Noto Serif KR",serif;
+  line-height:1.15;font-variant-numeric:normal;display:block}
+.vs .sd .u{font-size:11.5px;color:var(--ink-3);display:block;margin-top:3px}
+.vs .md{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--c2);white-space:nowrap;padding:0 2px}
+.vs .md .big{font-size:clamp(17px,3vw,22px);font-family:"Noto Serif KR",serif;
+  font-variant-numeric:normal}
+@media (max-width:460px){.vs{grid-template-columns:1fr}.vs .md{padding:4px 0}}
+
+/* 누적 곡선 */
+.cv{width:100%;height:auto;display:block;overflow:visible}
+.cv .area{fill:var(--c1-soft)}
+.cv .line{fill:none;stroke:var(--c1);stroke-width:2;stroke-linejoin:round}
+.cv .gl{stroke:var(--rule);stroke-width:1}
+.cv .ax{fill:var(--ink-3);font-size:11px;font-family:"Noto Sans KR",sans-serif}
+.cv .mk{fill:var(--c1);stroke:var(--surface);stroke-width:2}
+.cv .mlab{fill:var(--ink);font-size:11.5px;font-weight:700;font-family:"Noto Sans KR",sans-serif}
+
+/* 단계 표시 */
+.step{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;
+  display:block;margin-bottom:6px}
 
 /* 도표 */
 figure{margin:26px 0;background:var(--surface);border:1px solid var(--rule);
@@ -162,21 +212,22 @@ footer p{max-width:70ch}
 <header>
   <p class="eyebrow">전수조사 · 실측</p>
   <h1>지역명으로 병원을 찾는 사람들</h1>
-  <p class="sub">전국 227개 시군구와 17개 시도에 진료과·증상·병명 111개 용어를 붙여
-     만든 키워드 전부의 <b>실제 월간 검색수</b>를 셌다. 추정이 아니라 측정이다.</p>
+  <p class="sub">「수원피부과」처럼 <b>지역 이름 + 병원 관련 말</b>로 만들 수 있는 키워드
+     2만 7천 개를 전부 만들어, 한 달에 몇 번이나 검색되는지 하나씩 셌습니다.
+     짐작이 아니라 <b>네이버가 알려준 실제 횟수</b>입니다.</p>
   <div class="meta" id="meta"></div>
   <div class="hero" id="hero"></div>
   <p class="note" id="heronote"></p>
 </header>
 
-<section id="s-finding"></section>
-<section id="s-method"></section>
-<section id="s-axis"></section>
+<section id="s-sum"></section>
 <section id="s-place"></section>
 <section id="s-city"></section>
+<section id="s-axis"></section>
 <section id="s-dept"></section>
 <section id="s-tail"></section>
 <section id="s-ai"></section>
+<section id="s-method"></section>
 <section id="s-limit"></section>
 
 <footer>
@@ -2737,6 +2788,283 @@ footer p{max-width:70ch}
     "share_of_kw": 9.529611578791906
    }
   },
+  "curve": [
+   {
+    "n": 1,
+    "kw_pct": 0.0036922168069709054,
+    "vol_pct": 0.7817319026010908
+   },
+   {
+    "n": 2,
+    "kw_pct": 0.007384433613941811,
+    "vol_pct": 1.5146055612896134
+   },
+   {
+    "n": 3,
+    "kw_pct": 0.011076650420912717,
+    "vol_pct": 2.2261037382663873
+   },
+   {
+    "n": 4,
+    "kw_pct": 0.014768867227883621,
+    "vol_pct": 2.9253873542650193
+   },
+   {
+    "n": 5,
+    "kw_pct": 0.018461084034854525,
+    "vol_pct": 3.5910809275737607
+   },
+   {
+    "n": 6,
+    "kw_pct": 0.022153300841825433,
+    "vol_pct": 4.23936875148865
+   },
+   {
+    "n": 7,
+    "kw_pct": 0.025845517648796338,
+    "vol_pct": 4.8534558046647405
+   },
+   {
+    "n": 8,
+    "kw_pct": 0.029537734455767243,
+    "vol_pct": 5.415020245634821
+   },
+   {
+    "n": 9,
+    "kw_pct": 0.03322995126273815,
+    "vol_pct": 5.957957481113235
+   },
+   {
+    "n": 11,
+    "kw_pct": 0.04061438487667996,
+    "vol_pct": 6.983064511203805
+   },
+   {
+    "n": 13,
+    "kw_pct": 0.04799881849062177,
+    "vol_pct": 7.953816744941646
+   },
+   {
+    "n": 16,
+    "kw_pct": 0.059075468911534486,
+    "vol_pct": 9.350246428767733
+   },
+   {
+    "n": 19,
+    "kw_pct": 0.0701521193324472,
+    "vol_pct": 10.677969207091774
+   },
+   {
+    "n": 23,
+    "kw_pct": 0.08492098656033081,
+    "vol_pct": 12.355639157439583
+   },
+   {
+    "n": 27,
+    "kw_pct": 0.09968985378821443,
+    "vol_pct": 13.94169990045133
+   },
+   {
+    "n": 32,
+    "kw_pct": 0.11815093782306897,
+    "vol_pct": 15.737545728262662
+   },
+   {
+    "n": 38,
+    "kw_pct": 0.1403042386648944,
+    "vol_pct": 17.629581223776864
+   },
+   {
+    "n": 45,
+    "kw_pct": 0.16614975631369075,
+    "vol_pct": 19.55856576624995
+   },
+   {
+    "n": 53,
+    "kw_pct": 0.19568749076945802,
+    "vol_pct": 21.63840013680308
+   },
+   {
+    "n": 64,
+    "kw_pct": 0.23630187564613794,
+    "vol_pct": 24.10513072633887
+   },
+   {
+    "n": 76,
+    "kw_pct": 0.2806084773297888,
+    "vol_pct": 26.461930267071377
+   },
+   {
+    "n": 90,
+    "kw_pct": 0.3322995126273815,
+    "vol_pct": 28.910644379164403
+   },
+   {
+    "n": 107,
+    "kw_pct": 0.3950671983458868,
+    "vol_pct": 31.624109100458657
+   },
+   {
+    "n": 127,
+    "kw_pct": 0.468911534485305,
+    "vol_pct": 34.46277307177887
+   },
+   {
+    "n": 151,
+    "kw_pct": 0.5575247378526067,
+    "vol_pct": 37.43182748154075
+   },
+   {
+    "n": 179,
+    "kw_pct": 0.660906808447792,
+    "vol_pct": 40.561198004140735
+   },
+   {
+    "n": 213,
+    "kw_pct": 0.7864421798848028,
+    "vol_pct": 43.973946341433624
+   },
+   {
+    "n": 254,
+    "kw_pct": 0.93782306897061,
+    "vol_pct": 47.576325737912164
+   },
+   {
+    "n": 302,
+    "kw_pct": 1.1150494757052134,
+    "vol_pct": 51.29749173990314
+   },
+   {
+    "n": 358,
+    "kw_pct": 1.321813616895584,
+    "vol_pct": 55.10660258093674
+   },
+   {
+    "n": 426,
+    "kw_pct": 1.5728843597696056,
+    "vol_pct": 59.15450808909301
+   },
+   {
+    "n": 507,
+    "kw_pct": 1.8719539211342489,
+    "vol_pct": 63.221651530789856
+   },
+   {
+    "n": 602,
+    "kw_pct": 2.222714517796485,
+    "vol_pct": 67.14191487672454
+   },
+   {
+    "n": 716,
+    "kw_pct": 2.643627233791168,
+    "vol_pct": 70.85941651042208
+   },
+   {
+    "n": 851,
+    "kw_pct": 3.1420765027322406,
+    "vol_pct": 74.32178650168866
+   },
+   {
+    "n": 1012,
+    "kw_pct": 3.736523408654556,
+    "vol_pct": 77.57238654199672
+   },
+   {
+    "n": 1203,
+    "kw_pct": 4.441736818785999,
+    "vol_pct": 80.59090992372006
+   },
+   {
+    "n": 1431,
+    "kw_pct": 5.283562250775366,
+    "vol_pct": 83.31704725202914
+   },
+   {
+    "n": 1701,
+    "kw_pct": 6.280460788657511,
+    "vol_pct": 85.7214835805764
+   },
+   {
+    "n": 2022,
+    "kw_pct": 7.465662383695171,
+    "vol_pct": 87.7349012758109
+   },
+   {
+    "n": 2404,
+    "kw_pct": 8.876089203958056,
+    "vol_pct": 89.40768540176745
+   },
+   {
+    "n": 2858,
+    "kw_pct": 10.552355634322847,
+    "vol_pct": 90.7589212099744
+   },
+   {
+    "n": 3397,
+    "kw_pct": 12.542460493280167,
+    "vol_pct": 91.7744092732947
+   },
+   {
+    "n": 4039,
+    "kw_pct": 14.912863683355488,
+    "vol_pct": 92.51949749296135
+   },
+   {
+    "n": 4802,
+    "kw_pct": 17.730025107074287,
+    "vol_pct": 93.04960943941273
+   },
+   {
+    "n": 5709,
+    "kw_pct": 21.078865750996897,
+    "vol_pct": 93.46505719468178
+   },
+   {
+    "n": 6787,
+    "kw_pct": 25.059075468911534,
+    "vol_pct": 93.80202639566627
+   },
+   {
+    "n": 8069,
+    "kw_pct": 29.79249741544823,
+    "vol_pct": 94.19350307501573
+   },
+   {
+    "n": 9592,
+    "kw_pct": 35.41574361246492,
+    "vol_pct": 94.65857248425849
+   },
+   {
+    "n": 11404,
+    "kw_pct": 42.10604046669621,
+    "vol_pct": 95.21189209656832
+   },
+   {
+    "n": 13558,
+    "kw_pct": 50.05907546891153,
+    "vol_pct": 95.86964620524127
+   },
+   {
+    "n": 16118,
+    "kw_pct": 59.51115049475705,
+    "vol_pct": 96.65137810784236
+   },
+   {
+    "n": 19162,
+    "kw_pct": 70.75025845517648,
+    "vol_pct": 97.58090619827897
+   },
+   {
+    "n": 22781,
+    "kw_pct": 84.1123910796042,
+    "vol_pct": 98.68601860277637
+   },
+   {
+    "n": 27084,
+    "kw_pct": 100.0,
+    "vol_pct": 100.0
+   }
+  ],
   "zero_like": 21324,
   "ge1000": 691
  },
@@ -4115,246 +4443,360 @@ $('heronote').innerHTML =
   + `같은 키워드가 양쪽에 모두 들어가므로 <b>둘을 더하면 안 된다.</b> `
   + `각 축은 그 안에서 100%가 된다.`;
 
-/* ───────── 1. 핵심 발견 ───────── */
+/* ═══════ 새 부품 ═══════ */
+
+/* 하나를 쪼갠 막대. parts=[{name,v,color,on,note}] */
+function segbar(parts){
+  const T = parts.reduce((a,x)=>a+x.v,0);
+  const box = document.createElement('div');
+  const bar = document.createElement('div'); bar.className='seg';
+  for (const p of parts){
+    const pct = p.v/T*100;
+    const el = document.createElement('i');
+    el.style.width = pct.toFixed(2)+'%';
+    el.style.background = p.color;
+    el.style.color = p.on;
+    const fits = pct >= 8;
+    el.textContent = fits ? f1(pct)+'%' : '';
+    p.shown = fits;   // 블록이 좁아 못 찍은 값은 범례가 대신 말한다
+    el.setAttribute('aria-label', `${p.name} ${nf(p.v)}회 ${f1(pct)}퍼센트`);
+    hover(el, `<b>${esc(p.name)}</b><br>${nf(p.v)}회 · ${f1(pct)}%`);
+    bar.appendChild(el);
+  }
+  box.appendChild(bar);
+  box.insertAdjacentHTML('beforeend', `<div class="seglg">` + parts.map(p=>
+    `<span><i class="sw" style="background:${p.color}"></i>${esc(p.name)}`
+    + (p.shown ? '' : ` <b>${f1(p.v/T*100)}%</b>`)
+    + (p.note ? ` <span style="color:var(--ink-3)">${esc(p.note)}</span>` : '')
+    + `</span>`).join('') + `</div>`);
+  return box;
+}
+
+/* 두 수를 맞세운다 */
+function vsblock(a, b, mid){
+  const sd = x => `<div class="sd"><span class="k">${esc(x.k)}</span>`
+    + `<span class="n2">${x.n}</span><span class="u">${esc(x.u)}</span></div>`;
+  const d = document.createElement('div'); d.className='vs';
+  d.innerHTML = sd(a) + `<div class="md"><span class="big">${esc(mid.big)}</span>`
+    + `<span>${esc(mid.sub)}</span></div>` + sd(b);
+  return d;
+}
+
+/* 누적 곡선 — 키워드를 큰 순서로 줄 세워 검색량이 얼마나 빨리 차는지 */
+function curveFig(pts, marks){
+  const W=640, H=230, L=42, R=14, Tp=14, B=34;
+  const x = v => L + v/100*(W-L-R);
+  const y = v => Tp + (1 - v/100)*(H-Tp-B);
+  const d = pts.map((p,k)=>`${k?'L':'M'}${x(p.kw_pct).toFixed(1)} ${y(p.vol_pct).toFixed(1)}`).join(' ');
+  const area = `M${x(0)} ${y(0)} ` + pts.map(p=>`L${x(p.kw_pct).toFixed(1)} ${y(p.vol_pct).toFixed(1)}`).join(' ')
+             + ` L${x(100)} ${y(0)} Z`;
+  const grid = [0,25,50,75,100].map(v=>
+    `<line class="gl" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"></line>`
+    + `<text class="ax" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('');
+  const xt = [0,25,50,75,100].map(v=>
+    `<text class="ax" x="${x(v)}" y="${H-B+20}" text-anchor="middle">${v}%</text>`).join('');
+  const mk = marks.map(m=>
+    `<circle class="mk" cx="${x(m.kw_pct)}" cy="${y(m.vol_pct)}" r="5"></circle>`
+    + `<text class="mlab" x="${x(m.kw_pct)+10}" y="${y(m.vol_pct)+4}">${esc(m.lab)}</text>`).join('');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('class','cv');
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','키워드를 검색수 큰 순서로 줄 세웠을 때의 누적 검색량 곡선');
+  svg.innerHTML = grid
+    + `<path class="area" d="${area}"></path><path class="line" d="${d}"></path>` + mk + xt
+    + `<text class="ax" x="${(L+W-R)/2}" y="${H-2}" text-anchor="middle">키워드를 큰 순서로 줄 세운 비율</text>`;
+  marks.forEach((m,k)=>{
+    const c = svg.querySelectorAll('circle.mk')[k];
+    if (c) hover(c, `<b>${esc(m.lab)}</b><br>상위 ${nf(m.n)}개가 전체 검색량의 ${f1(m.vol_pct)}%`);
+  });
+  return svg;
+}
+
+/* ═══════ 0. 30초 요약 ═══════ */
 const bySido = Object.fromEntries(sgg.map(x=>[x.sido,x]));
 const GG = bySido['경기'], SE = bySido['서울'];
 const topCity = D.cities[0];
-const sidoOnlyTop = [...sgg].sort((a,b)=>b.sido_kw-a.sido_kw)[0];
-$('s-finding').innerHTML = `
-  <h2>한 줄로 줄이면</h2>
-  <p class="lede">지역명 검색량은 인구를 따라가지 않는다. <b>그 지명이 생활권 이름으로
-     쓰이는 정도</b>를 따라간다.</p>
-  <div class="key">
-    <span class="t">측정된 것</span>
-    <p>「경기」를 붙인 키워드 111개를 전부 합쳐도 월 <b>${nf(GG.sido_kw)}회</b>다.
-       그런데 그 안의 시군 이름을 합치면 <b>${nf(GG.sgg_kw)}회</b> —
-       <b>${f1(GG.sgg_kw/Math.max(GG.sido_kw,1))}배</b>다.</p>
-    <p>「서울」도 마찬가지다. 시도 이름으로 ${nf(SE.sido_kw)}회,
-       자치구 이름으로 ${nf(SE.sgg_kw)}회.
-       서울 사람은 「서울피부과」가 아니라 강남·목동·노원으로 검색한다.</p>
-    <p>전국을 합치면 <b>시군구 이름이 ${f1(totSgg/M.total*100)}%</b>,
-       시도 이름은 ${f1(totSido/M.total*100)}%다.</p>
-  </div>
-  <p>그래서 시도 단위 분석은 수요를 보는 게 아니라 <b>지명 사용 습관을 보는 것</b>에 가깝다.
-     이 보고서가 시군구까지 내려간 이유다.</p>
-  <p class="note">단, 시도 이름이 쓸모없다는 뜻은 아니다. ${esc(josa(sidoOnlyTop.sido,'은','는'))}
-     시도 이름만으로 ${nf(sidoOnlyTop.sido_kw)}회가 나온다 —
-     도시 전체가 하나의 생활권인 곳에서는 시 이름이 곧 검색어다.</p>`;
-
-/* ───────── 2. 무엇을 어떻게 쟀나 ───────── */
-$('s-method').innerHTML = `
-  <h2>무엇을 어떻게 쟀나</h2>
-  <p class="lede">지역 × 용어의 모든 조합을 만들어 네이버 검색광고 키워드도구에 그대로 물었다.</p>
-  <div class="grid2">
-    <div class="card"><h4>지역 축 ${M.regions_sido + M.regions_sgg}곳</h4>
-      <p>시도 ${M.regions_sido}곳 + 전국 시군구 ${M.regions_sgg}곳.
-         「중구」「남구」처럼 여러 시도에 중복되는 이름은 상위 지명을 붙여
-         구분했다(부산중구·대구중구). 「수원」처럼 유일한 이름은 그대로 뒀다.</p></div>
-    <div class="card"><h4>용어 축 ${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개</h4>
-      <p>진료과 ${M.terms['진료과']}개(심평원 표시과목) ·
-         증상 ${M.terms['증상']}개 · 병명/시술 ${M.terms['병명']}개.</p></div>
-    <div class="card"><h4>왜 데이터랩이 아닌가</h4>
-      <p>데이터랩 검색어트렌드는 <b>상대지수</b>만 준다. 요청 안의 최대값이 100이라
-         키워드 간 절대 비교가 안 된다. 검색광고 키워드도구는 <b>월간 실제 검색수</b>를
-         준다.</p></div>
-    <div class="card"><h4>측정값 그대로</h4>
-      <p>PC·모바일 검색수를 합산했을 뿐 보정·추정·가중치를 넣지 않았다.
-         검색수가 10 미만인 것은 API가 <code>&lt; 10</code>으로만 알려주므로 5로 셌다.</p></div>
-  </div>`;
-
-/* ───────── 3. 축별 ───────── */
+const gangnam = D.cities.find(c=>c.name==='강남');
+const aboveGN = gangnam ? D.cities.filter(c=>c.sum>gangnam.sum) : [];
+const pv = sgg.map(x=>x.per10k), sv = sgg.map(x=>x.sido_per10k).filter(v=>v>0);
+const spreadAll  = Math.max(...pv)/Math.min(...pv);
+const spreadSido = Math.max(...sv)/Math.min(...sv);
 const AX = D.axis;
-const axFig = bars(AX.map((a,i)=>({
-  name:a.name, segs:[{v:a.sum,color:C[i]}],
-  tip:`<b>지역+${esc(a.name)}</b><br>${nf(a.sum)}회 · 전체의 ${f1(a.share)}%<br>`
-     +`키워드 ${nf(a.n)}개 · 월 1,000회 이상 ${nf(a.ge1000)}개`,
-  })), {labelW:62, fmt:it=>`${nf(it.segs[0].v)} <small>${f1(AX.find(a=>a.name===it.name).share)}%</small>`});
-const axRows = AX.map(a=>`<tr><td>지역+${a.name}</td><td>${nf(a.n)}</td><td><b>${nf(a.sum)}</b></td>
-  <td>${f1(a.share)}%</td><td>${nf(a.median)}</td><td>${nf(a.ge1000)}</td></tr>`).join('');
 const sym = AX.find(a=>a.name==='증상'), dis = AX.find(a=>a.name==='병명');
-$('s-axis').innerHTML = `<h2>수요는 「진료과」에 쏠려 있다</h2>
-  <p class="lede">환자는 증상을 지역명과 묶어 검색하지 않는다.</p>`;
-$('s-axis').appendChild(fig('축별 월간 검색수',
-  `지역 ${M.regions_sido + M.regions_sgg}곳 전체를 합산. 각 축의 용어 수가 달라 총량만 비교한다.`,
-  axFig));
-$('s-axis').insertAdjacentHTML('beforeend', `
-  <div class="key warnbox">
-    <span class="t">앞선 가설을 정정한다</span>
-    <p>이 조사를 설계할 때는 「환자가 진료과명을 모르니 증상으로 검색할 것」이라고 봤다.
-       <b>틀렸다.</b> 지역+증상 ${nf(sym.n)}개 중 월 1,000회를 넘는 건
-       <b>${nf(sym.ge1000)}개</b>뿐이고, 전체의 ${f1(sym.share)}%에 그친다.</p>
-    <p>증상 검색은 분명히 존재하지만 <b>지역명과 붙지 않는다.</b>
-       「허리통증」은 검색해도 「수원허리통증」은 검색하지 않는다.</p>
-  </div>
-  <h3>그래도 지역과 붙는 것들</h3>
-  <p>병명 축(${f1(dis.share)}%)이 증상 축보다 큰 이유는 거기 섞인 <b>시술명</b> 때문이다.
-     임플란트·치아교정·라식처럼 <b>값이 크고 미리 알아보고 고르는 것</b>은 지역과 함께 검색된다.</p>
-  <div class="tags">${D.top['병명'].slice(0,10).map(x=>
-     `<span class="tag hi">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
-  <div class="tags">${D.top['증상'].slice(0,8).map(x=>
-     `<span class="tag">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
-  <details><summary>축별 수치 표</summary><div class="scroll"><table>
-    <thead><tr><th>축</th><th>키워드</th><th>월 검색수</th><th>비중</th><th>중앙값</th><th>1,000회+</th></tr></thead>
-    <tbody>${axRows}</tbody></table></div></details>`);
 
-/* ───────── 4. 시도 이름 vs 시군구 이름 ───────── */
+$('s-sum').innerHTML = `
+  <h2>30초 요약</h2>
+  <p class="lede">궁금한 것 네 가지만 먼저 답하겠습니다.</p>
+  <div class="sum">
+    <div class="b">
+      <p class="q">환자는 어느 이름으로 검색하나?</p>
+      <div class="a">동네 이름</div>
+      <p class="d">「경기」가 아니라 「수원」입니다.
+         전체 검색의 <b>${f1(totSgg/M.total*100)}%</b>가 시·군·구 이름이었습니다.</p>
+    </div>
+    <div class="b">
+      <p class="q">검색이 제일 많은 동네는?</p>
+      <div class="a">${esc(topCity.name)}</div>
+      <p class="d">월 ${nf(topCity.sum)}회.
+         ${aboveGN.length ? `<b>강남보다 많습니다.</b>` : ''}
+         광고 경쟁은 강남에 몰려 있지만 검색량은 그렇지 않습니다.</p>
+    </div>
+    <div class="b">
+      <p class="q">지역 이름 뒤에 뭘 붙이나?</p>
+      <div class="a">진료과 <small>${f1(AX[0].share)}%</small></div>
+      <p class="d">「수원<b>피부과</b>」처럼 과 이름을 붙입니다.
+         증상(「허리아플때」)은 <b>${f1(sym.share)}%</b>뿐이었습니다.</p>
+    </div>
+    <div class="b">
+      <p class="q">지역마다 수요가 다른가?</p>
+      <div class="a">거의 같다</div>
+      <p class="d">사람 수로 나누면 지역 차이는 <b>${f1(spreadAll)}배</b> 안입니다.
+         크게 달라 보였던 건 <b>잘못 센 탓</b>이었습니다.</p>
+    </div>
+  </div>
+  <p class="note">아래는 이 네 가지를 하나씩 풀어 쓴 것입니다. 숫자에 마우스를 올리면 자세히 나옵니다.</p>`;
+
+/* ═══════ ① 어느 이름으로 검색하나 ═══════ */
 const placeFig = bars(sgg.map(x=>({
   name:x.sido,
   segs:[{v:x.sido_kw,color:C[2]},{v:x.sgg_kw,color:C[0]}],
   tip:`<b>${esc(x.sido)}</b><br>시도 이름 ${nf(x.sido_kw)}회<br>`
      +`시군구 이름 ${nf(x.sgg_kw)}회 (${f1(x.sgg_ratio)}%)<br>합계 ${nf(x.total)}회`,
   })), {labelW:48, fmt:it=>nf(it.segs[0].v+it.segs[1].v)});
-const perFig = bars([...sgg].sort((a,b)=>b.per10k-a.per10k).map(x=>({
-  name:x.sido, segs:[{v:x.per10k,color:C[1]}],
-  tip:`<b>${esc(x.sido)}</b><br>인구 1만명당 ${nf(x.per10k)}회<br>`
-     +`총 ${nf(x.total)}회 · 인구 ${nf(x.pop)}만`,
-  })), {labelW:48, fmt:it=>nf(it.segs[0].v)});
 const noSgg = sgg.filter(x=>x.sgg_ratio<50).map(x=>x.sido);
 const hiSgg = sgg.filter(x=>x.sgg_ratio>=90).map(x=>x.sido);
-$('s-place').innerHTML = `<h2>어느 지명으로 광고를 걸어야 하나</h2>
-  <p class="lede">같은 지역이라도 시도 이름이 먹히는 곳과 시군구 이름만 먹히는 곳이 갈린다.</p>`;
-$('s-place').appendChild(fig('시도 이름 vs 그 안의 시군구 이름',
-  '한 줄이 한 시도. 파란 부분은 시도 이름을 붙인 키워드, 초록은 그 안의 시군구 이름을 붙인 키워드 합계.',
-  placeFig, legend([['var(--c3)','시도 이름 (예: 경기피부과)'],['var(--c1)','시군구 이름 (예: 수원피부과)']])));
-$('s-place').insertAdjacentHTML('beforeend', `
-  <p>시군구 비중이 <b>90% 이상</b>인 곳: ${hiSgg.length ? esc(hiSgg.join(' · ')) : '없음'}.
-     여기서는 시도 이름으로 광고를 걸 이유가 사실상 없다.</p>
-  ${noSgg.length ? `<p>반대로 시도 이름이 절반 넘게 차지하는 곳: <b>${esc(noSgg.join(' · '))}</b>.
-     도시 전체가 하나의 생활권이라 시 이름이 곧 검색어다.</p>` : ''}
-  <div class="key"><span class="t">실무로 옮기면</span>
-    <p>지역 키워드 예산을 시도 단위로 잡으면 ${esc(noSgg.join('·')||'일부 광역시')} 밖에서는
-       거의 빈 키워드에 돈을 쓰게 된다. <b>시군구·상권 단위로 쪼갠 다음</b>
-       그 지역의 실제 검색수를 보고 배분해야 한다.</p></div>`);
-$('s-place').appendChild(fig('인구 1만명당 월 검색수',
-  '검색수를 인구로 나눈 값. 시도 이름과 시군구 이름을 모두 합쳐 계산했다.',
-  perFig));
-const pv = sgg.map(x=>x.per10k), sv = sgg.map(x=>x.sido_per10k).filter(v=>v>0);
-const spreadAll = Math.max(...pv)/Math.min(...pv);
-const spreadSido = Math.max(...sv)/Math.min(...sv);
-$('s-place').insertAdjacentHTML('beforeend', `
-  <div class="key"><span class="t">이것이 이 조사의 결론이다</span>
-    <p>시도 이름만 셌을 때 인구 1만명당 검색수는 지역 간
-       <b>${nf(spreadSido)}배</b>까지 벌어졌다. 경기도는 1만명당 ${f1(bySido['경기'].sido_per10k)}회였다.</p>
-    <p>시군구 이름까지 세자 그 격차가 <b>${f1(spreadAll)}배</b>로 줄었다.
-       전국 어디나 인구당 병원 검색량은 비슷하다는 뜻이다.</p>
-    <p><b>그 ${nf(spreadSido)}배는 수요 차이가 아니라 측정 단위를 잘못 잡아서 생긴 착시였다.</b>
-       지역 수요를 시도 단위로 재면 도 지역을 통째로 놓친다.</p></div>`);
 
-/* ───────── 5. 도시 순위 ───────── */
+$('s-place').innerHTML = `<span class="step">① 어느 이름으로 검색하나</span>
+  <h2>「경기피부과」로 검색하는 사람은 거의 없다</h2>
+  <p class="lede">환자는 도 이름을 쓰지 않습니다. 자기 동네 이름을 칩니다.</p>`;
+$('s-place').appendChild(fig('병원 검색에 쓰인 지역 이름',
+  '전체 검색 ' + nf(M.total) + '회를 지역 이름 종류로 나눈 것. 막대 하나가 전체입니다.',
+  segbar([
+    {name:'시·군·구 이름', note:'수원 · 강남 · 부천', v:totSgg,  color:'var(--c1)', on:'var(--on1)'},
+    {name:'시·도 이름',   note:'경기 · 서울 · 부산', v:totSido, color:'var(--c3)', on:'var(--on3)'},
+  ])));
+$('s-place').insertAdjacentHTML('beforeend', `
+  <p>얼마나 차이 나는지 경기도로 보겠습니다.</p>`);
+$('s-place').appendChild(fig('경기도 — 「경기」를 붙인 검색 vs 「시·군 이름」을 붙인 검색',
+  '같은 경기도 안에서, 111개 용어를 모두 더한 월간 검색수입니다.',
+  vsblock(
+    {k:'「경기」로 검색', n:nf(GG.sido_kw), u:'월간, 키워드 111개 전부'},
+    {k:'「수원·부천…」으로 검색', n:nf(GG.sgg_kw), u:'월간, 경기도 안 시·군 전부'},
+    {big:`${f1(GG.sgg_kw/Math.max(GG.sido_kw,1))}배`, sub:'차이'})));
+$('s-place').insertAdjacentHTML('beforeend', `
+  <p>서울도 같습니다. 「서울피부과」는 ${nf(SE.sido_kw)}회,
+     「강남·목동·노원…」은 ${nf(SE.sgg_kw)}회입니다.</p>`);
+$('s-place').appendChild(fig('시·도별로 보면',
+  '막대 하나가 한 시·도. 파란 쪽이 도 이름으로 검색한 양, 초록 쪽이 그 안의 동네 이름으로 검색한 양입니다.',
+  placeFig, legend([['var(--c3)','시·도 이름 (예: 경기피부과)'],['var(--c1)','시·군·구 이름 (예: 수원피부과)']])));
+$('s-place').insertAdjacentHTML('beforeend', `
+  <div class="key"><span class="t">광고에 옮기면</span>
+    <p>동네 이름이 <b>90%를 넘는 곳</b>: ${hiSgg.length ? esc(hiSgg.join(' · ')) : '없음'}.
+       여기서 도 이름으로 광고를 걸면 <b>거의 빈 키워드에 돈을 씁니다.</b></p>
+    ${noSgg.length ? `<p>반대로 도시 이름이 그대로 먹히는 곳: <b>${esc(noSgg.join(' · '))}</b>.
+       도시 하나가 곧 생활권이라 시 이름이 검색어입니다.</p>` : ''}
+    <p>그래서 예산은 <b>시·군·구 단위로 쪼갠 뒤</b> 그 동네 실제 검색수를 보고 나눠야 합니다.</p></div>
+  <h3>같은 인구면 검색량도 비슷합니다</h3>
+  <p>사람 수로 나눠 지역끼리 비교해 봤습니다. 세는 방법만 바꿨는데 결과가 이렇게 달라집니다.</p>`);
+$('s-place').appendChild(fig('인구 1만명당 검색수 — 지역 간 격차',
+  '가장 많은 지역을 가장 적은 지역으로 나눈 값. 같은 데이터를, 세는 단위만 바꿔 계산했습니다.',
+  vsblock(
+    {k:'도 이름만 셌을 때', n:nf(spreadSido)+'배', u:'경기 1만명당 '+f1(bySido['경기'].sido_per10k)+'회'},
+    {k:'동네 이름까지 셌을 때', n:f1(spreadAll)+'배', u:'전국이 비슷해진다'},
+    {big:'→', sub:'착시가 사라짐'})));
+$('s-place').insertAdjacentHTML('beforeend', `
+  <div class="key warnbox"><span class="t">여기가 핵심입니다</span>
+    <p>그 ${nf(spreadSido)}배는 <b>지역마다 수요가 달라서가 아니라, 잘못 세서 생긴 착시</b>였습니다.
+       도 단위로 지역 수요를 재면 경기·충남·경북 같은 도 지역을 통째로 놓칩니다.</p></div>`);
+
+/* ═══════ ② 검색이 많은 동네 ═══════ */
 const CT = D.cities.slice(0,30);
 const cityFig = bars(CT.map(x=>({
   name:x.name, segs:[{v:x.sum,color:C[0]}],
   tip:`<b>${esc(x.name)}</b>${x.parent?` · ${esc(x.parent)}`:''}<br>${nf(x.sum)}회`,
   })), {labelW:84});
-$('s-city').innerHTML = `<h2>실제로 큰 지역</h2>
-  <p class="lede">시군구 이름 ${nf(D.cities.length)}곳을 검색수로 줄 세웠다. 111개 용어 합산.</p>`;
-const gangnam = D.cities.find(c=>c.name==='강남');
-const aboveGN = gangnam ? D.cities.filter(c=>c.sum>gangnam.sum) : [];
-$('s-city').insertAdjacentHTML('beforeend', aboveGN.length ? `
-  <div class="key"><span class="t">강남보다 큰 지역이 있다</span>
-    <p>「강남」은 ${nf(gangnam.sum)}회로 전국 ${nf(aboveGN.length+1)}위다.
-       그 위에 ${esc(aboveGN.map(c=>c.name).join(' · '))}이 있다.</p>
-    <p>마케팅 경쟁은 강남에 쏠려 있지만 <b>검색 수요의 크기만 보면 그렇지 않다.</b>
-       경쟁 밀도와 수요 크기는 다른 이야기다.</p></div>` : '');
-$('s-city').appendChild(fig('시군구 TOP 30',
-  '한 지역의 진료과·증상·병명 111개 키워드를 모두 더한 값.', cityFig));
+$('s-city').innerHTML = `<span class="step">② 검색이 많은 동네</span>
+  <h2>${aboveGN.length ? '강남보다 큰 동네가 있다' : '동네 순서'}</h2>
+  <p class="lede">동네 ${nf(D.cities.length)}곳을 검색수로 줄 세웠습니다.</p>`;
+if (aboveGN.length) {
+  $('s-city').appendChild(fig('수원 vs 강남',
+    '한 동네의 진료과·증상·병명 111개 키워드를 모두 더한 월간 검색수입니다.',
+    vsblock(
+      {k:esc(topCity.name), n:nf(topCity.sum), u:'전국 1위'},
+      {k:'강남', n:nf(gangnam.sum), u:`전국 ${nf(aboveGN.length+1)}위`},
+      {big:`+${nf(topCity.sum-gangnam.sum)}`, sub:'수원이 더 많음'})));
+  $('s-city').insertAdjacentHTML('beforeend', `
+    <div class="key"><span class="t">이게 왜 중요한가</span>
+      <p>강남 위에 <b>${esc(aboveGN.map(c=>c.name).join(' · '))}</b>이 있습니다.
+         <b>광고비가 몰리는 곳과 환자가 찾는 곳이 다릅니다.</b>
+         강남은 경쟁이 비싸고, 수원은 더 큰데 덜 붐빕니다.</p></div>`);
+}
+$('s-city').appendChild(fig('검색 많은 동네 30곳',
+  '진료과·증상·병명 111개 키워드를 모두 더한 월간 검색수.', cityFig));
 $('s-city').insertAdjacentHTML('beforeend', `
-  <details><summary>전체 ${nf(D.cities.length)}곳 표로 보기</summary><div class="scroll"><table>
-    <thead><tr><th>순위</th><th>지역</th><th>소속</th><th>월 검색수</th></tr></thead><tbody>
+  <details><summary>${nf(D.cities.length)}곳 전부 표로 보기</summary><div class="scroll"><table>
+    <thead><tr><th>순위</th><th>동네</th><th>시·도</th><th>월 검색수</th></tr></thead><tbody>
     ${D.cities.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td>
       <td>${esc(x.parent||'—')}</td><td><b>${nf(x.sum)}</b></td></tr>`).join('')}
     </tbody></table></div></details>`);
 
-/* ───────── 6. 진료과 ───────── */
+/* ═══════ ③ 지명 뒤에 붙는 말 ═══════ */
+$('s-axis').innerHTML = `<span class="step">③ 지명 뒤에 붙는 말</span>
+  <h2>지역 이름 뒤에는 거의 「과」를 붙인다</h2>
+  <p class="lede">아픈 증상을 지역 이름과 묶어 검색하는 사람은 드뭅니다.</p>`;
+$('s-axis').appendChild(fig('지역 이름 뒤에 무엇을 붙였나',
+  '전체 검색 ' + nf(M.total) + '회를 붙은 말의 종류로 나눈 것. 앞의 막대와는 <b>다른 기준</b>이라 서로 더하면 안 됩니다.',
+  segbar([
+    {name:'진료과', note:'피부과 · 치과', v:AX[0].sum, color:'var(--c1)', on:'var(--on1)'},
+    {name:'병명·시술', note:'임플란트 · 라식', v:dis.sum, color:'var(--c2)', on:'var(--on2)'},
+    {name:'증상',   note:'허리아플때',     v:sym.sum, color:'var(--c4)', on:'var(--on4)'},
+  ])));
+$('s-axis').insertAdjacentHTML('beforeend', `
+  <div class="key warnbox">
+    <span class="t">저희가 처음에 틀렸습니다</span>
+    <p>조사를 설계할 때는 「환자가 무슨 과인지 모르니 증상으로 찾겠지」라고 봤습니다.
+       <b>아니었습니다.</b> 지역+증상 키워드 ${nf(sym.n)}개 중 월 1,000회를 넘는 건
+       <b>${nf(sym.ge1000)}개</b>뿐이었습니다.</p>
+    <p>증상 검색은 분명히 많습니다. 다만 <b>지역 이름과 붙지 않습니다.</b>
+       「허리통증」은 검색해도 「수원허리통증」은 검색하지 않습니다.</p>
+  </div>
+  <h3>그래도 지역과 붙는 말이 있습니다</h3>
+  <p>병명 쪽이 증상보다 큰 이유는 거기에 <b>시술 이름</b>이 섞여 있기 때문입니다.
+     임플란트·치아교정·라식처럼 <b>돈이 크고 미리 알아보고 고르는 것</b>은 동네와 함께 검색됩니다.</p>
+  <div class="tags">${D.top['병명'].slice(0,10).map(x=>
+     `<span class="tag hi">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
+  <p class="note">아래는 지역+증상 중 그나마 큰 것들입니다. 위와 자릿수가 다릅니다.</p>
+  <div class="tags">${D.top['증상'].slice(0,8).map(x=>
+     `<span class="tag">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
+  <details><summary>숫자로 보기</summary><div class="scroll"><table>
+    <thead><tr><th>붙은 말</th><th>키워드 수</th><th>월 검색수</th><th>비중</th><th>월 1,000회 넘는 것</th></tr></thead>
+    <tbody>${AX.map(a=>`<tr><td>지역+${a.name}</td><td>${nf(a.n)}</td><td><b>${nf(a.sum)}</b></td>
+      <td>${f1(a.share)}%</td><td>${nf(a.ge1000)}</td></tr>`).join('')}</tbody>
+    </table></div></details>`);
+
+/* ═══════ ④ 진료과별 크기 ═══════ */
 const DP = D.depts.slice(0,20);
 const depFig = bars(DP.map(x=>({
   name:x.name, segs:[{v:x.sum,color:C[0]}],
-  tip:`<b>${esc(x.name)}</b><br>${nf(x.sum)}회 · 진료과 축의 ${f1(x.share)}%<br>`
-     +`최대 키워드 ${esc(x.top[0].k)} ${nf(x.top[0].v)}회`,
+  tip:`<b>${esc(x.name)}</b><br>${nf(x.sum)}회 · 진료과 중 ${f1(x.share)}%<br>`
+     +`가장 큰 키워드 ${esc(x.top[0].k)} ${nf(x.top[0].v)}회`,
   })), {labelW:98, fmt:it=>`${nf(it.segs[0].v)} <small>${f1(D.depts.find(d=>d.name===it.name).share)}%</small>`});
-$('s-dept').innerHTML = `<h2>진료과별 수요</h2>
-  <p class="lede">지역명을 붙인 진료과 키워드를 전국에서 합산했다.</p>`;
-$('s-dept').appendChild(fig('진료과 TOP 20',
-  `${M.terms['진료과']}개 표시과목 중 상위 20개. 지역 ${M.regions_sido+M.regions_sgg}곳 합산.`, depFig));
+$('s-dept').innerHTML = `<span class="step">④ 진료과별 크기</span>
+  <h2>어느 과가 큰가</h2>
+  <p class="lede">「지역+과」 키워드를 전국에서 모두 더했습니다.</p>`;
+$('s-dept').appendChild(fig('진료과 30개 중 큰 것 20개',
+  `전국 ${nf(M.regions_sido+M.regions_sgg)}곳을 합산한 월간 검색수.`, depFig));
 $('s-dept').insertAdjacentHTML('beforeend', `
+  <p>각 과에서 제일 많이 검색된 키워드는 이렇습니다.</p>
   <div class="scroll"><table>
-    <thead><tr><th>진료과</th><th>월 검색수</th><th>비중</th><th>대표 키워드 1~3위</th></tr></thead><tbody>
+    <thead><tr><th>진료과</th><th>월 검색수</th><th>비중</th><th>가장 많이 검색된 키워드 1~3위</th></tr></thead><tbody>
     ${D.depts.slice(0,12).map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${nf(d.sum)}</td>
       <td>${f1(d.share)}%</td><td style="text-align:left">${
       d.top.map(t=>`${esc(t.k)} <span style="color:var(--ink-3)">${nf(t.v)}</span>`).join(' · ')}</td></tr>`).join('')}
     </tbody></table></div>`);
 
-/* ───────── 7. 롱테일·경쟁도·기기 ───────── */
-const LT = D.longtail, CP = D.comp;
+/* ═══════ ⑤ 쓸 만한 키워드는 몇 개인가 ═══════ */
+const LT = D.longtail, CP = D.comp, DV = D.device;
 const m50 = LT.marks['50'], m80 = LT.marks['80'];
-const compOrder = ['높음','중간','낮음'];
-const compFig = bars(compOrder.filter(k=>CP.dist[k]).map((k,i)=>({
-  name:k, segs:[{v:CP.dist[k],color:C[i]}],
-  tip:`<b>경쟁 ${esc(k)}</b><br>${nf(CP.dist[k])}개 (${f1(CP.dist[k]/CP.base*100)}%)`,
-  })), {labelW:48, fmt:it=>`${nf(it.segs[0].v)}개 <small>${f1(it.segs[0].v/CP.base*100)}%</small>`});
-const DV = D.device;
-$('s-tail').innerHTML = `<h2>수요가 어디에 몰려 있나</h2>
-  <p class="lede">키워드 수가 많다고 기회가 고르게 퍼져 있는 건 아니다.</p>
-  <div class="key"><span class="t">집중도</span>
-    <p>전체 검색량의 <b>절반</b>이 상위 <b>${nf(m50.n)}개</b> 키워드
-       (전체의 ${f1(m50.share_of_kw)}%)에 들어 있다.
-       80%를 채우는 데는 ${nf(m80.n)}개(${f1(m80.share_of_kw)}%)면 된다.</p>
-    <p>반대쪽 끝에는 월 10회 이하가 <b>${nf(LT.zero_like)}개</b> —
-       전체 ${nf(M.n)}개 중 ${f1(LT.zero_like/M.n*100)}%다.
-       키워드를 늘리는 것보다 <b>어느 것이 살아 있는지 가려내는 것</b>이 일이다.</p></div>`;
-$('s-tail').appendChild(fig('경쟁도 분포',
-  `월 100회 이상 키워드 ${nf(CP.base)}개 기준. 검색광고가 매긴 경쟁정도(compIdx).`, compFig));
+$('s-tail').innerHTML = `<span class="step">⑤ 쓸 만한 키워드는 몇 개인가</span>
+  <h2>${nf(M.n)}개 중 ${nf(m80.n)}개가 검색량의 80%를 가져간다</h2>
+  <p class="lede">키워드가 많다고 기회가 고르게 퍼져 있는 건 아닙니다.</p>`;
+$('s-tail').appendChild(fig('키워드를 큰 순서로 줄 세웠을 때 검색량이 차는 속도',
+  '왼쪽 끝 아주 조금만에 이미 절반이 찹니다. 그 뒤는 거의 평평합니다.',
+  curveFig(LT.curve, [
+    {kw_pct:m50.share_of_kw, vol_pct:50, n:m50.n, lab:`상위 ${nf(m50.n)}개로 절반`},
+    {kw_pct:m80.share_of_kw, vol_pct:80, n:m80.n, lab:`${nf(m80.n)}개로 80%`},
+  ])));
 $('s-tail').insertAdjacentHTML('beforeend', `
-  <h3>PC 비중이 튀는 키워드</h3>
-  <p>전체 PC 비중은 <b>${f1(DV.pc_share_all)}%</b>이고, 월 1,000회 이상 키워드의
-     모바일 배수 중앙값은 <b>${f1(DV.median_mobile_x)}배</b>다.
-     그런데 아래 키워드들은 PC가 절반을 넘는다.</p>
+  <div class="key"><span class="t">읽는 법</span>
+    <p>전체 검색량의 <b>절반</b>이 상위 <b>${nf(m50.n)}개</b> 키워드에 들어 있습니다.
+       전체의 ${f1(m50.share_of_kw)}%입니다.</p>
+    <p>반대쪽 끝에는 월 10회도 안 되는 것이 <b>${nf(LT.zero_like)}개</b> —
+       전체의 <b>${f1(LT.zero_like/M.n*100)}%</b>입니다.</p>
+    <p><b>키워드를 늘리는 게 일이 아니라, 살아 있는 걸 골라내는 게 일입니다.</b></p></div>
+  <h3>주의 — 검색수를 그대로 믿으면 안 되는 것들</h3>
+  <p>전체로 보면 PC에서 검색하는 비율은 <b>${f1(DV.pc_share_all)}%</b>입니다.
+     그런데 아래 키워드들은 PC가 절반을 넘습니다.</p>
   <div class="tags">${DV.pc_heavy.map(x=>
     `<span class="tag wa">${esc(x.k)} PC ${f1(x.pc/x.v*100)}%</span>`).join('')}</div>
-  <div class="key warnbox"><span class="t">해석에 주의</span>
-    <p>경쟁이 심한 상업 키워드에 몰려 있다. 순위확인 프로그램 등
-       <b>환자가 아닌 트래픽</b>이 섞였을 가능성이 있다. 원인을 단정할 수는 없으므로,
-       이 키워드들의 검색수는 액면 그대로 환자 수요로 읽지 않는 편이 안전하다.</p></div>`);
+  <div class="key warnbox"><span class="t">왜 이상한가</span>
+    <p>환자는 거의 휴대폰으로 찾습니다. PC가 절반을 넘는다는 건
+       <b>사람이 아닌 프로그램</b>(순위 확인 같은 것)이 섞였을 수 있다는 뜻입니다.
+       원인을 단정할 수는 없지만, <b>이 키워드들의 검색수는 액면 그대로 믿지 않는 편이 안전합니다.</b></p></div>
+  <details><summary>광고 경쟁 정도도 보기</summary>
+    <p class="note">월 100회 넘는 키워드 ${nf(CP.base)}개를 네이버가 매긴 경쟁 정도로 나눈 것입니다.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>경쟁</th><th>키워드 수</th><th>비중</th></tr></thead><tbody>
+      ${['높음','중간','낮음'].filter(k=>CP.dist[k]).map(k=>
+        `<tr><td>${k}</td><td>${nf(CP.dist[k])}</td><td>${f1(CP.dist[k]/CP.base*100)}%</td></tr>`).join('')}
+      </tbody></table></div></details>`);
 
-/* ───────── 8. AI 검색 ───────── */
-$('s-ai').innerHTML = `<h2>AI 검색이 이 수치를 어떻게 바꾸나</h2>
-  <p class="lede">여기 쌓인 건 「사람이 검색창에 친 말」이다. AI 답변은 그 앞단을 가져간다.</p>
+/* ═══════ ⑥ AI 검색 ═══════ */
+$('s-ai').innerHTML = `<span class="step">⑥ AI 검색</span>
+  <h2>AI가 답해 버리면 이 숫자는 어떻게 되나</h2>
+  <p class="lede">여기 쌓인 건 「사람이 검색창에 친 말」입니다. AI 답변은 그 앞을 가져갑니다.</p>
   <div class="grid2">
-    <div class="card"><h4>지역+진료과는 덜 흔들린다</h4>
-      <p>「수원치과」는 <b>가려는 곳을 찾는 검색</b>이다. 답을 읽고 끝나는 게 아니라
-         목록·지도·예약으로 이어진다. AI가 요약해도 결국 업체를 골라야 한다.</p></div>
-    <div class="card"><h4>증상·병명은 먼저 먹힌다</h4>
-      <p>「허리통증 원인」처럼 <b>설명을 구하는 검색</b>은 AI 답변으로 끝난다.
-         이번 조사에서 지역+증상이 ${f1(sym.share)}%에 그친 것은
-         AI 이전부터 이미 지역과 분리돼 있었다는 뜻이기도 하다.</p></div>
+    <div class="card"><h4>「수원치과」는 덜 흔들립니다</h4>
+      <p>갈 곳을 고르는 검색이라 답을 읽고 끝나지 않습니다.
+         목록을 보고, 지도를 켜고, 예약으로 이어집니다.
+         AI가 요약해 줘도 결국 병원 하나를 골라야 합니다.</p></div>
+    <div class="card"><h4>증상·병명은 먼저 먹힙니다</h4>
+      <p>「허리통증 원인」은 설명을 구하는 검색이라 AI 답변에서 끝납니다.
+         이번 조사에서 지역+증상이 ${f1(sym.share)}%뿐이었던 건
+         <b>AI 이전부터 이미 지역과 떨어져 있었다</b>는 뜻이기도 합니다.</p></div>
     <div class="card"><h4>그래서 할 일</h4>
-      <p>증상·질환 콘텐츠는 <b>검색 유입이 아니라 인용되기 위해</b> 쓴다.
-         출처가 분명한 문장, 질문-답변 구조, 저자·의료기관 명시.
-         유입은 지역+진료과에서 받는다.</p></div>
-    <div class="card"><h4>측정은 계속 필요하다</h4>
-      <p>AI 답변의 점유는 검색광고 API로 안 잡힌다. 이 전수조사는
-         <b>재실행 가능한 기준선</b>이다. 같은 수집을 반복해 추이를 보면
-         어떤 축이 먼저 줄어드는지 알 수 있다.</p></div>
+      <p>증상·질환 글은 <b>유입을 받으려고가 아니라 AI에 인용되려고</b> 씁니다.
+         출처가 분명한 문장, 묻고 답하는 구조, 쓴 사람과 병원 이름 밝히기.
+         환자 유입은 「지역+과」에서 받습니다.</p></div>
+    <div class="card"><h4>계속 재야 합니다</h4>
+      <p>AI 답변을 몇 명이나 봤는지는 네이버가 알려주지 않습니다.
+         이 조사는 <b>같은 방법으로 다시 돌릴 수 있는 기준점</b>입니다.
+         몇 달 뒤 다시 재면 어느 쪽이 먼저 줄어드는지 보입니다.</p></div>
   </div>
-  <p class="note">위 네 가지는 측정값이 아니라 측정값에서 끌어낸 해석이다.
-     AI 답변의 실제 점유율은 이 데이터로 알 수 없다.</p>`;
+  <p class="note">이 네 가지는 <b>측정값이 아니라 해석</b>입니다.
+     AI 답변이 실제로 얼마나 가져갔는지는 이 데이터로 알 수 없습니다.</p>`;
 
-/* ───────── 9. 한계 ───────── */
-$('s-limit').innerHTML = `<h2>이 수치의 한계</h2>
+/* ═══════ 어떻게 쟀나 ═══════ */
+$('s-method').innerHTML = `
+  <h2>어떻게 쟀나</h2>
+  <p class="lede">지역 이름과 병원 관련 말을 전부 짝지어 만든 뒤, 네이버에 하나씩 물었습니다.</p>
+  <div class="grid2">
+    <div class="card"><h4>지역 ${M.regions_sido + M.regions_sgg}곳</h4>
+      <p>시·도 ${M.regions_sido}곳과 전국 시·군·구 ${M.regions_sgg}곳.
+         「중구」「남구」처럼 여러 곳에 같은 이름이 있으면 앞에 시 이름을 붙여
+         구분했습니다(부산중구·대구중구). 「수원」처럼 하나뿐인 이름은 그대로 뒀습니다.</p></div>
+    <div class="card"><h4>붙인 말 ${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개</h4>
+      <p>진료과 ${M.terms['진료과']}개(건강보험심사평가원 표시과목),
+         증상 ${M.terms['증상']}개, 병명·시술 ${M.terms['병명']}개.
+         ${nf(M.regions_sido+M.regions_sgg)} × ${M.terms['진료과']+M.terms['증상']+M.terms['병명']} =
+         <b>${nf(M.n)}개</b> 키워드입니다.</p></div>
+    <div class="card"><h4>왜 데이터랩이 아닌가</h4>
+      <p>네이버 데이터랩은 <b>등수만</b> 알려줍니다. 가장 큰 것이 100, 나머지는 그에 견준 값이라
+         키워드끼리 실제 크기를 비교할 수 없습니다.
+         검색광고 키워드도구는 <b>월에 몇 번 검색됐는지 실제 횟수</b>를 줍니다.</p></div>
+    <div class="card"><h4>손대지 않았습니다</h4>
+      <p>PC와 휴대폰 검색수를 더했을 뿐, 추정하거나 가중치를 넣지 않았습니다.
+         네이버가 10회 미만은 <code>&lt; 10</code>이라고만 알려주므로 그런 것은 5로 셌습니다.</p></div>
+  </div>`;
+
+/* ═══════ 믿으면 안 되는 부분 ═══════ */
+$('s-limit').innerHTML = `<h2>이 숫자를 믿으면 안 되는 부분</h2>
+  <p class="lede">보고서를 쓸 때 걸렸던 것을 그대로 적습니다.</p>
   <ul style="max-width:66ch;color:var(--ink-2);padding-left:20px">
-    <li><b>한 달치 스냅샷이다.</b> ${esc(M.fetched)} 기준 직전 30일. 계절성·추세는 담기지 않았다.
-        추세는 같은 수집을 반복해야 보인다.</li>
-    <li><b>지명이 상호와 겹친다.</b> 「세종」「광주」처럼 병원 이름·다른 지명으로도 쓰이는 말은
-        지역 수요가 아닌 검색이 섞인다.</li>
-    <li><b>PC 비중 이상치</b>는 위에 적은 대로 비환자 트래픽일 수 있다.</li>
-    <li><b>세종은 하위 시군구가 없다.</b> 단층제 특별자치시라 비교 대상이 되는
-        시군구 이름 자체가 없다. 시군구 비중 0%는 측정값이 아니라 행정구조 때문이다.</li>
-    <li><b>읍면동은 넣지 않았다.</b> 「정자동」「수지」 같은 생활권 지명은 이 조사 밖이다.
-        시군구보다 더 큰 키워드가 거기 있을 수 있다.</li>
-    <li><b>검색수 10 미만은 5로 셌다.</b> API가 <code>&lt; 10</code>까지만 알려준다.
-        꼬리 쪽 합계는 그만큼 거칠다.</li>
-    <li><b>인구는 비교 분모로만 썼다.</b> 1만명당 수치는 수요 밀도가 아니라
-        지명 사용 습관의 세기로 읽어야 한다.</li>
+    <li><b>한 달치입니다.</b> ${esc(M.fetched)} 기준 직전 30일.
+        계절 영향이나 늘고 주는 추세는 여기 없습니다. 추세는 같은 조사를 반복해야 보입니다.</li>
+    <li><b>지역 이름이 병원 이름과 겹칩니다.</b> 「세종」「광주」처럼
+        병원 상호로도 쓰이는 말은 지역 수요가 아닌 검색이 섞여 있습니다.</li>
+    <li><b>PC 비중이 튀는 키워드</b>는 위에 적은 대로 사람이 아닐 수 있습니다.</li>
+    <li><b>세종은 동네 비중이 0%로 나옵니다.</b> 세종은 아래에 시·군·구가 없는 특별자치시라
+        비교할 동네 이름 자체가 없습니다. 측정 결과가 아니라 행정구역 구조 탓입니다.</li>
+    <li><b>읍·면·동은 넣지 않았습니다.</b> 「정자동」「수지」 같은 생활권 이름은 이번 조사 밖입니다.
+        시·군·구보다 큰 키워드가 거기 있을 수 있습니다.</li>
+    <li><b>10회 미만은 5로 셌습니다.</b> 네이버가 그 이상 알려주지 않습니다.
+        작은 키워드들의 합계는 그만큼 거칩니다.</li>
+    <li><b>인구는 나누는 데만 썼습니다.</b> 1만명당 수치는 「환자가 많다」가 아니라
+        「그 이름으로 검색하는 습관이 세다」로 읽어야 합니다.</li>
   </ul>`;
 </script>
 </body>

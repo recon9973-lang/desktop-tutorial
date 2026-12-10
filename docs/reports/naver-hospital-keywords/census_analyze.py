@@ -107,7 +107,19 @@ def main(src, out):
         for p in (50, 80, 90):
             if p not in marks and cum >= T * p / 100:
                 marks[p] = {'n': i, 'share_of_kw': i / len(v) * 100}
-    D['longtail'] = {'marks': marks,
+    # 누적 곡선 — 막대가 아니라 선으로 보여 주려고 60점으로 솎는다.
+    # 앞쪽이 가파르므로 등간격이 아니라 로그 간격으로 뽑는다.
+    import math
+    n = len(v)
+    idx = sorted({1, n} | {int(round(10 ** (math.log10(n) * i / 59))) for i in range(60)})
+    idx = [i for i in idx if 1 <= i <= n]
+    run, curve, j = 0, [], 0
+    for i, x in enumerate(v, 1):
+        run += x
+        if j < len(idx) and i == idx[j]:
+            curve.append({'n': i, 'kw_pct': i / n * 100, 'vol_pct': run / T * 100})
+            j += 1
+    D['longtail'] = {'marks': marks, 'curve': curve,
                      'zero_like': sum(1 for x in v if x <= 10),
                      'ge1000': sum(1 for x in v if x >= 1000)}
 
