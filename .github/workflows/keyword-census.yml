@@ -1,0 +1,118 @@
+name: Keyword census (SearchAd)
+
+# 병의원 키워드 전수조사 — 네이버 검색광고 키워드도구로 절대 월간 검색수를 수집한다.
+#
+# 왜 Actions 인가: 작업 컨테이너에는 검색광고 키 값이 없고, 키를 세션 환경변수로 넣으면
+# 평문으로 저장된다. 키는 저장소 Secrets 에만 두고 수집은 여기서 돌린다.
+#
+# 넣어야 하는 Secrets (Settings → Secrets and variables → Actions → New repository secret)
+#   NAVER_AD_API_KEY       네이버 검색광고 > 도구 > API 사용관리 의 '액세스라이선스'
+#   NAVER_AD_SECRET        같은 화면의 '비밀키'
+#   NAVER_AD_CUSTOMER_ID   같은 화면의 'CUSTOMER_ID'
+#
+# 옛 이름(NAVER_ACCESS_LICENSE / NAVER_SECRET_KEY / NAVER_CUSTOMER_ID)으로 등록돼 있어도
+# 그대로 받는다 — lib/naver-searchad.js 가 두 이름을 모두 읽으므로 여기서도 맞춰 둔다.
+#
+# 결과: census.csv 를 docs/reports/naver-hospital-keywords/ 에 커밋한다.
+#       (census.db 는 바이너리라 .gitignore 대상 — 분석은 CSV 로 한다)
+
+on:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: '수집 단계 (taxonomy.json 의 levels 키)'
+        required: true
+        default: '1단계 · 시도'
+        type: choice
+        options:
+          - '1단계 · 시도'
+          - '2단계 · 7대도시 자치구'
+          - '3단계 · 주요 상권'
+      bids_top:
+        description: '입찰가(CPC) 보강 상위 N개 — 0이면 건너뜀'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keyword-census
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      # node:sqlite(DatabaseSync)는 22.5+ 에서만 쓸 수 있다. 저장소 다른 워크플로는 20을
+      # 쓰지만 이 수집기는 20에서 바로 깨진다.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Secrets 확인
+        env:
+          K: ${{ secrets.NAVER_AD_API_KEY || secrets.NAVER_ACCESS_LICENSE }}
+          S: ${{ secrets.NAVER_AD_SECRET || secrets.NAVER_SECRET_KEY }}
+          C: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.NAVER_CUSTOMER_ID }}
+        run: |
+          miss=
+          [ -n "$K" ] || miss="$miss NAVER_AD_API_KEY"
+          [ -n "$S" ] || miss="$miss NAVER_AD_SECRET"
+          [ -n "$C" ] || miss="$miss NAVER_AD_CUSTOMER_ID"
+          if [ -n "$miss" ]; then
+            echo "::error::등록되지 않은 Secret:$miss — Settings → Secrets and variables → Actions 에서 추가하세요. (옛 이름 NAVER_ACCESS_LICENSE / NAVER_SECRET_KEY / NAVER_CUSTOMER_ID 도 받습니다)"
+            exit 1
+          fi
+          echo "세 개 모두 등록됨 (값은 출력하지 않는다)"
+
+      - name: 키워드 조합 생성
+        working-directory: tools/keyword-census
+        run: python3 taxonomy.py
+
+      - name: 검색량 수집
+        working-directory: tools/keyword-census
+        env:
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY || secrets.NAVER_ACCESS_LICENSE }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET || secrets.NAVER_SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.NAVER_CUSTOMER_ID }}
+          LEVEL: ${{ github.event.inputs.level }}
+        run: node collect.cjs "$LEVEL"
+
+      - name: 입찰가 보강 (선택)
+        if: ${{ github.event.inputs.bids_top != '0' && github.event.inputs.bids_top != '' }}
+        working-directory: tools/keyword-census
+        env:
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY || secrets.NAVER_ACCESS_LICENSE }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET || secrets.NAVER_SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.NAVER_CUSTOMER_ID }}
+          TOP: ${{ github.event.inputs.bids_top }}
+        run: node collect.cjs --bids --top "$TOP"
+
+      - name: 요약
+        working-directory: tools/keyword-census
+        run: node collect.cjs --stats | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: CSV 내보내기
+        run: |
+          mkdir -p docs/reports/naver-hospital-keywords
+          node tools/keyword-census/collect.cjs --export \
+            docs/reports/naver-hospital-keywords/census-raw.csv
+
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/naver-hospital-keywords/census-raw.csv
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore(census): 검색광고 전수조사 결과 갱신 (${{ github.event.inputs.level }})"
+          git push origin HEAD:"${GITHUB_REF_NAME}"

@@ -1,0 +1,5 @@
+census.db
+census.db-*
+taxonomy.json
+__pycache__/
+*.pyc
