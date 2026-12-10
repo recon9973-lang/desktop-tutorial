@@ -126,7 +126,7 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);font-si
     <div><dt>파일럿 데이터</dt><dd id="m-pilot"></dd></div>
     <div><dt>설계 규모</dt><dd id="m-scale"></dd></div>
     <div><dt>1차 지표</dt><dd>월간 검색수(회) · 검색광고 API</dd></div>
-    <div><dt>상태</dt><dd>설계 완료 · 수집 미착수</dd></div>
+    <div><dt>상태</dt><dd>수집기 검증 완료 · 자격증명 있는 곳에서 실행 대기</dd></div>
   </div>
 </header>
 
@@ -255,16 +255,27 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);font-si
     <p>전수조사의 1차 지표는 절대 검색수여야 한다. 광고 예산을 붙이려면 「이 키워드가 월 1,200회」여야지
       「지수 161」로는 아무것도 못 한다. 그래서 <b>검색광고 키워드도구가 본선</b>이고,
       데이터랩은 상위 키워드의 계절·추이를 덧입히는 보조로 돌린다.</p>
-    <h3>검증된 것과 확인이 남은 것</h3>
-    <p><b>인증은 공식 샘플 저장소에서 직접 확인했다.</b>
-      서명은 <code>base64(HMAC-SHA256("{timestamp}.{method}.{uri}", secret))</code>이고
-      헤더는 <code>X-Timestamp</code> · <code>X-API-KEY</code> · <code>X-Customer</code> ·
-      <code>X-Signature</code>, 기준 주소는 <code>https://api.searchad.naver.com</code>다.
-      재시도가 필요한 에러코드도 확인했다 — <b>1014</b>(최대 허용개수 초과)와 <b>1016</b>(Too many connections).</p>
-    <div class="warn"><strong>엔드포인트 경로와 응답 필드명은 자동 확인에 실패했다.</strong>
-      공식 스펙 사이트가 JavaScript로 렌더링되는 SPA이고 개발자 문서 도메인은 접근이 차단돼 있다.
-      수집기 코드에서 이 부분만 <code>SPEC</code> 블록 하나로 몰아 두고
-      「실행 전 공식 문서와 1회 대조할 것」이라고 적어 뒀다. 나머지 코드는 그 블록만 맞으면 그대로 돈다.</div>
+    <h3>이미 돌고 있는 모듈을 그대로 쓴다</h3>
+    <p>공식 스펙 문서는 끝내 열리지 않았지만, 확인할 필요가 없어졌다.
+      이 저장소의 <code>venom-wordpress/preview/lib/naver-searchad.js</code>가
+      <b>운영 중인 검색광고 연동 단일 소스</b>이고, 필요한 스펙이 전부 거기 들어 있다.
+      인증 코드를 새로 쓰지 않고 그 모듈을 <code>require</code>해서 쓴다 —
+      이 저장소는 같은 호출이 세 벌로 중복됐던 것을 한 곳으로 통합한 이력이 있어, 다시 늘리지 않는다.</p>
+    <div class="note"><strong>그 모듈에서 확인된 스펙</strong><br>
+      엔드포인트 <code>GET /keywordstool</code> · 호스트 <code>api.searchad.naver.com</code> ·
+      <code>hintKeywords</code>는 쉼표로 잇고 <b>최대 5개</b>, <b>공백이 있으면 11001 오류</b>가 나므로 제거 ·
+      <code>showDetail=1</code> · 응답은 <code>keywordList</code> 배열 ·
+      필드 <code>relKeyword</code> · <code>monthlyPcQcCnt</code> · <code>monthlyMobileQcCnt</code> ·
+      <code>compIdx</code> · 검색수가 적으면 <code>"&lt; 10"</code> 문자열이 와서 5로 환산한다.
+      서명은 <code>base64(HMAC-SHA256("{ts}.{method}.{path}", secret))</code>,
+      헤더는 <code>X-Timestamp</code>·<code>X-API-KEY</code>·<code>X-Customer</code>·<code>X-Signature</code>.
+      재시도 대상 에러코드는 <b>1014</b>(최대 허용개수 초과)·<b>1016</b>(Too many connections).</div>
+    <h3>덤으로 따라온 것 — 입찰가</h3>
+    <p>같은 모듈에 <code>fetchBidEstimate</code>가 들어 있다.
+      <code>POST /estimate/average-position-bid/keyword</code>로 <b>평균 노출 위치별 입찰가</b>를 받는다.
+      이것이 「경쟁 압력 지도」에서 없다고 적어 둔 <b>진입 비용</b>의 핵심 조각이다.
+      검색수를 전수로 긁은 뒤 상위 키워드에 입찰가를 덧붙이면
+      <code>진입비용 ÷ 수요</code>를 키워드 단위로 계산할 수 있다.</p>
     <pre id="spec-code"></pre>
   </div>
 </section>
@@ -287,11 +298,16 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);font-si
   </div>
   <div class="col">
     <p class="lede" style="margin-top:22px">저장소의 <code>tools/keyword-census/</code>에 있다.
-      키 세 개를 환경변수로 넣고 단계 이름만 주면 돈다.</p>
-    <pre>export NAVER_AD_API_KEY=... NAVER_AD_SECRET=... NAVER_AD_CUSTOMER=...
-python3 collect.py "1단계 · 시도"      # 1,887조합 · 378배치 · 약 11분
-python3 collect.py "2단계 · 7대도시 자치구"
-python3 collect.py "3단계 · 주요 상권"</pre>
+      기존 프로젝트와 <b>같은 이름의 환경변수</b>를 읽으므로 Vercel에 등록된 값을 그대로 쓰면 된다.</p>
+    <pre>python3 taxonomy.py                       # 조합 생성 (taxonomy.json)
+
+node collect.cjs "1단계 · 시도"            # 1,887조합 · 378배치
+node collect.cjs "2단계 · 7대도시 자치구"
+node collect.cjs --bids --top 2000        # 상위 2,000개 입찰가 보강
+node collect.cjs --stats                  # 축별 분포 · 검색수 0 비율 · 상위 20</pre>
+    <p>API를 때리지 않고 전 구간을 검증했다 — 1단계 1,887조합이 <b>정확히 378회 호출</b>로 처리되고,
+      배치가 5개를 넘지 않으며, 공백이 제거되고, 응답에 섞여 오는 연관키워드 확장분이 버려지고,
+      다시 돌리면 <b>0회 호출로 끝난다</b>(체크포인트).</p>
   </div>
 </section>
 
@@ -331,11 +347,11 @@ python3 collect.py "3단계 · 주요 상권"</pre>
   <div class="eyebrow">실행</div>
   <h2>선행조건 세 가지와 순서</h2>
   <ol class="steps">
-    <li><b>네이버 검색광고 API 키 (필수 · 즉시 가능)</b>
-      <span>manage.searchad.naver.com → 도구 → API 사용 관리에서 발급한다.
-      광고 계정만 있으면 되고 비용은 없다. 발급 즉시 1단계(시도 17개, 약 11분)를 돌려
-      데이터가 실제로 어떤 모양으로 오는지부터 확인한다 —
-      이때 <code>SPEC</code> 블록의 필드명 대조가 함께 끝난다.</span></li>
+    <li><b>자격증명을 수집기가 보이는 곳에 (새로 발급할 것 없음)</b>
+      <span>기존 프로젝트가 쓰는 값이 Vercel 환경변수에 들어 있고, 수집기는 <b>같은 이름</b>
+      (<code>NAVER_AD_API_KEY</code> · <code>NAVER_AD_SECRET</code> ·
+      <code>NAVER_AD_CUSTOMER_ID</code>, 구 이름도 허용)을 읽는다.
+      그 값이 있는 곳에서 1단계를 돌리면 끝난다 — 이 분석 작업 환경에는 값이 없어 여기서는 실행하지 못했다.</span></li>
     <li><b>행정표준코드 지역 목록 (2단계부터)</b>
       <span>행정안전부 행정표준코드관리시스템에서 법정동·행정동 코드를 받아
       <code>regions_full.csv</code>로 넣는다. 지금 코드에 들어 있는 시군구·상권 목록은
@@ -482,9 +498,9 @@ document.getElementById('m-scale').textContent =
   const W = 1040, H = 268, bw = 206, bh = 86, y = 58, gap = 44;
   const boxes = [
     ['조합 생성', 'taxonomy.py', '지역 × 용어\n중복 제거', '--ink-3'],
-    ['1차 · 절대 검색수', '검색광고 키워드도구', '월간검색수 PC/모바일\n경쟁정도 · 광고수', '--accent'],
+    ['1차 · 절대 검색수', 'fetchKeywordTool', '월간검색수 PC/모바일\n경쟁정도(compIdx)', '--accent'],
     ['가지치기', '검색수 하위 컷', '다음 단계로 내려갈\n지역만 남긴다', '--amber'],
-    ['2차 · 추이', '데이터랩 검색어트렌드', '상위 키워드만\n계절·3년 추이', '--blue'],
+    ['2차 · 입찰가 + 추이', 'fetchBidEstimate', '상위 키워드만\n진입비용 · 계절 추이', '--blue'],
   ];
   const parts = boxes.map(([t, s, b, c], i) => {
     const x = 20 + i * (bw + gap);
@@ -518,19 +534,20 @@ document.getElementById('m-scale').textContent =
 
 /* ── SPEC 코드 블록 ──────────────────────────────── */
 document.getElementById('spec-code').textContent =
-`SPEC = {                          # ← 실행 전 공식 문서와 대조할 유일한 블록
-    'uri': '/keywordstool',
-    'hint_param': 'hintKeywords',
-    'max_hints_per_call': 5,
-    'list_field': 'keywordList',
-    'fields': {
-        'relKeyword': 'keyword',
-        'monthlyPcQcCnt': 'pc',       # 월간 검색수 (PC)
-        'monthlyMobileQcCnt': 'mobile',
-        'compIdx': 'comp',            # 경쟁정도 — 낮음/중간/높음
-        'plAvgDepth': 'ad_depth',     # 월평균 노출 광고수
-    },
-}`;
+`// collect.cjs — 인증·원시호출은 저장소의 단일 소스를 그대로 쓴다
+const sa = require('../../venom-wordpress/preview/lib/naver-searchad.js');
+
+const res = await sa.fetchKeywordTool(batch, { timeout: 15000 });   // batch 최대 5개
+for (const k of res.keywordList) {
+  const kw = String(k.relKeyword).replace(/\\s+/g, '');
+  if (!want.has(kw)) continue;                    // 연관키워드 확장분은 버린다
+  const pc = sa.toNum(k.monthlyPcQcCnt);          // '< 10' -> 5
+  const mo = sa.toNum(k.monthlyMobileQcCnt);
+  ins.run(kw, region, axis, term, pc, mo, pc + mo, k.compIdx, today());
+}
+
+// 상위 키워드에는 입찰가를 덧붙인다 — 진입 비용 계산용
+const bid = await sa.fetchBidEstimate(top5, { device: 'MOBILE', position: 2 });`;
 
 /* ── AI / 브레인스토밍 그리드 ────────────────────── */
 {
