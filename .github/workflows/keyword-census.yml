@@ -10,6 +10,9 @@ name: Keyword census (SearchAd)
 #   NAVER_AD_SECRET        같은 화면의 '비밀키'
 #   NAVER_AD_CUSTOMER_ID   같은 화면의 'CUSTOMER_ID'
 #
+# 옛 이름(NAVER_ACCESS_LICENSE / NAVER_SECRET_KEY / NAVER_CUSTOMER_ID)으로 등록돼 있어도
+# 그대로 받는다 — lib/naver-searchad.js 가 두 이름을 모두 읽으므로 여기서도 맞춰 둔다.
+#
 # 결과: census.csv 를 docs/reports/naver-hospital-keywords/ 에 커밋한다.
 #       (census.db 는 바이너리라 .gitignore 대상 — 분석은 CSV 로 한다)
 
@@ -55,16 +58,16 @@ jobs:
 
       - name: Secrets 확인
         env:
-          K: ${{ secrets.NAVER_AD_API_KEY }}
-          S: ${{ secrets.NAVER_AD_SECRET }}
-          C: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          K: ${{ secrets.NAVER_AD_API_KEY || secrets.NAVER_ACCESS_LICENSE }}
+          S: ${{ secrets.NAVER_AD_SECRET || secrets.NAVER_SECRET_KEY }}
+          C: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.NAVER_CUSTOMER_ID }}
         run: |
           miss=
           [ -n "$K" ] || miss="$miss NAVER_AD_API_KEY"
           [ -n "$S" ] || miss="$miss NAVER_AD_SECRET"
           [ -n "$C" ] || miss="$miss NAVER_AD_CUSTOMER_ID"
           if [ -n "$miss" ]; then
-            echo "::error::등록되지 않은 Secret:$miss — Settings → Secrets and variables → Actions 에서 추가하세요."
+            echo "::error::등록되지 않은 Secret:$miss — Settings → Secrets and variables → Actions 에서 추가하세요. (옛 이름 NAVER_ACCESS_LICENSE / NAVER_SECRET_KEY / NAVER_CUSTOMER_ID 도 받습니다)"
             exit 1
           fi
           echo "세 개 모두 등록됨 (값은 출력하지 않는다)"
@@ -76,9 +79,9 @@ jobs:
       - name: 검색량 수집
         working-directory: tools/keyword-census
         env:
-          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
-          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
-          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY || secrets.NAVER_ACCESS_LICENSE }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET || secrets.NAVER_SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.NAVER_CUSTOMER_ID }}
           LEVEL: ${{ github.event.inputs.level }}
         run: node collect.cjs "$LEVEL"
 
@@ -86,9 +89,9 @@ jobs:
         if: ${{ github.event.inputs.bids_top != '0' && github.event.inputs.bids_top != '' }}
         working-directory: tools/keyword-census
         env:
-          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
-          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
-          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY || secrets.NAVER_ACCESS_LICENSE }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET || secrets.NAVER_SECRET_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID || secrets.NAVER_CUSTOMER_ID }}
           TOP: ${{ github.event.inputs.bids_top }}
         run: node collect.cjs --bids --top "$TOP"
 
