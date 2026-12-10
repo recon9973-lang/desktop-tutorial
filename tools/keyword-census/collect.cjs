@@ -13,6 +13,7 @@
  *   node collect.cjs --bids --top 2000         # 상위 N개 입찰가(CPC) 보강
  *   node collect.cjs --stats                   # 현재까지 모인 것 요약
  *   node collect.cjs --export census.csv       # 분석용 CSV 로 내보내기
+ *   node collect.cjs --import census.csv       # 앞선 수집 결과를 DB 로 되읽기
  *
  * 필요 env (기존 프로젝트와 같은 이름)
  *   NAVER_AD_API_KEY | NAVER_ACCESS_LICENSE
@@ -164,6 +165,28 @@ async function collectBids(topN) {
   db.close();
 }
 
+/* ── 되읽기 ───────────────────────────────────────────── */
+// Actions 는 매번 새 컨테이너라 census.db 가 비어 있다. 앞선 단계에서 커밋해 둔
+// CSV 를 먼저 적재해야 내보내기가 누적본이 된다(없으면 조용히 건너뛴다).
+function importCsv(src) {
+  if (!fs.existsSync(src)) { console.error(`되읽을 CSV 없음 — 건너뛴다: ${src}`); return; }
+  const lines = fs.readFileSync(src, 'utf8').split('\n').filter((l) => l.trim());
+  const head = lines.shift().split(',');
+  const db = openDb();
+  const ins = db.prepare(`INSERT OR REPLACE INTO kw(${head.join(',')}) VALUES(${head.map(() => '?').join(',')})`);
+  const NUM = new Set(['pc', 'mobile', 'total', 'bid_mobile']);
+  let n = 0;
+  for (const line of lines) {
+    // 이 CSV 는 우리가 쓴 것이고 키워드·축에 쉼표가 없다(공백 제거 + 고정 어휘).
+    const cells = line.split(',');
+    if (cells.length !== head.length) continue;
+    ins.run(...head.map((h, i) => (NUM.has(h) ? (cells[i] === '' ? null : Number(cells[i])) : cells[i])));
+    n++;
+  }
+  console.error(`${nf(n)}행 되읽음 ← ${src}`);
+  db.close();
+}
+
 /* ── 내보내기 ─────────────────────────────────────────── */
 // census.db 는 .gitignore 대상(바이너리)이라, 분석·커밋용으로 CSV 를 따로 뽑는다.
 function exportCsv(out) {
@@ -200,6 +223,10 @@ function stats() {
 (async () => {
   const argv = process.argv.slice(2);
   if (argv.includes('--stats')) return stats();
+  if (argv.includes('--import')) {
+    const i = argv.indexOf('--import');
+    return importCsv(argv[i + 1] || path.resolve(__dirname, 'census.csv'));
+  }
   if (argv.includes('--export')) {
     const i = argv.indexOf('--export');
     return exportCsv(argv[i + 1] || path.resolve(__dirname, 'census.csv'));
