@@ -12,6 +12,7 @@
  *   node collect.cjs "1단계 · 시도"            # 검색량 수집
  *   node collect.cjs --bids --top 2000         # 상위 N개 입찰가(CPC) 보강
  *   node collect.cjs --stats                   # 현재까지 모인 것 요약
+ *   node collect.cjs --export census.csv       # 분석용 CSV 로 내보내기
  *
  * 필요 env (기존 프로젝트와 같은 이름)
  *   NAVER_AD_API_KEY | NAVER_ACCESS_LICENSE
@@ -163,6 +164,19 @@ async function collectBids(topN) {
   db.close();
 }
 
+/* ── 내보내기 ─────────────────────────────────────────── */
+// census.db 는 .gitignore 대상(바이너리)이라, 분석·커밋용으로 CSV 를 따로 뽑는다.
+function exportCsv(out) {
+  if (!fs.existsSync(DB_PATH)) { console.error('census.db 가 아직 없다.'); process.exit(2); }
+  const db = openDb();
+  const COLS = ['keyword', 'region', 'axis', 'term', 'pc', 'mobile', 'total', 'comp', 'bid_mobile', 'fetched_at'];
+  const q = (v) => v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const rows = db.prepare(`SELECT ${COLS.join(',')} FROM kw ORDER BY total DESC, keyword`).all();
+  fs.writeFileSync(out, COLS.join(',') + '\n' + rows.map((r) => COLS.map((c) => q(r[c])).join(',')).join('\n') + '\n');
+  console.error(`${nf(rows.length)}행 → ${out}`);
+  db.close();
+}
+
 /* ── 요약 ─────────────────────────────────────────────── */
 function stats() {
   if (!fs.existsSync(DB_PATH)) { console.error('census.db 가 아직 없다.'); return; }
@@ -186,6 +200,10 @@ function stats() {
 (async () => {
   const argv = process.argv.slice(2);
   if (argv.includes('--stats')) return stats();
+  if (argv.includes('--export')) {
+    const i = argv.indexOf('--export');
+    return exportCsv(argv[i + 1] || path.resolve(__dirname, 'census.csv'));
+  }
   if (argv.includes('--bids')) {
     const i = argv.indexOf('--top');
     return collectBids(i >= 0 ? parseInt(argv[i + 1], 10) || 2000 : 2000);

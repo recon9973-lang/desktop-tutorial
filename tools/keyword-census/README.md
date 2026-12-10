@@ -64,3 +64,52 @@ API를 때리지 않고 모듈을 스텁으로 갈아끼워 전 구간을 확인
 
 `docs/reports/naver-hospital-keywords/census.html` — 규모 산정, 2단 수집 구조,
 AI 검색(AEO·GEO) 연결, 파일럿 검증 결과.
+
+---
+
+## 키(검색광고 API) 를 어디에 넣는가
+
+키 값은 **이 저장소의 코드·문서·커밋에 절대 넣지 않는다.** 아래 두 자리 중 하나에만 둔다.
+
+### A. GitHub Secrets — 수집을 Actions 에서 돌릴 때 (권장)
+
+`Settings → Secrets and variables → Actions → New repository secret` 에서 셋을 등록한다.
+
+| Secret 이름 | 네이버 검색광고 화면의 항목 |
+|---|---|
+| `NAVER_AD_API_KEY` | 액세스라이선스 |
+| `NAVER_AD_SECRET` | 비밀키 |
+| `NAVER_AD_CUSTOMER_ID` | CUSTOMER_ID |
+
+> 발급: 네이버 검색광고 → 도구 → **API 사용관리**.
+
+등록 후 `Actions → Keyword census (SearchAd) → Run workflow` 로 단계를 골라 실행한다.
+결과는 `docs/reports/naver-hospital-keywords/census-raw.csv` 로 커밋된다.
+
+### B. 로컬 `.env` — 본인 PC 에서 직접 돌릴 때
+
+저장소 루트 `.env` 또는 `venom-wordpress/preview/.env` 에 적는다.
+둘 다 루트 `.gitignore` 가 막고 있어 커밋되지 않는다.
+
+```
+NAVER_AD_API_KEY=발급받은_액세스라이선스
+NAVER_AD_SECRET=발급받은_비밀키
+NAVER_AD_CUSTOMER_ID=발급받은_CUSTOMER_ID
+```
+
+```bash
+cd tools/keyword-census
+python3 taxonomy.py
+node --env-file=../../.env collect.cjs "1단계 · 시도"   # node 22.5+ 필요
+node --env-file=../../.env collect.cjs --stats
+node collect.cjs --export census.csv
+```
+
+`node:sqlite` 를 쓰므로 **node 22.5 이상**이어야 한다(20 에서는 바로 깨진다).
+
+### 쓰면 안 되는 자리
+
+- **클라우드 세션 환경변수** — 평문으로 저장되고 승인창에 값이 그대로 보인다.
+- **채팅에 붙여넣기** — 대화 기록에 남는다.
+- 검색광고 API 는 요청마다 비밀키로 **HMAC-SHA256 서명**을 만들기 때문에,
+  헤더에 토큰만 끼워 넣는 방식(에이전트 프록시의 자격증명 주입)으로는 호출되지 않는다.
