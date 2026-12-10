@@ -99,18 +99,43 @@ def combos(regions, terms):
 def gu_flat():
     return sorted({f'{g}' for v in GU.values() for g in v})
 
+def emd_flat():
+    """전국 읍면동 이름. build_emd.py 가 만든 emd.json 을 읽는다.
+
+    파일이 없으면 빈 목록을 돌려준다 — 읍면동 단계만 못 돌 뿐 나머지는 그대로 된다.
+    """
+    import os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emd.json')
+    if not os.path.exists(f):
+        return []
+    return json.load(open(f, encoding='utf-8'))['names']
+
 LEVELS = {
     '1단계 · 시도':        SIDO,
     '2단계 · 7대도시 자치구': gu_flat(),
     '3단계 · 주요 상권':    SANGGWON,
     '4단계 · 전국 시군구':   sigungu_flat(),
+    '5단계 · 전국 읍면동':   emd_flat(),
 }
 AXES = {'진료과': DEPTS, '증상': SYMPTOMS, '병명': DISEASES}
+
+# 단계마다 쓸 축을 좁힌다. 안 적힌 단계는 모든 축을 쓴다.
+#
+# 읍면동에 증상·병명을 붙이지 않는 이유 — 짐작이 아니라 4단계 실측 결과다.
+# 시군구에서 지역+증상은 전체의 5.0%였고, 증상 키워드 9,760개 중 월 1,000회를
+# 넘는 것은 8개뿐이었다. 시군구보다 훨씬 잘게 쪼갠 읍면동에서는 사실상 전부 0이
+# 된다. 세 축을 다 붙이면 호출이 3배(약 5시간)로 늘지만 얻는 신호가 없다.
+LEVEL_AXES = {
+    '5단계 · 전국 읍면동': ['진료과'],
+}
 
 if __name__ == '__main__':
     rows, total = [], 0
     for lname, regions in LEVELS.items():
+        only = LEVEL_AXES.get(lname)
         for aname, terms in AXES.items():
+            if only and aname not in only:
+                continue            # 그 단계에서 안 쓰는 축은 세지 않는다
             n = len(regions) * len(terms)
             total += n
             rows.append({'지역단계': lname, '지역수': len(regions), '축': aname,
@@ -125,5 +150,6 @@ if __name__ == '__main__':
     for label, n in [('시도 17', 17), ('시군구 약 229', 229), ('읍면동 약 3,500', 3500)]:
         print(f'  {label:<16}→ {n * per_region:>10,} 조합')
     json.dump({'levels': {k: v for k, v in LEVELS.items()}, 'axes': AXES,
+               'level_axes': LEVEL_AXES,
                'per_region': per_region, 'scale_rows': rows},
               open('taxonomy.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -64,8 +64,12 @@ function targets(levelName) {
     console.error(`단계 이름이 틀렸다. 가능한 값:\n  ${Object.keys(T.levels).map((s) => `"${s}"`).join('\n  ')}`);
     process.exit(2);
   }
+  // 단계마다 쓸 축이 좁혀져 있으면 그것만 쓴다 (예: 읍면동은 진료과만)
+  const only = (T.level_axes || {})[levelName];
+  const axes = Object.entries(T.axes).filter(([a]) => !only || only.includes(a));
+  if (only) console.log(`  축 제한: ${axes.map(([a]) => a).join(' · ')}`);
   const out = [];
-  for (const [axis, terms] of Object.entries(T.axes))
+  for (const [axis, terms] of axes)
     for (const r of regions) for (const t of terms)
       out.push({ keyword: (r + t).replace(/\s+/g, ''), region: r, axis, term: t });
   return out;
@@ -222,6 +226,22 @@ function stats() {
 /* ── 진입점 ───────────────────────────────────────────── */
 (async () => {
   const argv = process.argv.slice(2);
+  if (argv.includes('--plan')) {
+    // 돌리기 전에 「무엇을 얼마나」 를 확인한다. API 를 부르지 않는다.
+    const lv = argv.find((a) => !a.startsWith('--')) || '1단계 · 시도';
+    const tg = targets(lv);
+    const byAxis = {};
+    for (const t of tg) byAxis[t.axis] = (byAxis[t.axis] || 0) + 1;
+    const calls = Math.ceil(tg.length / BATCH);
+    console.log(`단계      ${lv}`);
+    console.log(`지역      ${new Set(tg.map((t) => t.region)).size.toLocaleString()}곳`);
+    for (const [a, n] of Object.entries(byAxis))
+      console.log(`  ${a.padEnd(6)}  ${n.toLocaleString()}개`);
+    console.log(`키워드    ${tg.length.toLocaleString()}개`);
+    console.log(`API 호출  ${calls.toLocaleString()}회 (한 번에 ${BATCH}개)`);
+    console.log(`예시      ${tg.slice(0, 3).map((t) => t.keyword).join(' · ')}`);
+    return;
+  }
   if (argv.includes('--stats')) return stats();
   if (argv.includes('--import')) {
     const i = argv.indexOf('--import');
