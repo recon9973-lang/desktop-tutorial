@@ -7,16 +7,16 @@
 - **이어갈 작업(RESUME)**: 이 가지(`main`)에 짝이 없다 — 인계 22개 중 제 것을 찾아 «<!-- 가지: main -->» 를 한 줄 달아라
 
 ## 최근 커밋 (8)
+- 2026-12-11 feat(census): 병의원 키워드 전수조사 수집을 Actions 로 실행 (#310)
+- 2026-12-01 chore(diag): AI 노출 실측 스냅샷·추이 갱신 (run 46650121802)
+- 2026-11-01 chore(diag): AI 노출 실측 스냅샷·추이 갱신 (run 41267387612)
+- 2026-10-06 data: 상권 원자료 수집 (pop)
+- 2026-10-01 chore(diag): AI 노출 실측 스냅샷·추이 갱신 (run 36808148638)
+- 2026-09-30 chore: PROJECT_STATE 자동 갱신 [skip ci]
 - 2026-09-30 진단 링 투명 파일 방 — 인계본·세션 로그·PROJECT_STATE (ANSEO 0.3.668 로 나감) (#309)
 - 2026-09-29 chore: PROJECT_STATE 자동 갱신 [skip ci]
-- 2026-09-29 웹사이트에서 바로 AI 말하는 영상 만들기 (서버 함수 + 화면 단추) (#308)
-- 2026-09-28 chore: PROJECT_STATE 자동 갱신 [skip ci]
-- 2026-09-28 인계본: 의사 인터뷰 반복 WebP 실측 결과 (#307)
-- 2026-09-28 motion: doctor-interview — 자막 얹은 반복 WebP (video-to-webp) [skip ci]
-- 2026-09-28 chore: PROJECT_STATE 자동 갱신 [skip ci]
-- 2026-09-28 video-to-webp 워크플로: 올리기 전에 최신 main 받아 오기 (#306)
 
-## 워크플로 (22)
+## 워크플로 (23)
 - `ai-expose-check.yml` · '0 0 1 * *' · 수동
 - `api-check.yml` · 수동
 - `apply-clinic-schema.yml` · 수동
@@ -32,6 +32,7 @@
 - `geo-metrics-collect.yml` · '0 22 * * *' · 수동
 - `geo-task-recur.yml` · '0 22 * * 0' · 수동
 - `geo-weekly-report.yml` · '0 8 * * 5' · 수동
+- `keyword-census.yml` · 수동
 - `market-data.yml` · '17 18 5 * *' · 수동
 - `project-state.yml` · 수동
 - `publish-ig.yml` · '0 12 * * *' · 수동
@@ -84,4 +85,4 @@
 `ADMIN_SECRET` · `AIRTABLE_API_KEY` · `AIRTABLE_LEAD_BASE` · `AIRTABLE_LEAD_TABLE` · `AIRTABLE_TOKEN` · `ALIMTALK_API_KEY` · `ALIMTALK_API_URL` · `ANTHROPIC_API_KEY` · `ANTHROPIC_JUDGE_MODEL` · `ANTHROPIC_MODEL` · `BLOG_IMAGE_MODE` · `BUILD_TS` · `CARD_FORCE` · `CHROME_BIN` · `CLOVA_OCR_INVOKE_URL` · `CLOVA_OCR_SECRET` · `CRON_SECRET` · `DATA_GO_KR_KEY` · `GEMINI_MODEL` · `GITHUB_BRANCH` · `GITHUB_OWNER` · `GITHUB_REPO` · `GITHUB_SHA` · `GITHUB_TOKEN` · `GOOGLE_PAGESPEED_KEY` · `GOOGLE_PSI_KEY` · `GOOGLE_VISION_API_KEY` · `GROWTHOPS_MONITOR_URLS` · `GSC_CLIENT_EMAIL` · `GSC_PRIVATE_KEY` · `GSC_SERVICE_ACCOUNT_JSON` · `GSC_SITE_URL` · `HIGGSFIELD_API_KEY` · `HIGGSFIELD_VIDEO_PATH` · `IG_ID` · `KAKAO_API_KEY` · `KAKAO_SENDER_KEY` · `KAKAO_TEMPLATE_RECOMMENDATION` · `KAKAO_TEMPLATE_REMINDER` · `KV_REST_API_TOKEN` · `…(+41)`
 
 ---
-*생성: 커밋 a553b62 기준. 값·비밀은 포함하지 않음.*
+*생성: 커밋 96089b1 기준. 값·비밀은 포함하지 않음.*
