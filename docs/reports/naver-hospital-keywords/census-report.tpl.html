@@ -142,6 +142,7 @@ p{margin:0 0 14px;max-width:66ch}
   padding:13px 15px;border-left:4px solid var(--rule-strong)}
 .lad .rw.on{border-left-color:var(--c1);background:var(--c1-soft)}
 .lad .rw.up{border-left-color:var(--c3);background:var(--c3-soft)}
+.lad .rw.dn{border-left-color:var(--c2);background:var(--c2-soft)}
 .lad .nm{font-weight:700;font-size:14px;line-height:1.3}
 .lad .nm small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:2px}
 .lad .ex{font-size:13px;color:var(--ink-2);line-height:1.5;min-width:0}
@@ -180,6 +181,8 @@ figcaption{font-size:14.5px;font-weight:700;margin-bottom:3px}
 .bar .fl{height:100%;border-radius:0 4px 4px 0}
 .bar .fl:first-child{border-radius:4px}
 .bar .fl+.fl{box-shadow:-2px 0 0 0 var(--surface)}
+.bar .tr2{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bar .tr2 i{display:block;height:9px;border-radius:0 3px 3px 0;min-width:2px}
 .bar .v{color:var(--ink);font-weight:500;white-space:nowrap;font-size:12.5px;min-width:58px;
   text-align:right}
 .bar .v small{color:var(--ink-3);font-weight:400}
@@ -233,9 +236,7 @@ footer p{max-width:70ch}
 <header>
   <p class="eyebrow">전수조사 · 실측</p>
   <h1>지역명으로 병원을 찾는 사람들</h1>
-  <p class="sub">「수원피부과」처럼 <b>지역 이름 + 병원 관련 말</b>로 만들 수 있는 키워드
-     2만 7천 개를 전부 만들어, 한 달에 몇 번이나 검색되는지 하나씩 셌습니다.
-     짐작이 아니라 <b>네이버가 알려준 실제 횟수</b>입니다.</p>
+  <p class="sub" id="sub"></p>
   <div class="meta" id="meta"></div>
   <div class="hero" id="hero"></div>
   <p class="note" id="heronote"></p>
@@ -243,6 +244,7 @@ footer p{max-width:70ch}
 
 <section id="s-sum"></section>
 <section id="s-place"></section>
+<section id="s-emd"></section>
 <section id="s-city"></section>
 <section id="s-axis"></section>
 <section id="s-dept"></section>
@@ -315,30 +317,52 @@ const C = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 /* ───────── 머리말 ───────── */
 const M = D.meta;
 $('meta').innerHTML = [
-  ['수집일', M.fetched], ['키워드', nf(M.n)+'개'],
-  ['지역', `시도 ${M.regions_sido} · 시군구 ${M.regions_sgg}`],
+  ['수집일', M.fetched], ['키워드', nf(M.n_all ?? M.n)+'개'],
+  ['지역', `시도 ${M.regions_sido} · 시군구 ${M.regions_sgg}`
+           + (D.emd ? ` · 읍면동 ${nf(M.regions_emd)}` : '')],
   ['용어', `진료과 ${M.terms['진료과']} · 증상 ${M.terms['증상']} · 병명 ${M.terms['병명']}`],
 ].map(([k,v])=>`<span><b>${k}</b> ${esc(v)}</span>`).join('');
+
+$('sub').innerHTML =
+  `「수원피부과」\u00b7「인계동치과」처럼 <b>지역 이름 + 병원 관련 말</b>로 만들 수 있는 키워드 `
+  + `<b>${nf(M.n_all ?? M.n)}개</b>를 전부 만들어, 한 달에 몇 번이나 검색되는지 하나씩 셌습니다. `
+  + `짐작이 아니라 <b>네이버가 알려준 실제 횟수</b>입니다.`;
 
 const sgg = D.sido_vs_sgg;
 const totSido = sgg.reduce((a,x)=>a+x.sido_kw,0);
 const totSgg  = sgg.reduce((a,x)=>a+x.sgg_kw,0);
 const dept1 = D.depts[0];
+/* 지명 세 칸은 「진료과 검색만」으로 견준다 — 세 칸 모두에서 잰 것이 그것뿐이다 */
+const LV = Object.fromEntries((D.levels ? D.levels.rows : []).map(x=>[x.name,x]));
+const nPlace = M.regions_sido + M.regions_sgg + (D.emd ? M.regions_emd : 0);
 $('hero').innerHTML = [
-  [nf(M.n), '측정한 키워드'],
-  [nf(M.total), '월간 검색수 합계 (회)'],
-  [f1(totSgg/M.total*100)+'%',
-     `시군구명으로 검색 <span class="cmp">\u2194 시도명 ${f1(totSido/M.total*100)}%</span>`],
+  [nf(M.n_all ?? M.n), `측정한 키워드`
+     + `<span class="cmp">지명 ${nf(nPlace)}곳에 병원 관련 말을 붙여 만들었습니다</span>`],
+  [nf(M.total_all ?? M.total), '월간 검색수 합계 (회)'],
+  D.emd
+    ? [f1(LV['읍면동'].share)+'%',
+       `동네(읍\u00b7면\u00b7동) 이름으로 검색`
+       + `<span class="cmp">\u2194 시\u00b7군\u00b7구 ${f1(LV['시군구'].share)}%`
+       + ` \u00b7 시\u00b7도 ${f1(LV['시도'].share)}% \u2014 셋을 더하면 100%</span>`]
+    : [f1(totSgg/M.total*100)+'%',
+       `시군구명으로 검색 <span class="cmp">\u2194 시도명 ${f1(totSido/M.total*100)}%</span>`],
   [f1(D.axis[0].share)+'%',
-     `지명 뒤에 진료과 <span class="cmp">\u2194 병명\u00b7증상 ${f1(D.axis[1].share+D.axis[2].share)}%</span>`],
+     `지명 뒤에 진료과`
+     + `<span class="cmp">\u2194 병명\u00b7증상 ${f1(D.axis[1].share+D.axis[2].share)}%`
+     + ` \u2014 이 둘을 더하면 100%</span>`],
 ].map(([n,l])=>`<div><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
 $('heronote').innerHTML =
   `검색광고 키워드도구가 돌려준 PC·모바일 월간 검색수를 그대로 합산했다. `
   + `상대지수가 아니라 실제 횟수다. `
-  + `<b>뒤의 두 비중은 기준이 다르다</b> — 하나는 <b>어떤 지명으로</b> 검색하는지를, `
-  + `다른 하나는 <b>그 지명 뒤에 무엇을</b> 붙이는지를 쪼갠 값이다. `
-  + `같은 키워드가 양쪽에 모두 들어가므로 <b>둘을 더하면 안 된다.</b> `
-  + `각 축은 그 안에서 100%가 된다.`;
+  + `<b>뒤의 두 비중은 서로 다른 질문의 답이다.</b> `
+  + `하나는 <b>어느 칸의 지명으로</b> 찾는지, 다른 하나는 <b>그 지명 뒤에 무엇을</b> `
+  + `붙이는지를 쪼갠 값이다. 각 비중은 <b>그 안에서 100%</b>가 되므로 `
+  + `<b>서로 다른 두 비중을 더하면 안 된다.</b>`
+  + (D.emd ? ` 지명 세 칸을 견줄 때는 세 칸 모두에서 잰 <b>진료과 검색만</b> 썼고, `
+           + `지명 뒤에 붙는 말을 쪼갤 때는 용어 `
+           + `${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개를 다 잰 `
+           + `<b>시·도와 시·군·구 ${M.regions_sido + M.regions_sgg}곳</b>만 썼다. `
+           + `아래 「어떻게 쟀나」에 적어 두었다.` : '');
 
 /* ═══════ 새 부품 ═══════ */
 
@@ -382,6 +406,28 @@ function ladder(rows){
     d.appendChild(el);
   });
   return d;
+}
+
+/* 짝 막대 — 두 값을 쌓지 않고 위아래로 나란히 눕힌다.
+   쌓으면 합계가 뜻있는 수처럼 보이는데, 여기서는 그렇지 않다. */
+function pairbars(items, {max, labelW, colors, fmt} = {}){
+  const M2 = max ?? Math.max(...items.flatMap(it=>[it.a, it.b]));
+  const [ca, cb] = colors ?? ['var(--c3)','var(--c2)'];
+  const box = document.createElement('div'); box.className='bars';
+  if (labelW) box.style.setProperty('--lw', labelW+'px');
+  for (const it of items){
+    const row = document.createElement('div'); row.className='bar';
+    row.innerHTML = `<span class="nm">${esc(it.name)}</span>`
+      + `<span class="tr2">`
+      +   `<i style="width:${(it.a/M2*100).toFixed(2)}%;background:${ca}"></i>`
+      +   `<i style="width:${(it.b/M2*100).toFixed(2)}%;background:${cb}"></i>`
+      + `</span>`
+      + `<span class="v">${fmt ? fmt(it) : nf(it.b)}</span>`;
+    row.setAttribute('aria-label', it.aria ?? `${it.name} ${f1(it.a)} 대 ${f1(it.b)}`);
+    hover(row, it.tip ?? `<b>${esc(it.name)}</b><br>${f1(it.a)} / ${f1(it.b)}`);
+    box.appendChild(row);
+  }
+  return box;
 }
 
 /* 두 수를 맞세운다 */
@@ -443,12 +489,16 @@ $('s-sum').innerHTML = `
   <div class="sum">
     <div class="b">
       <p class="q">환자는 어느 이름으로 검색하나?</p>
-      <div class="a">동네 이름</div>
-      <p class="d">「경기」가 아니라 「수원」입니다.
-         전체 검색의 <b>${f1(totSgg/M.total*100)}%</b>가 시·군·구 이름이었습니다.</p>
+      <div class="a">${D.emd ? '작은 칸일수록 많다' : '동네 이름'}</div>
+      <p class="d">${D.emd
+        ? `「경기」(<b>${f1(LV['시도'].share)}%</b>)보다 「수원」(<b>${f1(LV['시군구'].share)}%</b>),
+           그보다 「인계동」 같은 <b>동·읍·면 이름</b>(<b>${f1(LV['읍면동'].share)}%</b>)이 많았습니다.
+           칸이 작을수록 많이 씁니다.`
+        : `「경기」가 아니라 「수원」입니다.
+           전체 검색의 <b>${f1(totSgg/M.total*100)}%</b>가 시·군·구 이름이었습니다.`}</p>
     </div>
     <div class="b">
-      <p class="q">검색이 제일 많은 동네는?</p>
+      <p class="q">검색이 제일 많은 도시는?</p>
       <div class="a">${esc(topCity.name)}</div>
       <p class="d">월 ${nf(topCity.sum)}회.
          ${aboveGN.length ? `<b>강남보다 많습니다.</b>` : ''}
@@ -487,28 +537,43 @@ $('s-place').innerHTML = `<span class="step">① 어느 이름으로 검색하�
      「경기도 수원시 정자동」이라면 경기도가 가장 큰 칸, 수원시가 그 안, 정자동이 더 안쪽입니다.
      <b>어느 칸의 이름을 검색창에 치느냐</b>가 이 보고서의 주제입니다.</p>`;
 $('s-place').appendChild(fig('주소의 세 칸과, 각 칸으로 만든 검색어',
-  '비중은 이번에 잰 전체 검색 ' + nf(M.total) + '회를 100으로 놓은 값입니다.',
+  D.emd
+    ? '비중은 <b>세 칸 모두에서 잰 「진료과」 검색</b>만 모은 월 '
+      + nf(D.levels.total) + '회를 100으로 놓은 값입니다. 세 값을 더하면 100%가 됩니다. '
+      + '(읍·면·동에는 증상·병명을 붙이지 않았으므로, 그것까지 섞으면 공평한 비교가 아닙니다.)'
+    : '비중은 이번에 잰 전체 검색 ' + nf(M.total) + '회를 100으로 놓은 값입니다.',
   ladder([
     {cls:'up', nm:'시 · 도', sub:`가장 큰 칸 · ${M.regions_sido}곳`,
      ex:`서울 · 경기 · 부산 처럼 <b>도와 광역시</b>입니다. 검색어로 만들면 <code>경기피부과</code>`,
-     sh:f1(totSido/M.total*100)+'%', shs:'이만큼만 쓴다'},
-    {cls:'on', nm:'시 · 군 · 구', sub:`그 안의 도시 · ${M.regions_sgg}곳`,
+     sh: D.emd ? f1(LV['시도'].share)+'%' : f1(totSido/M.total*100)+'%',
+     shs:'이만큼만 쓴다'},
+    {cls: D.emd ? '' : 'on', nm:'시 · 군 · 구', sub:`그 안의 도시 · ${M.regions_sgg}곳`,
      ex:`수원시 · 강남구 · 부천시 처럼 <b>시·군·구</b>입니다. 검색어로 만들면 <code>수원피부과</code>`,
-     sh:f1(totSgg/M.total*100)+'%', shs:'여기에 몰린다'},
-    {cls:'',  nm:'읍 · 면 · 동', sub:'더 안쪽 · 생활권 이름',
-     ex:`정자동 · 역삼동 · 수지 처럼 <b>동네</b>입니다. 검색어로 만들면 <code>정자동피부과</code>`,
-     sh: D.emd ? f1(D.emd.share)+'%' : '—', shs: D.emd ? '동네 이름' : '아직 안 쟀다'},
+     sh: D.emd ? f1(LV['시군구'].share)+'%' : f1(totSgg/M.total*100)+'%',
+     shs: D.emd ? '그다음' : '여기에 몰린다'},
+    {cls: D.emd ? 'dn' : '', nm:'읍 · 면 · 동',
+     sub: D.emd ? `가장 안쪽 · ${nf(M.regions_emd)}곳` : '더 안쪽 · 생활권 이름',
+     ex:`정자동 · 인계동 · 구월동 처럼 <b>동네</b>입니다. 검색어로 만들면 <code>인계동피부과</code>`,
+     sh: D.emd ? f1(LV['읍면동'].share)+'%' : '—',
+     shs: D.emd ? '제일 많이 쓴다' : '아직 안 쟀다'},
   ])));
 $('s-place').insertAdjacentHTML('beforeend', `
   <div class="key"><span class="t">헷갈리기 쉬운 곳</span>
     <p><b>광역시는 「시·도」입니다.</b> 부산·대구·인천은 이름에 「시」가 붙지만 가장 큰 칸입니다.
        그 안의 <b>해운대구·수성구</b>가 시·군·구 칸입니다.</p>
     <p><b>서울의 「구」가 시·군·구 칸입니다.</b> 강남구·마포구가 수원시·천안시와 같은 줄입니다.
-       그래서 이 보고서에서 「동네 이름」이라고 하면 <b>강남·수원을 함께 가리킵니다.</b></p>
+       <b>강남과 수원은 같은 크기의 칸</b>이라는 뜻입니다.</p>
+    <p><b>말을 이렇게 쓰겠습니다.</b> 아래부터 「<b>도시 이름</b>」은 시·군·구(수원·강남·부천)를,
+       「<b>동네 이름</b>」은 그 한 칸 아래 읍·면·동(인계동·구월동·서면)을 가리킵니다.</p>
     <p><b>세종은 칸이 하나 없습니다.</b> 세종특별자치시는 아래에 시·군·구가 없어서
        바로 읍·면·동으로 내려갑니다. 뒤에 나오는 「세종 0%」는 그 때문입니다.</p></div>`);
-$('s-place').appendChild(fig('병원 검색에 쓰인 지역 이름',
-  '전체 검색 ' + nf(M.total) + '회를 지역 이름 종류로 나눈 것. 막대 하나가 전체입니다.',
+$('s-place').appendChild(fig('큰 두 칸만 떼어 보면 — 도 이름 vs 도시 이름',
+  '시·도 ' + M.regions_sido + '곳과 시·군·구 ' + M.regions_sgg + '곳에 '
+  + '용어 ' + (M.terms['진료과']+M.terms['증상']+M.terms['병명']) + '개를 다 붙여 잰 월 '
+  + nf(M.total) + '회를 둘로 나눈 것입니다. 막대 하나가 그 전체입니다. '
+  + (D.emd ? '위 계단에서 진료과만 보고 잰 값(' + f1(LV['시군구'].share) + '% 대 '
+             + f1(LV['시도'].share) + '%)과 비율이 거의 같습니다 — 어느 쪽으로 세도 결론은 같습니다.'
+           : ''),
   segbar([
     {name:'시·군·구 이름', note:'수원 · 강남 · 부천', v:totSgg,  color:'var(--c1)', on:'var(--on1)'},
     {name:'시·도 이름',   note:'경기 · 서울 · 부산', v:totSido, color:'var(--c3)', on:'var(--on3)'},
@@ -525,40 +590,192 @@ $('s-place').insertAdjacentHTML('beforeend', `
   <p>서울도 같습니다. 「서울피부과」는 ${nf(SE.sido_kw)}회,
      「강남·목동·노원…」은 ${nf(SE.sgg_kw)}회입니다.</p>`);
 $('s-place').appendChild(fig('시·도별로 보면',
-  '막대 하나가 한 시·도. 파란 쪽이 도 이름으로 검색한 양, 초록 쪽이 그 안의 동네 이름으로 검색한 양입니다.',
+  '막대 하나가 한 시·도. 파란 쪽이 도 이름으로 검색한 양, 초록 쪽이 그 안의 도시 이름(시·군·구)으로 검색한 양입니다.',
   placeFig, legend([['var(--c3)','시·도 이름 (예: 경기피부과)'],['var(--c1)','시·군·구 이름 (예: 수원피부과)']])));
 $('s-place').insertAdjacentHTML('beforeend', `
   <div class="key"><span class="t">광고에 옮기면</span>
-    <p>동네 이름이 <b>90%를 넘는 곳</b>: ${hiSgg.length ? esc(hiSgg.join(' · ')) : '없음'}.
+    <p>도시 이름이 <b>90%를 넘는 곳</b>: ${hiSgg.length ? esc(hiSgg.join(' · ')) : '없음'}.
        여기서 도 이름으로 광고를 걸면 <b>거의 빈 키워드에 돈을 씁니다.</b></p>
     ${noSgg.length ? `<p>반대로 도시 이름이 그대로 먹히는 곳: <b>${esc(noSgg.join(' · '))}</b>.
        도시 하나가 곧 생활권이라 시 이름이 검색어입니다.</p>` : ''}
-    <p>그래서 예산은 <b>시·군·구 단위로 쪼갠 뒤</b> 그 동네 실제 검색수를 보고 나눠야 합니다.</p></div>
+    <p>그래서 예산은 <b>시·군·구 단위로 쪼갠 뒤</b> 그 도시의 실제 검색수를 보고 나눠야 합니다.</p></div>
   <h3>같은 인구면 검색량도 비슷합니다</h3>
   <p>사람 수로 나눠 지역끼리 비교해 봤습니다. 세는 방법만 바꿨는데 결과가 이렇게 달라집니다.</p>`);
 $('s-place').appendChild(fig('인구 1만명당 검색수 — 지역 간 격차',
   '가장 많은 지역을 가장 적은 지역으로 나눈 값. 같은 데이터를, 세는 단위만 바꿔 계산했습니다.',
   vsblock(
     {k:'도 이름만 셌을 때', n:nf(spreadSido)+'배', u:'경기 1만명당 '+f1(bySido['경기'].sido_per10k)+'회'},
-    {k:'동네 이름까지 셌을 때', n:f1(spreadAll)+'배', u:'전국이 비슷해진다'},
+    {k:'도시 이름까지 셌을 때', n:f1(spreadAll)+'배', u:'전국이 비슷해진다'},
     {big:'→', sub:'착시가 사라짐'})));
 $('s-place').insertAdjacentHTML('beforeend', `
   <div class="key warnbox"><span class="t">여기가 핵심입니다</span>
     <p>그 ${nf(spreadSido)}배는 <b>지역마다 수요가 달라서가 아니라, 잘못 세서 생긴 착시</b>였습니다.
        도 단위로 지역 수요를 재면 경기·충남·경북 같은 도 지역을 통째로 놓칩니다.</p></div>`);
 
-/* ═══════ ② 검색이 많은 동네 ═══════ */
+/* ═══════ ② 동네(읍·면·동) 이름 ═══════ */
+if (!D.emd) { $('s-emd').remove(); } else {
+  const E = D.emd, V = E.vs_sgg;
+  const le10p = E.le10 / E.n * 100;
+  const perX  = V.sgg_per / V.emd_per;          // 한 곳당 몇 배 작은가
+  const sumX  = V.emd / V.sgg;                  // 합계로는 몇 배 큰가
+  const regX  = E.regions / M.regions_sgg;      // 곳 수가 몇 배 많은가
+  const sggDep1 = D.depts[0], emdDep1 = E.depts[0];
+
+  $('s-emd').innerHTML = `<span class="step">② 동네 이름까지 내려가면</span>
+    <h2>동네 이름이 도시 이름보다 많이 검색된다 — 대신 ${nf(E.regions)}조각으로 흩어져 있다</h2>
+    <p class="lede">「인계동치과」처럼 동·읍·면 이름을 붙인 검색을,
+       전국 동네 이름 ${nf(E.regions)}곳에 진료과 ${M.terms['진료과']}개를 붙여
+       <b>${nf(E.n)}개</b> 전부 재 봤습니다.</p>`;
+
+  /* 합계 — 동네가 이긴다 */
+  $('s-emd').appendChild(fig('합계로 보면 — 도시 이름 vs 동네 이름',
+    '양쪽 모두 <b>진료과 ' + M.terms['진료과'] + '개만</b> 더한 월간 검색수입니다. 같은 자로 쟀습니다.',
+    vsblock(
+      {k:'도시 이름 (시·군·구)', n:nf(V.sgg), u:`${nf(M.regions_sgg)}곳 전부`},
+      {k:'동네 이름 (읍·면·동)', n:nf(V.emd), u:`${nf(E.regions)}곳 전부`},
+      {big:`${f1(sumX)}배`, sub:'동네가 더 많음'})));
+
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <p>합계는 동네 쪽이 큽니다. 그런데 <b>한 곳씩 떼어 보면 반대</b>입니다.</p>`);
+
+  $('s-emd').appendChild(fig('한 곳씩 떼어 보면 — 이름 하나당 월 검색수',
+    '위의 합계를 각각 곳 수로 나눈 값입니다.',
+    vsblock(
+      {k:'도시 이름 하나당', n:nf(V.sgg_per), u:'예: 수원 · 강남 · 부천'},
+      {k:'동네 이름 하나당', n:nf(V.emd_per), u:'예: 인계동 · 구월동'},
+      {big:`${f1(perX)}배`, sub:'도시가 더 많음'})));
+
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <div class="key"><span class="t">이 두 숫자가 같은 말입니다</span>
+      <p>동네 이름은 <b>곳이 ${f1(regX)}배 많아서</b> 합계가 커졌을 뿐,
+         <b>하나하나는 ${f1(perX)}배 작습니다.</b>
+         즉 동네 수요는 <b>크지만 잘게 쪼개져</b> 있습니다.</p>
+      <p>그래서 동네 키워드는 「다 담는다」가 아니라 <b>「쓸 만한 것만 고른다」</b>가 됩니다.
+         실제로 ${nf(E.n)}개 중 <b>${f1(le10p)}%가 월 ${nf(10)}회 이하</b>였습니다.</p></div>`);
+
+  $('s-emd').appendChild(fig('동네 키워드 ' + nf(E.n) + '개를 크기로 나누면',
+    '월간 검색수 구간별 개수입니다. 막대 하나가 전체입니다.',
+    segbar([
+      {name:`월 1,000회 이상`, note:`${nf(E.ge1000)}개`, v:E.ge1000,
+       color:'var(--c1)', on:'var(--on1)'},
+      {name:`월 100~999회`, note:`${nf(E.ge100-E.ge1000)}개`, v:E.ge100-E.ge1000,
+       color:'var(--c3)', on:'var(--on3)'},
+      {name:`월 11~99회`, note:`${nf(E.n-E.ge100-E.le10)}개`, v:E.n-E.ge100-E.le10,
+       color:'var(--c2)', on:'var(--on2)'},
+      {name:`월 10회 이하`, note:`${nf(E.le10)}개 — 거의 안 쓰인다`, v:E.le10,
+       color:'var(--c4)', on:'var(--on4)'},
+    ])));
+
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <div class="key warnbox"><span class="t">실무로 옮기면</span>
+      <p>동네 키워드에서 실제로 쓸 수 있는 것은
+         <b>월 1,000회 넘는 ${nf(E.ge1000)}개</b>,
+         넓게 봐도 <b>월 100회 넘는 ${nf(E.ge100)}개</b>입니다.
+         나머지 ${nf(E.n - E.ge100)}개는 광고를 걸어도 노출이 거의 없습니다.</p>
+      <p>다만 <b>내 병원이 있는 동네 하나</b>는 그 ${nf(E.ge100)}개 안에 들 수 있습니다.
+         전체 평균이 아니라 <b>내 동네 값</b>을 봐야 하는 이유입니다.</p></div>`);
+
+  /* 큰 동네는 도시급 */
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <h3>그래도 큰 동네는 도시 하나만큼 검색됩니다</h3>
+    <p>동네 이름 ${nf(E.regions)}곳 가운데 <b>${nf(V.beat_median)}곳</b>이
+       시·군·구 ${nf(M.regions_sgg)}곳의 <b>중간값(월 ${nf(V.sgg_median)}회)</b>을 넘었습니다.
+       아래 상위 동네들은 웬만한 중소도시보다 큽니다.</p>`);
+
+  $('s-emd').appendChild(fig('검색 많은 동네 20곳',
+    '진료과 ' + M.terms['진료과'] + '개를 더한 월간 검색수. '
+    + '<b>「여러 곳 합계」</b>가 붙은 것은 전국에 같은 이름이 여럿이라 한 숫자로 합쳐진 것입니다.',
+    bars(E.top.slice(0,20).map(x=>({
+      name:x.name, segs:[{v:x.sum, color: x.dup ? 'var(--c2)' : 'var(--c1)'}],
+      tip:`<b>${esc(x.name)}</b><br>${nf(x.sum)}회`
+         + (x.dup ? `<br><b>전국 ${x.dup}곳의 합계입니다</b>` : ''),
+      })), {labelW:84}),
+    legend([['var(--c1)','한 곳뿐인 이름'],['var(--c2)','여러 곳 합계 — 갈라 볼 수 없음']])));
+
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <details><summary>상위 ${nf(E.top.length)}곳 표로 보기</summary><div class="scroll"><table>
+      <thead><tr><th>순위</th><th>동네 이름</th><th>월 검색수</th><th>같은 이름</th></tr></thead><tbody>
+      ${E.top.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td>
+        <td><b>${nf(x.sum)}</b></td>
+        <td>${x.dup ? `<span class="tag wa">${x.dup}곳 합계</span>` : '한 곳'}</td></tr>`).join('')}
+      </tbody></table></div></details>
+    <details><summary>동네 이름으로 가장 많이 검색된 키워드 ${nf(E.top_kw.length)}개</summary>
+      <div class="scroll"><table>
+      <thead><tr><th>키워드</th><th>월 검색수</th><th>PC</th><th>모바일</th></tr></thead><tbody>
+      ${E.top_kw.map(k=>`<tr><td><b>${esc(k.k)}</b></td><td>${nf(k.v)}</td>
+        <td>${nf(k.pc)}</td><td>${nf(k.mo)}</td></tr>`).join('')}
+      </tbody></table></div></details>`);
+
+  /* 진료과가 뒤바뀐다 */
+  /* 두 칸 사이에서 비중이 가장 크게 움직인 과 — 큰 과(상위 12)만 본다 */
+  const moves = E.depts.slice(0,12).map(e=>{
+    const sg = D.depts.find(d=>d.name===e.name);
+    return {name:e.name, a: sg ? sg.share : 0, b:e.share, d: e.share - (sg ? sg.share : 0)};
+  }).sort((x,y)=>y.d-x.d);
+  const mover = {up: moves[0], dn: moves[moves.length-1]};
+
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <h3>동네에서는 1위 진료과가 바뀝니다</h3>`);
+  $('s-emd').appendChild(fig('같은 진료과를 두 칸에서 각각 재면',
+    '위 막대가 <b>도시 이름</b>(시·군·구)에서의 비중, 아래 막대가 <b>동네 이름</b>(읍·면·동)에서의 '
+    + '비중입니다. 각 칸 안에서 100%가 되도록 나눈 값이라 <b>두 막대를 더하는 수가 아닙니다.</b> '
+    + '오른쪽 숫자는 「도시 → 동네」로 읽습니다.',
+    pairbars(E.depts.slice(0,10).map(e=>{
+      const sg = D.depts.find(d=>d.name===e.name);
+      const a = sg ? sg.share : 0;
+      return {name:e.name, a, b:e.share,
+        tip:`<b>${esc(e.name)}</b><br>도시 이름에서 ${f1(a)}%<br>동네 이름에서 ${f1(e.share)}%`,
+        aria:`${e.name} 도시 이름에서 ${f1(a)}퍼센트, 동네 이름에서 ${f1(e.share)}퍼센트`};
+      }), {labelW:78, fmt:it=>`${f1(it.a)}% → ${f1(it.b)}%`}),
+    legend([['var(--c3)','위 — 도시 이름에서의 비중'],['var(--c2)','아래 — 동네 이름에서의 비중']])));
+
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <p>도시 이름에서는 <b>${esc(sggDep1.name)}</b>가 1위(${f1(sggDep1.share)}%)였지만,
+       동네 이름에서는 <b>${esc(emdDep1.name)}</b>가 1위(${f1(emdDep1.share)}%)입니다.
+       ${esc(sggDep1.name)}는 동네 이름에서
+       ${f1(E.depts.find(d=>d.name===sggDep1.name)?.share ?? 0)}%로 내려갑니다.</p>
+    <p>가장 많이 <b>오른</b> 과는 <b>${esc(mover.up.name)}</b>
+       (${f1(mover.up.a)}% → ${f1(mover.up.b)}%,
+        ${mover.up.d>0?'+':''}${f1(mover.up.d)}%p),
+       가장 많이 <b>내린</b> 과는 <b>${esc(mover.dn.name)}</b>
+       (${f1(mover.dn.a)}% → ${f1(mover.dn.b)}%, ${f1(mover.dn.d)}%p)입니다.</p>
+    <div class="key"><span class="t">읽는 법 — 여기부터는 해석입니다</span>
+      <p>숫자가 말해 주는 것은 여기까지입니다. <b>왜 그런지는 이 데이터로 증명할 수 없습니다.</b>
+         다만 이렇게 읽을 수 있습니다 — ${esc(sggDep1.name)}처럼
+         <b>멀리서도 찾아가는 과</b>는 번화가·도시 이름으로 찾고,
+         ${esc(emdDep1.name)}처럼 <b>집 근처에서 해결하는 과</b>는 동네 이름으로 찾는 모습입니다.</p>
+      <p>그러니 과에 따라 쓸 지명의 칸이 다릅니다. 동네 이름 광고가 먼저 맞는 과와,
+         도시 이름부터 잡아야 하는 과가 갈립니다.</p></div>`);
+
+  /* 한계 */
+  $('s-emd').insertAdjacentHTML('beforeend', `
+    <div class="key warnbox"><span class="t">이 장에서 특히 조심할 것</span>
+      <p><b>같은 이름이 여러 곳 있습니다.</b> 「서면」은 전국 ${E.dup.sample['서면'] ? E.dup.sample['서면'].length : 9}곳,
+         「목동」은 ${E.dup.sample['목동'] ? E.dup.sample['목동'].length : 4}곳에 있습니다.
+         네이버는 검색어만 보고 횟수를 돌려주므로 <b>어느 서면인지 갈라낼 수 없습니다.</b>
+         이런 이름이 <b>${nf(E.dup.names)}개</b>이고, 동네 검색량의
+         <b>${f1(E.dup.share)}%</b>가 거기 들어 있습니다. 상위 20곳 중 ${E.dup.in_top20}곳이 그렇습니다.</p>
+      <p><b>리(里)는 넣지 않았습니다.</b> 읍·면·동 단위까지만 쟀습니다.</p>
+      <p><b>동네 이름에는 진료과만 붙였습니다.</b> 증상·병명은 붙이지 않았습니다 —
+         뒤의 ④장에서 보듯 그 둘이 시·군·구에서도
+         ${f1(D.axis[1].share + D.axis[2].share)}%뿐이었기 때문입니다.
+         그래서 이 장의 모든 비교는 <b>진료과끼리</b>입니다.</p></div>`);
+}
+
+/* ═══════ ③ 검색이 많은 도시 ═══════ */
 const CT = D.cities.slice(0,30);
 const cityFig = bars(CT.map(x=>({
   name:x.name, segs:[{v:x.sum,color:C[0]}],
   tip:`<b>${esc(x.name)}</b>${x.parent?` · ${esc(x.parent)}`:''}<br>${nf(x.sum)}회`,
   })), {labelW:84});
-$('s-city').innerHTML = `<span class="step">② 검색이 많은 동네</span>
-  <h2>${aboveGN.length ? '강남보다 큰 동네가 있다' : '동네 순서'}</h2>
-  <p class="lede">동네 ${nf(D.cities.length)}곳을 검색수로 줄 세웠습니다.</p>`;
+$('s-city').innerHTML = `<span class="step">③ 검색이 많은 도시</span>
+  <h2>${aboveGN.length ? '강남보다 큰 도시가 있다' : '도시 순서'}</h2>
+  <p class="lede">시·군·구 ${nf(D.cities.length)}곳을 검색수로 줄 세웠습니다.
+     (한 칸 아래 동네 이름은 앞의 ②장에서 따로 봤습니다.)</p>`;
 if (aboveGN.length) {
   $('s-city').appendChild(fig('수원 vs 강남',
-    '한 동네의 진료과·증상·병명 111개 키워드를 모두 더한 월간 검색수입니다.',
+    '한 도시의 진료과·증상·병명 '
+    + (M.terms['진료과']+M.terms['증상']+M.terms['병명']) + '개 키워드를 모두 더한 월간 검색수입니다.',
     vsblock(
       {k:esc(topCity.name), n:nf(topCity.sum), u:'전국 1위'},
       {k:'강남', n:nf(gangnam.sum), u:`전국 ${nf(aboveGN.length+1)}위`},
@@ -569,17 +786,18 @@ if (aboveGN.length) {
          <b>광고비가 몰리는 곳과 환자가 찾는 곳이 다릅니다.</b>
          강남은 경쟁이 비싸고, 수원은 더 큰데 덜 붐빕니다.</p></div>`);
 }
-$('s-city').appendChild(fig('검색 많은 동네 30곳',
-  '진료과·증상·병명 111개 키워드를 모두 더한 월간 검색수.', cityFig));
+$('s-city').appendChild(fig('검색 많은 도시 30곳',
+  '진료과·증상·병명 ' + (M.terms['진료과']+M.terms['증상']+M.terms['병명'])
+  + '개 키워드를 모두 더한 월간 검색수.', cityFig));
 $('s-city').insertAdjacentHTML('beforeend', `
   <details><summary>${nf(D.cities.length)}곳 전부 표로 보기</summary><div class="scroll"><table>
-    <thead><tr><th>순위</th><th>동네</th><th>시·도</th><th>월 검색수</th></tr></thead><tbody>
+    <thead><tr><th>순위</th><th>도시</th><th>시·도</th><th>월 검색수</th></tr></thead><tbody>
     ${D.cities.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td>
       <td>${esc(x.parent||'—')}</td><td><b>${nf(x.sum)}</b></td></tr>`).join('')}
     </tbody></table></div></details>`);
 
-/* ═══════ ③ 지명 뒤에 붙는 말 ═══════ */
-$('s-axis').innerHTML = `<span class="step">③ 지명 뒤에 붙는 말</span>
+/* ═══════ ④ 지명 뒤에 붙는 말 ═══════ */
+$('s-axis').innerHTML = `<span class="step">④ 지명 뒤에 붙는 말</span>
   <h2>지역 이름 뒤에는 거의 「과」를 붙인다</h2>
   <p class="lede">아픈 증상을 지역 이름과 묶어 검색하는 사람은 드뭅니다.</p>`;
 $('s-axis').appendChild(fig('지역 이름 뒤에 무엇을 붙였나',
@@ -600,7 +818,7 @@ $('s-axis').insertAdjacentHTML('beforeend', `
   </div>
   <h3>그래도 지역과 붙는 말이 있습니다</h3>
   <p>병명 쪽이 증상보다 큰 이유는 거기에 <b>시술 이름</b>이 섞여 있기 때문입니다.
-     임플란트·치아교정·라식처럼 <b>돈이 크고 미리 알아보고 고르는 것</b>은 동네와 함께 검색됩니다.</p>
+     임플란트·치아교정·라식처럼 <b>돈이 크고 미리 알아보고 고르는 것</b>은 지역 이름과 함께 검색됩니다.</p>
   <div class="tags">${D.top['병명'].slice(0,10).map(x=>
      `<span class="tag hi">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
   <p class="note">아래는 지역+증상 중 그나마 큰 것들입니다. 위와 자릿수가 다릅니다.</p>
@@ -612,14 +830,14 @@ $('s-axis').insertAdjacentHTML('beforeend', `
       <td>${f1(a.share)}%</td><td>${nf(a.ge1000)}</td></tr>`).join('')}</tbody>
     </table></div></details>`);
 
-/* ═══════ ④ 진료과별 크기 ═══════ */
+/* ═══════ ⑤ 진료과별 크기 ═══════ */
 const DP = D.depts.slice(0,20);
 const depFig = bars(DP.map(x=>({
   name:x.name, segs:[{v:x.sum,color:C[0]}],
   tip:`<b>${esc(x.name)}</b><br>${nf(x.sum)}회 · 진료과 중 ${f1(x.share)}%<br>`
      +`가장 큰 키워드 ${esc(x.top[0].k)} ${nf(x.top[0].v)}회`,
   })), {labelW:98, fmt:it=>`${nf(it.segs[0].v)} <small>${f1(D.depts.find(d=>d.name===it.name).share)}%</small>`});
-$('s-dept').innerHTML = `<span class="step">④ 진료과별 크기</span>
+$('s-dept').innerHTML = `<span class="step">⑤ 진료과별 크기</span>
   <h2>어느 과가 큰가</h2>
   <p class="lede">「지역+과」 키워드를 전국에서 모두 더했습니다.</p>`;
 $('s-dept').appendChild(fig('진료과 30개 중 큰 것 20개',
@@ -633,12 +851,15 @@ $('s-dept').insertAdjacentHTML('beforeend', `
       d.top.map(t=>`${esc(t.k)} <span style="color:var(--ink-3)">${nf(t.v)}</span>`).join(' · ')}</td></tr>`).join('')}
     </tbody></table></div>`);
 
-/* ═══════ ⑤ 쓸 만한 키워드는 몇 개인가 ═══════ */
+/* ═══════ ⑥ 쓸 만한 키워드는 몇 개인가 ═══════ */
 const LT = D.longtail, CP = D.comp, DV = D.device;
 const m50 = LT.marks['50'], m80 = LT.marks['80'];
-$('s-tail').innerHTML = `<span class="step">⑤ 쓸 만한 키워드는 몇 개인가</span>
+$('s-tail').innerHTML = `<span class="step">⑥ 쓸 만한 키워드는 몇 개인가</span>
   <h2>${nf(M.n)}개 중 ${nf(m80.n)}개가 검색량의 80%를 가져간다</h2>
-  <p class="lede">키워드가 많다고 기회가 고르게 퍼져 있는 건 아닙니다.</p>`;
+  <p class="lede">키워드가 많다고 기회가 고르게 퍼져 있는 건 아닙니다.
+     ${D.emd ? `여기 ${nf(M.n)}개는 <b>큰 지명 ${nf(M.regions_sido+M.regions_sgg)}곳</b>의 것입니다 —
+     동네 이름 ${nf(D.emd.n)}개의 쏠림은 앞의 ②장에서 따로 봤고, 거기가 훨씬 더 가팔랐습니다
+     (${f1(D.emd.le10/D.emd.n*100)}%가 월 10회 이하).` : ''}</p>`;
 $('s-tail').appendChild(fig('키워드를 큰 순서로 줄 세웠을 때 검색량이 차는 속도',
   '왼쪽 끝 아주 조금만에 이미 절반이 찹니다. 그 뒤는 거의 평평합니다.',
   curveFig(LT.curve, [
@@ -669,8 +890,8 @@ $('s-tail').insertAdjacentHTML('beforeend', `
         `<tr><td>${k}</td><td>${nf(CP.dist[k])}</td><td>${f1(CP.dist[k]/CP.base*100)}%</td></tr>`).join('')}
       </tbody></table></div></details>`);
 
-/* ═══════ ⑥ AI 검색 ═══════ */
-$('s-ai').innerHTML = `<span class="step">⑥ AI 검색</span>
+/* ═══════ ⑦ AI 검색 ═══════ */
+$('s-ai').innerHTML = `<span class="step">⑦ AI 검색</span>
   <h2>AI가 답해 버리면 이 숫자는 어떻게 되나</h2>
   <p class="lede">여기 쌓인 건 「사람이 검색창에 친 말」입니다. AI 답변은 그 앞을 가져갑니다.</p>
   <div class="grid2">
@@ -698,16 +919,33 @@ $('s-ai').innerHTML = `<span class="step">⑥ AI 검색</span>
 $('s-method').innerHTML = `
   <h2>어떻게 쟀나</h2>
   <p class="lede">지역 이름과 병원 관련 말을 전부 짝지어 만든 뒤, 네이버에 하나씩 물었습니다.</p>
+  ${D.emd ? `<div class="key"><span class="t">조사는 두 묶음입니다</span>
+    <p><b>묶음 ㉮ — 어떤 말로 찾나.</b> 큰 지명 ${nf(M.regions_sido+M.regions_sgg)}곳(시·도 ·
+       시·군·구)에 용어 ${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개를 <b>전부</b> 붙였습니다
+       = <b>${nf(M.n)}개</b>. 진료과·증상·병명 가운데 무엇을 붙이는지는 이 묶음으로 봅니다.</p>
+    <p><b>묶음 ㉯ — 어느 칸의 지명으로 찾나.</b> 지명 ${nf(M.regions_sido+M.regions_sgg+M.regions_emd)}곳
+       (위의 큰 지명 + 읍·면·동 ${nf(M.regions_emd)}곳)에 <b>진료과 ${M.terms['진료과']}개만</b>
+       붙였습니다 = <b>${nf(D.levels.rows.reduce((a,x)=>a+x.n,0))}개</b>.
+       시·도 · 시·군·구 · 읍·면·동 세 칸을 견줄 때는 이 묶음만 씁니다.</p>
+    <p>두 묶음은 겹치는 부분이 있습니다(큰 지명 × 진료과). 한 줄이 한 키워드이므로
+       겹쳐 세지는 않았고, 전체는 <b>${nf(M.n_all)}개</b>입니다.
+       <b>비중을 볼 때는 어느 묶음의 값인지 그림마다 적어 두었습니다.</b></p></div>` : ''}
   <div class="grid2">
-    <div class="card"><h4>지역 ${M.regions_sido + M.regions_sgg}곳</h4>
+    <div class="card"><h4>큰 지명 ${M.regions_sido + M.regions_sgg}곳</h4>
       <p>시·도 ${M.regions_sido}곳과 전국 시·군·구 ${M.regions_sgg}곳.
          「중구」「남구」처럼 여러 곳에 같은 이름이 있으면 앞에 시 이름을 붙여
          구분했습니다(부산중구·대구중구). 「수원」처럼 하나뿐인 이름은 그대로 뒀습니다.</p></div>
+    ${D.emd ? `<div class="card"><h4>동네 이름 ${nf(M.regions_emd)}곳</h4>
+      <p>행정안전부 법정동코드 전체자료에서 <b>읍·면·동 단위 ${nf(M.emd_units)}개</b>를 뽑고,
+         「원대동3가」처럼 뒤에 숫자가 붙은 것은 「원대동」으로 합쳤습니다.
+         이미 잰 시·도 · 시·군·구 이름은 뺐습니다. 리(里)는 넣지 않았습니다.
+         앞에 상위 지명을 붙이지 않고 <b>맨 이름</b>으로 쟀습니다 —
+         실제로 「성남정자동치과」가 아니라 「정자동치과」로 검색하기 때문입니다.</p></div>` : ''}
     <div class="card"><h4>붙인 말 ${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개</h4>
       <p>진료과 ${M.terms['진료과']}개(건강보험심사평가원 표시과목),
          증상 ${M.terms['증상']}개, 병명·시술 ${M.terms['병명']}개.
-         ${nf(M.regions_sido+M.regions_sgg)} × ${M.terms['진료과']+M.terms['증상']+M.terms['병명']} =
-         <b>${nf(M.n)}개</b> 키워드입니다.</p></div>
+         큰 지명에는 ${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개를 전부,
+         동네 이름에는 진료과 ${M.terms['진료과']}개만 붙였습니다.</p></div>
     <div class="card"><h4>왜 데이터랩이 아닌가</h4>
       <p>네이버 데이터랩은 <b>등수만</b> 알려줍니다. 가장 큰 것이 100, 나머지는 그에 견준 값이라
          키워드끼리 실제 크기를 비교할 수 없습니다.
@@ -726,10 +964,20 @@ $('s-limit').innerHTML = `<h2>이 숫자를 믿으면 안 되는 부분</h2>
     <li><b>지역 이름이 병원 이름과 겹칩니다.</b> 「세종」「광주」처럼
         병원 상호로도 쓰이는 말은 지역 수요가 아닌 검색이 섞여 있습니다.</li>
     <li><b>PC 비중이 튀는 키워드</b>는 위에 적은 대로 사람이 아닐 수 있습니다.</li>
-    <li><b>세종은 동네 비중이 0%로 나옵니다.</b> 세종은 아래에 시·군·구가 없는 특별자치시라
-        비교할 동네 이름 자체가 없습니다. 측정 결과가 아니라 행정구역 구조 탓입니다.</li>
-    <li><b>읍·면·동은 넣지 않았습니다.</b> 「정자동」「수지」 같은 생활권 이름은 이번 조사 밖입니다.
-        시·군·구보다 큰 키워드가 거기 있을 수 있습니다.</li>
+    <li><b>세종은 도시 이름 비중이 0%로 나옵니다.</b> 세종은 아래에 시·군·구가 없는 특별자치시라
+        비교할 시·군·구 이름 자체가 없습니다. 측정 결과가 아니라 행정구역 구조 탓입니다.
+        ${D.emd ? '세종의 읍·면·동 이름(나성동·도담동·조치원읍 등)은 ②장에 들어 있습니다.' : ''}</li>
+    ${D.emd ? `<li><b>같은 동네 이름이 여러 곳에 있습니다.</b> 「서면」「목동」처럼
+        전국에 같은 이름이 있는 것이 <b>${nf(D.emd.dup.names)}개</b>이고,
+        동네 검색량의 <b>${f1(D.emd.dup.share)}%</b>가 거기 들어 있습니다.
+        네이버는 검색어만 보고 횟수를 주므로 어느 곳인지 갈라낼 수 없습니다.
+        상위 동네 표의 <b>「여러 곳 합계」</b> 표시가 그 뜻입니다.</li>
+    <li><b>동네 이름에는 증상·병명을 붙이지 않았습니다.</b> 진료과 ${M.terms['진료과']}개만 쟀습니다.
+        그래서 동네 관련 비교는 전부 진료과끼리입니다. 동네 + 증상 수요가 따로 있을 수 있습니다.</li>
+    <li><b>리(里)는 넣지 않았습니다.</b> 읍·면·동 단위까지입니다.</li>
+    <li><b>동네 이름은 지명이 아닌 뜻으로도 쓰입니다.</b> 「명동」「서면」처럼 상권·일반명사로
+        쓰이는 말은 병원을 찾는 검색이 아닌 것이 섞여 있습니다.</li>` : `<li><b>읍·면·동은 넣지 않았습니다.</b>
+        「정자동」「수지」 같은 생활권 이름은 이번 조사 밖입니다.</li>`}
     <li><b>10회 미만은 5로 셌습니다.</b> 네이버가 그 이상 알려주지 않습니다.
         작은 키워드들의 합계는 그만큼 거칩니다.</li>
     <li><b>인구는 나누는 데만 썼습니다.</b> 1만명당 수치는 「환자가 많다」가 아니라
