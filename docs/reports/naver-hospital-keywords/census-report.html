@@ -1,0 +1,4354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>병의원 지역키워드 전수조사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#f7f8f6; --surface:#ffffff; --surface-2:#eef1ed; --sunken:#e9ede9;
+  --ink:#151a18; --ink-2:#414a47; --ink-3:#6d7a75;
+  --rule:#dfe4df; --rule-strong:#c3ccc6;
+  --accent:#0f5f52; --accent-soft:#e0efe9;
+  --c1:#0b8f74; --c2:#eb6834; --c3:#256abf; --c4:#a8332f;
+  --c1-soft:#e2f2ee; --c2-soft:#fdeee6; --c3-soft:#e9f0fb; --c4-soft:#fbecea;
+  --good:#0b8f74; --warn:#eb6834;
+  --shadow:0 1px 2px rgba(20,30,26,.05),0 8px 24px -16px rgba(20,30,26,.25);
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;
+  --ground:#121513; --surface:#1a1e1c; --surface-2:#232825; --sunken:#171b19;
+  --ink:#eef2ef; --ink-2:#b9c2be; --ink-3:#8b958f;
+  --rule:#2c322e; --rule-strong:#3d443f;
+  --accent:#5cc0a8; --accent-soft:#17332c;
+  --c1:#2fae92; --c2:#e5763f; --c3:#5293de; --c4:#d96f6b;
+  --c1-soft:#163029; --c2-soft:#2e1d13; --c3-soft:#14263a; --c4-soft:#2e1a19;
+  --good:#2fae92; --warn:#e5763f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#121513; --surface:#1a1e1c; --surface-2:#232825; --sunken:#171b19;
+  --ink:#eef2ef; --ink-2:#b9c2be; --ink-3:#8b958f;
+  --rule:#2c322e; --rule-strong:#3d443f;
+  --accent:#5cc0a8; --accent-soft:#17332c;
+  --c1:#2fae92; --c2:#e5763f; --c3:#5293de; --c4:#d96f6b;
+  --c1-soft:#163029; --c2-soft:#2e1d13; --c3-soft:#14263a; --c4-soft:#2e1a19;
+  --good:#2fae92; --warn:#e5763f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.75;letter-spacing:-.003em;
+  font-variant-numeric:tabular-nums}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;letter-spacing:-.02em;line-height:1.3}
+a{color:var(--accent)}
+
+/* 머리말 */
+header{padding:56px 0 36px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--accent);
+  text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(28px,5.4vw,44px);margin:0 0 16px;font-weight:700}
+.sub{font-size:clamp(16px,2.4vw,19px);color:var(--ink-2);margin:0;max-width:62ch}
+.meta{margin-top:24px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta b{color:var(--ink-2);font-weight:500}
+
+/* 히어로 수치 */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:12px;
+  overflow:hidden;margin:32px 0 8px}
+.hero div{background:var(--surface);padding:18px 16px}
+.hero .n{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.15;
+  font-family:"Noto Serif KR",serif;color:var(--ink)}
+.hero .l{font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.45}
+
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(21px,3.4vw,27px);margin:0 0 6px}
+.lede{color:var(--ink-2);margin:0 0 26px;max-width:64ch}
+h3{font-size:17px;margin:32px 0 10px}
+p{margin:0 0 14px;max-width:66ch}
+.note{font-size:13.5px;color:var(--ink-3);max-width:66ch}
+
+/* 강조 블록 */
+.key{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;padding:18px 20px;margin:24px 0;box-shadow:var(--shadow)}
+.key p{margin:0;max-width:none}
+.key p+p{margin-top:10px}
+.key .t{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.02em;
+  display:block;margin-bottom:7px}
+.warnbox{border-left-color:var(--c2)} .warnbox .t{color:var(--c2)}
+
+/* 도표 */
+figure{margin:26px 0;background:var(--surface);border:1px solid var(--rule);
+  border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+figcaption{font-size:14.5px;font-weight:700;margin-bottom:3px}
+.cap{font-size:12.5px;color:var(--ink-3);margin-bottom:16px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);
+  margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+
+/* 가로 막대 */
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:var(--lw,92px) 1fr auto;gap:10px;align-items:center;
+  font-size:13px;cursor:default;border-radius:5px;padding:1px 2px}
+.bar:hover{background:var(--surface-2)}
+.bar .nm{color:var(--ink-2);text-align:right;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.bar .tr{background:var(--sunken);border-radius:4px;height:16px;position:relative;
+  display:flex;overflow:hidden}
+.bar .fl{height:100%;border-radius:0 4px 4px 0}
+.bar .fl:first-child{border-radius:4px}
+.bar .fl+.fl{box-shadow:-2px 0 0 0 var(--surface)}
+.bar .v{color:var(--ink);font-weight:500;white-space:nowrap;font-size:12.5px;min-width:58px;
+  text-align:right}
+.bar .v small{color:var(--ink-3);font-weight:400}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0}
+th,td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--rule)}
+th{color:var(--ink-3);font-weight:500;font-size:12px;white-space:nowrap;
+  border-bottom:1px solid var(--rule-strong)}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--surface-2)}
+td b{font-weight:700}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+details{margin-top:14px}
+summary{font-size:13px;color:var(--ink-3);cursor:pointer;padding:5px 0}
+summary:hover{color:var(--accent)}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--surface-2);
+  color:var(--ink-2);border:1px solid var(--rule)}
+.tag.hi{background:var(--c1-soft);color:var(--c1);border-color:transparent;font-weight:500}
+.tag.wa{background:var(--c2-soft);color:var(--c2);border-color:transparent;font-weight:500}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  padding:16px 18px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 8px;font-size:14.5px;font-family:"Noto Serif KR",serif}
+.card p{font-size:13.5px;color:var(--ink-2);margin:0}
+
+footer{padding:36px 0 64px;font-size:13px;color:var(--ink-3)}
+footer p{max-width:70ch}
+
+#tip{position:fixed;pointer-events:none;z-index:99;background:var(--ink);color:var(--ground);
+  font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .12s;
+  white-space:nowrap;line-height:1.5;max-width:70vw}
+#tip b{color:var(--ground)}
+@media (max-width:560px){
+  .bar{--lw:72px !important;font-size:12px}
+  .hero div{padding:14px 12px}
+  figure{padding:16px 14px}
+}
+@media print{
+  body{background:#fff} figure,.key,.card{box-shadow:none;break-inside:avoid}
+  section{break-inside:avoid-page} #tip{display:none}
+}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">전수조사 · 실측</p>
+  <h1>지역명으로 병원을 찾는 사람들</h1>
+  <p class="sub">전국 227개 시군구와 17개 시도에 진료과·증상·병명 111개 용어를 붙여
+     만든 키워드 전부의 <b>실제 월간 검색수</b>를 셌다. 추정이 아니라 측정이다.</p>
+  <div class="meta" id="meta"></div>
+  <div class="hero" id="hero"></div>
+  <p class="note" id="heronote"></p>
+</header>
+
+<section id="s-finding"></section>
+<section id="s-method"></section>
+<section id="s-axis"></section>
+<section id="s-place"></section>
+<section id="s-city"></section>
+<section id="s-dept"></section>
+<section id="s-tail"></section>
+<section id="s-ai"></section>
+<section id="s-limit"></section>
+
+<footer>
+  <p><b>출처</b> 네이버 검색광고 키워드도구(<code>/keywordstool</code>), PC·모바일 월간 검색수 합산.
+     수집·집계 코드는 저장소에 있다 — <code>tools/keyword-census/</code>,
+     <code>docs/reports/naver-hospital-keywords/census_analyze.py</code>.</p>
+  <p>이 문서의 수치는 전부 실측값이며 추정·보정을 섞지 않았다. 의료광고법상
+     치료효과 보장·최상급 표현·전후사진은 쓰지 않는다.</p>
+</footer>
+</div>
+
+<script type="application/json" id="dataset">{
+ "meta": {
+  "n": 27084,
+  "total": 3274780,
+  "n_sido": 1887,
+  "n_sgg": 25197,
+  "regions_sido": 17,
+  "regions_sgg": 227,
+  "terms": {
+   "진료과": 31,
+   "증상": 40,
+   "병명": 40
+  },
+  "fetched": "2026-12-10",
+  "src": "네이버 검색광고 키워드도구 (monthlyPcQcCnt + monthlyMobileQcCnt)"
+ },
+ "axis": [
+  {
+   "name": "진료과",
+   "n": 7564,
+   "sum": 2818915,
+   "share": 86.07952289924819,
+   "median": 10.0,
+   "ge100": 2162,
+   "ge1000": 639
+  },
+  {
+   "name": "증상",
+   "n": 9760,
+   "sum": 163475,
+   "share": 4.991938389754426,
+   "median": 10.0,
+   "ge100": 172,
+   "ge1000": 8
+  },
+  {
+   "name": "병명",
+   "n": 9760,
+   "sum": 292390,
+   "share": 8.92853871099738,
+   "median": 10.0,
+   "ge100": 317,
+   "ge1000": 44
+  }
+ ],
+ "sido_vs_sgg": [
+  {
+   "sido": "경기",
+   "sido_kw": 2220,
+   "sgg_kw": 842290,
+   "total": 844510,
+   "sgg_ratio": 99.73712567050715,
+   "pop": 1365,
+   "per10k": 618.6886446886447,
+   "sido_per10k": 1.6263736263736264
+  },
+  {
+   "sido": "서울",
+   "sido_kw": 86785,
+   "sgg_kw": 275350,
+   "total": 362135,
+   "sgg_ratio": 76.03518025045908,
+   "pop": 932,
+   "per10k": 388.5568669527897,
+   "sido_per10k": 93.11695278969957
+  },
+  {
+   "sido": "경남",
+   "sido_kw": 2260,
+   "sgg_kw": 208720,
+   "total": 210980,
+   "sgg_ratio": 98.92880841785951,
+   "pop": 324,
+   "per10k": 651.1728395061729,
+   "sido_per10k": 6.9753086419753085
+  },
+  {
+   "sido": "충남",
+   "sido_kw": 1810,
+   "sgg_kw": 199420,
+   "total": 201230,
+   "sgg_ratio": 99.10053172986136,
+   "pop": 213,
+   "per10k": 944.7417840375587,
+   "sido_per10k": 8.497652582159624
+  },
+  {
+   "sido": "강원",
+   "sido_kw": 2305,
+   "sgg_kw": 197090,
+   "total": 199395,
+   "sgg_ratio": 98.84400310940595,
+   "pop": 152,
+   "per10k": 1311.8092105263158,
+   "sido_per10k": 15.164473684210526
+  },
+  {
+   "sido": "경북",
+   "sido_kw": 2345,
+   "sgg_kw": 184645,
+   "total": 186990,
+   "sgg_ratio": 98.74592224183112,
+   "pop": 254,
+   "per10k": 736.1811023622047,
+   "sido_per10k": 9.23228346456693
+  },
+  {
+   "sido": "부산",
+   "sido_kw": 84365,
+   "sgg_kw": 90720,
+   "total": 175085,
+   "sgg_ratio": 51.814832795499335,
+   "pop": 327,
+   "per10k": 535.428134556575,
+   "sido_per10k": 257.99694189602445
+  },
+  {
+   "sido": "충북",
+   "sido_kw": 1535,
+   "sgg_kw": 140795,
+   "total": 142330,
+   "sgg_ratio": 98.92152041031406,
+   "pop": 159,
+   "per10k": 895.1572327044025,
+   "sido_per10k": 9.654088050314465
+  },
+  {
+   "sido": "전북",
+   "sido_kw": 1190,
+   "sgg_kw": 140720,
+   "total": 141910,
+   "sgg_ratio": 99.1614403495173,
+   "pop": 175,
+   "per10k": 810.9142857142857,
+   "sido_per10k": 6.8
+  },
+  {
+   "sido": "대구",
+   "sido_kw": 104315,
+   "sgg_kw": 36950,
+   "total": 141265,
+   "sgg_ratio": 26.156514352458142,
+   "pop": 237,
+   "per10k": 596.0548523206751,
+   "sido_per10k": 440.1476793248945
+  },
+  {
+   "sido": "전남",
+   "sido_kw": 1340,
+   "sgg_kw": 131970,
+   "total": 133310,
+   "sgg_ratio": 98.99482409421648,
+   "pop": 179,
+   "per10k": 744.7486033519554,
+   "sido_per10k": 7.4860335195530725
+  },
+  {
+   "sido": "대전",
+   "sido_kw": 108385,
+   "sgg_kw": 23035,
+   "total": 131420,
+   "sgg_ratio": 17.52777355044894,
+   "pop": 144,
+   "per10k": 912.6388888888889,
+   "sido_per10k": 752.6736111111111
+  },
+  {
+   "sido": "인천",
+   "sido_kw": 56325,
+   "sgg_kw": 59185,
+   "total": 115510,
+   "sgg_ratio": 51.23798805298243,
+   "pop": 300,
+   "per10k": 385.03333333333336,
+   "sido_per10k": 187.75
+  },
+  {
+   "sido": "광주",
+   "sido_kw": 82950,
+   "sgg_kw": 20295,
+   "total": 103245,
+   "sgg_ratio": 19.657126253087316,
+   "pop": 141,
+   "per10k": 732.2340425531914,
+   "sido_per10k": 588.2978723404256
+  },
+  {
+   "sido": "울산",
+   "sido_kw": 69990,
+   "sgg_kw": 30010,
+   "total": 100000,
+   "sgg_ratio": 30.009999999999998,
+   "pop": 110,
+   "per10k": 909.0909090909091,
+   "sido_per10k": 636.2727272727273
+  },
+  {
+   "sido": "세종",
+   "sido_kw": 45575,
+   "sgg_kw": 0,
+   "total": 45575,
+   "sgg_ratio": 0.0,
+   "pop": 39,
+   "per10k": 1168.5897435897436,
+   "sido_per10k": 1168.5897435897436
+  },
+  {
+   "sido": "제주",
+   "sido_kw": 28895,
+   "sgg_kw": 10995,
+   "total": 39890,
+   "sgg_ratio": 27.563299072449237,
+   "pop": 67,
+   "per10k": 595.3731343283582,
+   "sido_per10k": 431.2686567164179
+  }
+ ],
+ "depts": [
+  {
+   "name": "피부과",
+   "sum": 590705,
+   "n": 244,
+   "share": 20.955048307593525,
+   "top": [
+    {
+     "k": "대구피부과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "피부과",
+     "v": 25600,
+     "pc": 12000,
+     "mo": 13600,
+     "c": "높음"
+    },
+    {
+     "k": "대전피부과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "피부과",
+     "v": 24000,
+     "pc": 10200,
+     "mo": 13800,
+     "c": "높음"
+    },
+    {
+     "k": "부천피부과",
+     "r": "부천",
+     "a": "진료과",
+     "t": "피부과",
+     "v": 22900,
+     "pc": 12000,
+     "mo": 10900,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "치과",
+   "sum": 483835,
+   "n": 244,
+   "share": 17.16387333424385,
+   "top": [
+    {
+     "k": "안산치과",
+     "r": "안산",
+     "a": "진료과",
+     "t": "치과",
+     "v": 23300,
+     "pc": 12300,
+     "mo": 11000,
+     "c": "높음"
+    },
+    {
+     "k": "의정부치과",
+     "r": "의정부",
+     "a": "진료과",
+     "t": "치과",
+     "v": 18390,
+     "pc": 7690,
+     "mo": 10700,
+     "c": "높음"
+    },
+    {
+     "k": "대전치과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "치과",
+     "v": 16400,
+     "pc": 5100,
+     "mo": 11300,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "정형외과",
+   "sum": 275110,
+   "n": 244,
+   "share": 9.759428716367822,
+   "top": [
+    {
+     "k": "서울정형외과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "정형외과",
+     "v": 11860,
+     "pc": 1460,
+     "mo": 10400,
+     "c": "높음"
+    },
+    {
+     "k": "수원정형외과",
+     "r": "수원",
+     "a": "진료과",
+     "t": "정형외과",
+     "v": 8400,
+     "pc": 2830,
+     "mo": 5570,
+     "c": "높음"
+    },
+    {
+     "k": "천안정형외과",
+     "r": "천안",
+     "a": "진료과",
+     "t": "정형외과",
+     "v": 7180,
+     "pc": 2020,
+     "mo": 5160,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "한의원",
+   "sum": 208500,
+   "n": 244,
+   "share": 7.396462823462219,
+   "top": [
+    {
+     "k": "부천한의원",
+     "r": "부천",
+     "a": "진료과",
+     "t": "한의원",
+     "v": 8950,
+     "pc": 1190,
+     "mo": 7760,
+     "c": "높음"
+    },
+    {
+     "k": "평택한의원",
+     "r": "평택",
+     "a": "진료과",
+     "t": "한의원",
+     "v": 8950,
+     "pc": 4740,
+     "mo": 4210,
+     "c": "높음"
+    },
+    {
+     "k": "구리한의원",
+     "r": "구리",
+     "a": "진료과",
+     "t": "한의원",
+     "v": 5540,
+     "pc": 720,
+     "mo": 4820,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "이비인후과",
+   "sum": 203300,
+   "n": 244,
+   "share": 7.211994685898652,
+   "top": [
+    {
+     "k": "서울이비인후과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "이비인후과",
+     "v": 17780,
+     "pc": 1180,
+     "mo": 16600,
+     "c": "높음"
+    },
+    {
+     "k": "원주이비인후과",
+     "r": "원주",
+     "a": "진료과",
+     "t": "이비인후과",
+     "v": 4190,
+     "pc": 490,
+     "mo": 3700,
+     "c": "중간"
+    },
+    {
+     "k": "순천이비인후과",
+     "r": "순천",
+     "a": "진료과",
+     "t": "이비인후과",
+     "v": 3860,
+     "pc": 450,
+     "mo": 3410,
+     "c": "중간"
+    }
+   ]
+  },
+  {
+   "name": "안과",
+   "sum": 195135,
+   "n": 244,
+   "share": 6.922344235282014,
+   "top": [
+    {
+     "k": "서울안과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "안과",
+     "v": 14910,
+     "pc": 1310,
+     "mo": 13600,
+     "c": "높음"
+    },
+    {
+     "k": "광주안과",
+     "r": "광주",
+     "a": "진료과",
+     "t": "안과",
+     "v": 11370,
+     "pc": 1790,
+     "mo": 9580,
+     "c": "높음"
+    },
+    {
+     "k": "수원안과",
+     "r": "수원",
+     "a": "진료과",
+     "t": "안과",
+     "v": 9070,
+     "pc": 4250,
+     "mo": 4820,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "내과",
+   "sum": 178575,
+   "n": 244,
+   "share": 6.334884166425734,
+   "top": [
+    {
+     "k": "서울내과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "내과",
+     "v": 7120,
+     "pc": 830,
+     "mo": 6290,
+     "c": "높음"
+    },
+    {
+     "k": "아산내과",
+     "r": "아산",
+     "a": "진료과",
+     "t": "내과",
+     "v": 5840,
+     "pc": 560,
+     "mo": 5280,
+     "c": "높음"
+    },
+    {
+     "k": "전주내과",
+     "r": "전주",
+     "a": "진료과",
+     "t": "내과",
+     "v": 5470,
+     "pc": 890,
+     "mo": 4580,
+     "c": "중간"
+    }
+   ]
+  },
+  {
+   "name": "산부인과",
+   "sum": 145595,
+   "n": 244,
+   "share": 5.164930478570655,
+   "top": [
+    {
+     "k": "평택산부인과",
+     "r": "평택",
+     "a": "진료과",
+     "t": "산부인과",
+     "v": 5000,
+     "pc": 490,
+     "mo": 4510,
+     "c": "높음"
+    },
+    {
+     "k": "대전산부인과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "산부인과",
+     "v": 4430,
+     "pc": 580,
+     "mo": 3850,
+     "c": "중간"
+    },
+    {
+     "k": "대구산부인과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "산부인과",
+     "v": 4420,
+     "pc": 610,
+     "mo": 3810,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "성형외과",
+   "sum": 123795,
+   "n": 244,
+   "share": 4.3915832864772435,
+   "top": [
+    {
+     "k": "부산성형외과",
+     "r": "부산",
+     "a": "진료과",
+     "t": "성형외과",
+     "v": 17170,
+     "pc": 7900,
+     "mo": 9270,
+     "c": "높음"
+    },
+    {
+     "k": "대구성형외과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "성형외과",
+     "v": 13450,
+     "pc": 5030,
+     "mo": 8420,
+     "c": "높음"
+    },
+    {
+     "k": "강남성형외과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "성형외과",
+     "v": 12060,
+     "pc": 3020,
+     "mo": 9040,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "한방병원",
+   "sum": 93195,
+   "n": 244,
+   "share": 3.3060592461993354,
+   "top": [
+    {
+     "k": "안양한방병원",
+     "r": "안양",
+     "a": "진료과",
+     "t": "한방병원",
+     "v": 7300,
+     "pc": 2060,
+     "mo": 5240,
+     "c": "높음"
+    },
+    {
+     "k": "인천한방병원",
+     "r": "인천",
+     "a": "진료과",
+     "t": "한방병원",
+     "v": 5820,
+     "pc": 930,
+     "mo": 4890,
+     "c": "높음"
+    },
+    {
+     "k": "대전한방병원",
+     "r": "대전",
+     "a": "진료과",
+     "t": "한방병원",
+     "v": 4610,
+     "pc": 1200,
+     "mo": 3410,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "교정치과",
+   "sum": 60630,
+   "n": 244,
+   "share": 2.1508275347075028,
+   "top": [
+    {
+     "k": "대전교정치과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "교정치과",
+     "v": 5450,
+     "pc": 1970,
+     "mo": 3480,
+     "c": "높음"
+    },
+    {
+     "k": "의정부교정치과",
+     "r": "의정부",
+     "a": "진료과",
+     "t": "교정치과",
+     "v": 4990,
+     "pc": 2880,
+     "mo": 2110,
+     "c": "높음"
+    },
+    {
+     "k": "인천교정치과",
+     "r": "인천",
+     "a": "진료과",
+     "t": "교정치과",
+     "v": 4830,
+     "pc": 700,
+     "mo": 4130,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "신경외과",
+   "sum": 54720,
+   "n": 244,
+   "share": 1.9411724014381422,
+   "top": [
+    {
+     "k": "수원신경외과",
+     "r": "수원",
+     "a": "진료과",
+     "t": "신경외과",
+     "v": 3780,
+     "pc": 340,
+     "mo": 3440,
+     "c": "높음"
+    },
+    {
+     "k": "오산신경외과",
+     "r": "오산",
+     "a": "진료과",
+     "t": "신경외과",
+     "v": 2060,
+     "pc": 100,
+     "mo": 1960,
+     "c": "높음"
+    },
+    {
+     "k": "울산신경외과",
+     "r": "울산",
+     "a": "진료과",
+     "t": "신경외과",
+     "v": 2050,
+     "pc": 410,
+     "mo": 1640,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "정신건강의학과",
+   "sum": 43660,
+   "n": 244,
+   "share": 1.5488228626971725,
+   "top": [
+    {
+     "k": "강남정신건강의학과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "정신건강의학과",
+     "v": 2700,
+     "pc": 2100,
+     "mo": 600,
+     "c": "높음"
+    },
+    {
+     "k": "서울정신건강의학과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "정신건강의학과",
+     "v": 1920,
+     "pc": 180,
+     "mo": 1740,
+     "c": "높음"
+    },
+    {
+     "k": "울산정신건강의학과",
+     "r": "울산",
+     "a": "진료과",
+     "t": "정신건강의학과",
+     "v": 1740,
+     "pc": 200,
+     "mo": 1540,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "신경과",
+   "sum": 42840,
+   "n": 244,
+   "share": 1.5197336563890718,
+   "top": [
+    {
+     "k": "강남신경과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "신경과",
+     "v": 2810,
+     "pc": 540,
+     "mo": 2270,
+     "c": "높음"
+    },
+    {
+     "k": "대구신경과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "신경과",
+     "v": 1900,
+     "pc": 840,
+     "mo": 1060,
+     "c": "높음"
+    },
+    {
+     "k": "대전신경과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "신경과",
+     "v": 1790,
+     "pc": 570,
+     "mo": 1220,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "외과",
+   "sum": 24960,
+   "n": 244,
+   "share": 0.8854470603051174,
+   "top": [
+    {
+     "k": "서울외과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "외과",
+     "v": 1430,
+     "pc": 160,
+     "mo": 1270,
+     "c": "높음"
+    },
+    {
+     "k": "대전외과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "외과",
+     "v": 670,
+     "pc": 110,
+     "mo": 560,
+     "c": "높음"
+    },
+    {
+     "k": "평택외과",
+     "r": "평택",
+     "a": "진료과",
+     "t": "외과",
+     "v": 650,
+     "pc": 110,
+     "mo": 540,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "가정의학과",
+   "sum": 14515,
+   "n": 244,
+   "share": 0.5149144262952235,
+   "top": [
+    {
+     "k": "서울가정의학과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "가정의학과",
+     "v": 1450,
+     "pc": 200,
+     "mo": 1250,
+     "c": "중간"
+    },
+    {
+     "k": "군산가정의학과",
+     "r": "군산",
+     "a": "진료과",
+     "t": "가정의학과",
+     "v": 720,
+     "pc": 60,
+     "mo": 660,
+     "c": "중간"
+    },
+    {
+     "k": "하남가정의학과",
+     "r": "하남",
+     "a": "진료과",
+     "t": "가정의학과",
+     "v": 500,
+     "pc": 30,
+     "mo": 470,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "재활의학과",
+   "sum": 13170,
+   "n": 244,
+   "share": 0.46720103302157034,
+   "top": [
+    {
+     "k": "강남재활의학과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "재활의학과",
+     "v": 630,
+     "pc": 70,
+     "mo": 560,
+     "c": "높음"
+    },
+    {
+     "k": "하남재활의학과",
+     "r": "하남",
+     "a": "진료과",
+     "t": "재활의학과",
+     "v": 610,
+     "pc": 80,
+     "mo": 530,
+     "c": "중간"
+    },
+    {
+     "k": "부천재활의학과",
+     "r": "부천",
+     "a": "진료과",
+     "t": "재활의학과",
+     "v": 560,
+     "pc": 20,
+     "mo": 540,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "영상의학과",
+   "sum": 13105,
+   "n": 244,
+   "share": 0.4648951813020258,
+   "top": [
+    {
+     "k": "서울영상의학과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "영상의학과",
+     "v": 1770,
+     "pc": 330,
+     "mo": 1440,
+     "c": "높음"
+    },
+    {
+     "k": "대구영상의학과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "영상의학과",
+     "v": 1120,
+     "pc": 250,
+     "mo": 870,
+     "c": "높음"
+    },
+    {
+     "k": "여주영상의학과",
+     "r": "여주",
+     "a": "진료과",
+     "t": "영상의학과",
+     "v": 840,
+     "pc": 90,
+     "mo": 750,
+     "c": "중간"
+    }
+   ]
+  },
+  {
+   "name": "마취통증의학과",
+   "sum": 9855,
+   "n": 244,
+   "share": 0.3496025953247969,
+   "top": [
+    {
+     "k": "서울마취통증의학과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "마취통증의학과",
+     "v": 1790,
+     "pc": 180,
+     "mo": 1610,
+     "c": "높음"
+    },
+    {
+     "k": "진주마취통증의학과",
+     "r": "진주",
+     "a": "진료과",
+     "t": "마취통증의학과",
+     "v": 370,
+     "pc": 40,
+     "mo": 330,
+     "c": "중간"
+    },
+    {
+     "k": "창원마취통증의학과",
+     "r": "창원",
+     "a": "진료과",
+     "t": "마취통증의학과",
+     "v": 310,
+     "pc": 50,
+     "mo": 260,
+     "c": "중간"
+    }
+   ]
+  },
+  {
+   "name": "소아청소년과",
+   "sum": 8620,
+   "n": 244,
+   "share": 0.30579141265345,
+   "top": [
+    {
+     "k": "금정소아청소년과",
+     "r": "금정",
+     "a": "진료과",
+     "t": "소아청소년과",
+     "v": 1500,
+     "pc": 70,
+     "mo": 1430,
+     "c": "중간"
+    },
+    {
+     "k": "구미소아청소년과",
+     "r": "구미",
+     "a": "진료과",
+     "t": "소아청소년과",
+     "v": 1280,
+     "pc": 110,
+     "mo": 1170,
+     "c": "중간"
+    },
+    {
+     "k": "서울소아청소년과",
+     "r": "서울",
+     "a": "진료과",
+     "t": "소아청소년과",
+     "v": 870,
+     "pc": 30,
+     "mo": 840,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "구강악안면외과",
+   "sum": 5635,
+   "n": 244,
+   "share": 0.19989960676359522,
+   "top": [
+    {
+     "k": "부산구강악안면외과",
+     "r": "부산",
+     "a": "진료과",
+     "t": "구강악안면외과",
+     "v": 430,
+     "pc": 70,
+     "mo": 360,
+     "c": "높음"
+    },
+    {
+     "k": "대구구강악안면외과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "구강악안면외과",
+     "v": 270,
+     "pc": 30,
+     "mo": 240,
+     "c": "중간"
+    },
+    {
+     "k": "대전구강악안면외과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "구강악안면외과",
+     "v": 250,
+     "pc": 40,
+     "mo": 210,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "흉부외과",
+   "sum": 5475,
+   "n": 244,
+   "share": 0.19422366406933164,
+   "top": [
+    {
+     "k": "부산흉부외과",
+     "r": "부산",
+     "a": "진료과",
+     "t": "흉부외과",
+     "v": 420,
+     "pc": 120,
+     "mo": 300,
+     "c": "높음"
+    },
+    {
+     "k": "천안흉부외과",
+     "r": "천안",
+     "a": "진료과",
+     "t": "흉부외과",
+     "v": 240,
+     "pc": 60,
+     "mo": 180,
+     "c": "낮음"
+    },
+    {
+     "k": "대전흉부외과",
+     "r": "대전",
+     "a": "진료과",
+     "t": "흉부외과",
+     "v": 230,
+     "pc": 30,
+     "mo": 200,
+     "c": "중간"
+    }
+   ]
+  },
+  {
+   "name": "비뇨의학과",
+   "sum": 4435,
+   "n": 244,
+   "share": 0.15733003655661842,
+   "top": [
+    {
+     "k": "송파비뇨의학과",
+     "r": "송파",
+     "a": "진료과",
+     "t": "비뇨의학과",
+     "v": 355,
+     "pc": 5,
+     "mo": 350,
+     "c": "높음"
+    },
+    {
+     "k": "대구비뇨의학과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "비뇨의학과",
+     "v": 250,
+     "pc": 110,
+     "mo": 140,
+     "c": "높음"
+    },
+    {
+     "k": "부산비뇨의학과",
+     "r": "부산",
+     "a": "진료과",
+     "t": "비뇨의학과",
+     "v": 230,
+     "pc": 70,
+     "mo": 160,
+     "c": "높음"
+    }
+   ]
+  },
+  {
+   "name": "직업환경의학과",
+   "sum": 2455,
+   "n": 244,
+   "share": 0.0870902457151067,
+   "top": [
+    {
+     "k": "대구직업환경의학과",
+     "r": "대구",
+     "a": "진료과",
+     "t": "직업환경의학과",
+     "v": 15,
+     "pc": 5,
+     "mo": 10,
+     "c": "중간"
+    },
+    {
+     "k": "부산직업환경의학과",
+     "r": "부산",
+     "a": "진료과",
+     "t": "직업환경의학과",
+     "v": 15,
+     "pc": 5,
+     "mo": 10,
+     "c": "높음"
+    },
+    {
+     "k": "인천직업환경의학과",
+     "r": "인천",
+     "a": "진료과",
+     "t": "직업환경의학과",
+     "v": 15,
+     "pc": 5,
+     "mo": 10,
+     "c": "중간"
+    }
+   ]
+  },
+  {
+   "name": "응급의학과",
+   "sum": 2455,
+   "n": 244,
+   "share": 0.0870902457151067,
+   "top": [
+    {
+     "k": "울산응급의학과",
+     "r": "울산",
+     "a": "진료과",
+     "t": "응급의학과",
+     "v": 15,
+     "pc": 5,
+     "mo": 10,
+     "c": "낮음"
+    },
+    {
+     "k": "원주응급의학과",
+     "r": "원주",
+     "a": "진료과",
+     "t": "응급의학과",
+     "v": 15,
+     "pc": 5,
+     "mo": 10,
+     "c": "중간"
+    },
+    {
+     "k": "춘천응급의학과",
+     "r": "춘천",
+     "a": "진료과",
+     "t": "응급의학과",
+     "v": 15,
+     "pc": 5,
+     "mo": 10,
+     "c": "낮음"
+    }
+   ]
+  },
+  {
+   "name": "결핵과",
+   "sum": 2440,
+   "n": 244,
+   "share": 0.08655812608751949,
+   "top": [
+    {
+     "k": "가평결핵과",
+     "r": "가평",
+     "a": "진료과",
+     "t": "결핵과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강남결핵과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "결핵과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강동결핵과",
+     "r": "강동",
+     "a": "진료과",
+     "t": "결핵과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    }
+   ]
+  },
+  {
+   "name": "방사선종양학과",
+   "sum": 2440,
+   "n": 244,
+   "share": 0.08655812608751949,
+   "top": [
+    {
+     "k": "가평방사선종양학과",
+     "r": "가평",
+     "a": "진료과",
+     "t": "방사선종양학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강남방사선종양학과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "방사선종양학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강동방사선종양학과",
+     "r": "강동",
+     "a": "진료과",
+     "t": "방사선종양학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    }
+   ]
+  },
+  {
+   "name": "병리과",
+   "sum": 2440,
+   "n": 244,
+   "share": 0.08655812608751949,
+   "top": [
+    {
+     "k": "가평병리과",
+     "r": "가평",
+     "a": "진료과",
+     "t": "병리과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강남병리과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "병리과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강동병리과",
+     "r": "강동",
+     "a": "진료과",
+     "t": "병리과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    }
+   ]
+  },
+  {
+   "name": "예방의학과",
+   "sum": 2440,
+   "n": 244,
+   "share": 0.08655812608751949,
+   "top": [
+    {
+     "k": "가평예방의학과",
+     "r": "가평",
+     "a": "진료과",
+     "t": "예방의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강남예방의학과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "예방의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강동예방의학과",
+     "r": "강동",
+     "a": "진료과",
+     "t": "예방의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    }
+   ]
+  },
+  {
+   "name": "진단검사의학과",
+   "sum": 2440,
+   "n": 244,
+   "share": 0.08655812608751949,
+   "top": [
+    {
+     "k": "가평진단검사의학과",
+     "r": "가평",
+     "a": "진료과",
+     "t": "진단검사의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강남진단검사의학과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "진단검사의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강동진단검사의학과",
+     "r": "강동",
+     "a": "진료과",
+     "t": "진단검사의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    }
+   ]
+  },
+  {
+   "name": "핵의학과",
+   "sum": 2440,
+   "n": 244,
+   "share": 0.08655812608751949,
+   "top": [
+    {
+     "k": "가평핵의학과",
+     "r": "가평",
+     "a": "진료과",
+     "t": "핵의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강남핵의학과",
+     "r": "강남",
+     "a": "진료과",
+     "t": "핵의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    },
+    {
+     "k": "강동핵의학과",
+     "r": "강동",
+     "a": "진료과",
+     "t": "핵의학과",
+     "v": 10,
+     "pc": 5,
+     "mo": 5,
+     "c": "낮음"
+    }
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "name": "수원",
+   "sum": 88150,
+   "parent": "경기"
+  },
+  {
+   "name": "강남",
+   "sum": 83900,
+   "parent": "서울"
+  },
+  {
+   "name": "부천",
+   "sum": 76405,
+   "parent": "경기"
+  },
+  {
+   "name": "의정부",
+   "sum": 76220,
+   "parent": "경기"
+  },
+  {
+   "name": "안산",
+   "sum": 72825,
+   "parent": "경기"
+  },
+  {
+   "name": "평택",
+   "sum": 72725,
+   "parent": "경기"
+  },
+  {
+   "name": "청주",
+   "sum": 69010,
+   "parent": "충북"
+  },
+  {
+   "name": "천안",
+   "sum": 65245,
+   "parent": "충남"
+  },
+  {
+   "name": "안양",
+   "sum": 55445,
+   "parent": "경기"
+  },
+  {
+   "name": "원주",
+   "sum": 54940,
+   "parent": "강원"
+  },
+  {
+   "name": "창원",
+   "sum": 54480,
+   "parent": "경남"
+  },
+  {
+   "name": "전주",
+   "sum": 54360,
+   "parent": "전북"
+  },
+  {
+   "name": "춘천",
+   "sum": 52550,
+   "parent": "강원"
+  },
+  {
+   "name": "노원",
+   "sum": 41395,
+   "parent": "서울"
+  },
+  {
+   "name": "부평",
+   "sum": 41395,
+   "parent": "인천"
+  },
+  {
+   "name": "김해",
+   "sum": 34440,
+   "parent": "경남"
+  },
+  {
+   "name": "오산",
+   "sum": 33940,
+   "parent": "경기"
+  },
+  {
+   "name": "구미",
+   "sum": 33420,
+   "parent": "경북"
+  },
+  {
+   "name": "포항",
+   "sum": 33360,
+   "parent": "경북"
+  },
+  {
+   "name": "순천",
+   "sum": 33350,
+   "parent": "전남"
+  },
+  {
+   "name": "진주",
+   "sum": 32405,
+   "parent": "경남"
+  },
+  {
+   "name": "양산",
+   "sum": 30930,
+   "parent": "경남"
+  },
+  {
+   "name": "구리",
+   "sum": 30275,
+   "parent": "경기"
+  },
+  {
+   "name": "강릉",
+   "sum": 29730,
+   "parent": "강원"
+  },
+  {
+   "name": "아산",
+   "sum": 29470,
+   "parent": "충남"
+  },
+  {
+   "name": "이천",
+   "sum": 29010,
+   "parent": "경기"
+  },
+  {
+   "name": "경기광주",
+   "sum": 28630,
+   "parent": "경기"
+  },
+  {
+   "name": "영등포",
+   "sum": 28195,
+   "parent": "서울"
+  },
+  {
+   "name": "군산",
+   "sum": 26950,
+   "parent": "전북"
+  },
+  {
+   "name": "광명",
+   "sum": 26330,
+   "parent": "경기"
+  },
+  {
+   "name": "충주",
+   "sum": 25985,
+   "parent": "충북"
+  },
+  {
+   "name": "해운대",
+   "sum": 25905,
+   "parent": "부산"
+  },
+  {
+   "name": "김포",
+   "sum": 25440,
+   "parent": "경기"
+  },
+  {
+   "name": "용인",
+   "sum": 25280,
+   "parent": "경기"
+  },
+  {
+   "name": "당진",
+   "sum": 24740,
+   "parent": "충남"
+  },
+  {
+   "name": "서산",
+   "sum": 22480,
+   "parent": "충남"
+  },
+  {
+   "name": "시흥",
+   "sum": 21515,
+   "parent": "경기"
+  },
+  {
+   "name": "목포",
+   "sum": 21490,
+   "parent": "전남"
+  },
+  {
+   "name": "경주",
+   "sum": 19815,
+   "parent": "경북"
+  },
+  {
+   "name": "익산",
+   "sum": 19650,
+   "parent": "전북"
+  },
+  {
+   "name": "하남",
+   "sum": 19435,
+   "parent": "경기"
+  },
+  {
+   "name": "과천",
+   "sum": 19020,
+   "parent": "경기"
+  },
+  {
+   "name": "여수",
+   "sum": 18080,
+   "parent": "전남"
+  },
+  {
+   "name": "안성",
+   "sum": 18035,
+   "parent": "경기"
+  },
+  {
+   "name": "양주",
+   "sum": 17725,
+   "parent": "경기"
+  },
+  {
+   "name": "경산",
+   "sum": 16890,
+   "parent": "경북"
+  },
+  {
+   "name": "속초",
+   "sum": 16645,
+   "parent": "강원"
+  },
+  {
+   "name": "제천",
+   "sum": 16290,
+   "parent": "충북"
+  },
+  {
+   "name": "파주",
+   "sum": 15885,
+   "parent": "경기"
+  },
+  {
+   "name": "동래",
+   "sum": 15720,
+   "parent": "부산"
+  },
+  {
+   "name": "마포",
+   "sum": 15410,
+   "parent": "서울"
+  },
+  {
+   "name": "성남",
+   "sum": 15360,
+   "parent": "경기"
+  },
+  {
+   "name": "송파",
+   "sum": 15150,
+   "parent": "서울"
+  },
+  {
+   "name": "안동",
+   "sum": 15115,
+   "parent": "경북"
+  },
+  {
+   "name": "동두천",
+   "sum": 13505,
+   "parent": "경기"
+  },
+  {
+   "name": "종로",
+   "sum": 12900,
+   "parent": "서울"
+  },
+  {
+   "name": "용산",
+   "sum": 12605,
+   "parent": "서울"
+  },
+  {
+   "name": "거제",
+   "sum": 12180,
+   "parent": "경남"
+  },
+  {
+   "name": "여주",
+   "sum": 11750,
+   "parent": "경기"
+  },
+  {
+   "name": "영주",
+   "sum": 11635,
+   "parent": "경북"
+  },
+  {
+   "name": "구로",
+   "sum": 11490,
+   "parent": "서울"
+  },
+  {
+   "name": "서귀포",
+   "sum": 10995,
+   "parent": "제주"
+  },
+  {
+   "name": "남양주",
+   "sum": 10615,
+   "parent": "경기"
+  },
+  {
+   "name": "김천",
+   "sum": 10240,
+   "parent": "경북"
+  },
+  {
+   "name": "논산",
+   "sum": 9825,
+   "parent": "충남"
+  },
+  {
+   "name": "강동",
+   "sum": 9685,
+   "parent": "서울"
+  },
+  {
+   "name": "울산동구",
+   "sum": 9510,
+   "parent": "울산"
+  },
+  {
+   "name": "사상",
+   "sum": 9445,
+   "parent": "부산"
+  },
+  {
+   "name": "나주",
+   "sum": 9375,
+   "parent": "전남"
+  },
+  {
+   "name": "울산북구",
+   "sum": 8800,
+   "parent": "울산"
+  },
+  {
+   "name": "통영",
+   "sum": 8660,
+   "parent": "경남"
+  },
+  {
+   "name": "광양",
+   "sum": 8545,
+   "parent": "전남"
+  },
+  {
+   "name": "정읍",
+   "sum": 8095,
+   "parent": "전북"
+  },
+  {
+   "name": "유성",
+   "sum": 8065,
+   "parent": "대전"
+  },
+  {
+   "name": "밀양",
+   "sum": 8020,
+   "parent": "경남"
+  },
+  {
+   "name": "홍성",
+   "sum": 7985,
+   "parent": "충남"
+  },
+  {
+   "name": "동해",
+   "sum": 7895,
+   "parent": "강원"
+  },
+  {
+   "name": "양평",
+   "sum": 7695,
+   "parent": "경기"
+  },
+  {
+   "name": "진천",
+   "sum": 7585,
+   "parent": "충북"
+  },
+  {
+   "name": "증평",
+   "sum": 7515,
+   "parent": "충북"
+  },
+  {
+   "name": "군포",
+   "sum": 7260,
+   "parent": "경기"
+  },
+  {
+   "name": "남원",
+   "sum": 7185,
+   "parent": "전북"
+  },
+  {
+   "name": "동대문",
+   "sum": 7180,
+   "parent": "서울"
+  },
+  {
+   "name": "서초",
+   "sum": 7155,
+   "parent": "서울"
+  },
+  {
+   "name": "대구동구",
+   "sum": 6950,
+   "parent": "대구"
+  },
+  {
+   "name": "기장",
+   "sum": 6880,
+   "parent": "부산"
+  },
+  {
+   "name": "보령",
+   "sum": 6870,
+   "parent": "충남"
+  },
+  {
+   "name": "포천",
+   "sum": 6680,
+   "parent": "경기"
+  },
+  {
+   "name": "대구북구",
+   "sum": 6615,
+   "parent": "대구"
+  },
+  {
+   "name": "공주",
+   "sum": 6515,
+   "parent": "충남"
+  },
+  {
+   "name": "영천",
+   "sum": 6460,
+   "parent": "경북"
+  },
+  {
+   "name": "의성",
+   "sum": 6425,
+   "parent": "경북"
+  },
+  {
+   "name": "화성",
+   "sum": 6330,
+   "parent": "경기"
+  },
+  {
+   "name": "영도",
+   "sum": 6250,
+   "parent": "부산"
+  },
+  {
+   "name": "대구중구",
+   "sum": 6180,
+   "parent": "대구"
+  },
+  {
+   "name": "대구서구",
+   "sum": 5840,
+   "parent": "대구"
+  },
+  {
+   "name": "울산남구",
+   "sum": 5740,
+   "parent": "울산"
+  },
+  {
+   "name": "사천",
+   "sum": 5635,
+   "parent": "경남"
+  },
+  {
+   "name": "광주서구",
+   "sum": 5620,
+   "parent": "광주"
+  },
+  {
+   "name": "김제",
+   "sum": 5555,
+   "parent": "전북"
+  },
+  {
+   "name": "홍천",
+   "sum": 5530,
+   "parent": "강원"
+  },
+  {
+   "name": "대전동구",
+   "sum": 5455,
+   "parent": "대전"
+  },
+  {
+   "name": "수영",
+   "sum": 5425,
+   "parent": "부산"
+  },
+  {
+   "name": "삼척",
+   "sum": 5300,
+   "parent": "강원"
+  },
+  {
+   "name": "계룡",
+   "sum": 5200,
+   "parent": "충남"
+  },
+  {
+   "name": "광주북구",
+   "sum": 5090,
+   "parent": "광주"
+  },
+  {
+   "name": "상주",
+   "sum": 4960,
+   "parent": "경북"
+  },
+  {
+   "name": "울산중구",
+   "sum": 4840,
+   "parent": "울산"
+  },
+  {
+   "name": "예산",
+   "sum": 4780,
+   "parent": "충남"
+  },
+  {
+   "name": "칠곡",
+   "sum": 4715,
+   "parent": "경북"
+  },
+  {
+   "name": "대전중구",
+   "sum": 4365,
+   "parent": "대전"
+  },
+  {
+   "name": "광주남구",
+   "sum": 4355,
+   "parent": "광주"
+  },
+  {
+   "name": "화순",
+   "sum": 4300,
+   "parent": "전남"
+  },
+  {
+   "name": "태안",
+   "sum": 4275,
+   "parent": "충남"
+  },
+  {
+   "name": "의왕",
+   "sum": 4065,
+   "parent": "경기"
+  },
+  {
+   "name": "거창",
+   "sum": 3950,
+   "parent": "경남"
+  },
+  {
+   "name": "부여",
+   "sum": 3850,
+   "parent": "충남"
+  },
+  {
+   "name": "대전서구",
+   "sum": 3840,
+   "parent": "대전"
+  },
+  {
+   "name": "해남",
+   "sum": 3815,
+   "parent": "전남"
+  },
+  {
+   "name": "금정",
+   "sum": 3690,
+   "parent": "부산"
+  },
+  {
+   "name": "부안",
+   "sum": 3670,
+   "parent": "전북"
+  },
+  {
+   "name": "서대문",
+   "sum": 3640,
+   "parent": "서울"
+  },
+  {
+   "name": "대구남구",
+   "sum": 3605,
+   "parent": "대구"
+  },
+  {
+   "name": "계양",
+   "sum": 3575,
+   "parent": "인천"
+  },
+  {
+   "name": "광주동구",
+   "sum": 3555,
+   "parent": "광주"
+  },
+  {
+   "name": "장흥",
+   "sum": 3510,
+   "parent": "전남"
+  },
+  {
+   "name": "금산",
+   "sum": 3495,
+   "parent": "충남"
+  },
+  {
+   "name": "영광",
+   "sum": 3475,
+   "parent": "전남"
+  },
+  {
+   "name": "영동",
+   "sum": 3325,
+   "parent": "충북"
+  },
+  {
+   "name": "횡성",
+   "sum": 3315,
+   "parent": "강원"
+  },
+  {
+   "name": "관악",
+   "sum": 3260,
+   "parent": "서울"
+  },
+  {
+   "name": "태백",
+   "sum": 3260,
+   "parent": "강원"
+  },
+  {
+   "name": "은평",
+   "sum": 3065,
+   "parent": "서울"
+  },
+  {
+   "name": "강북",
+   "sum": 2955,
+   "parent": "서울"
+  },
+  {
+   "name": "부산남구",
+   "sum": 2900,
+   "parent": "부산"
+  },
+  {
+   "name": "강화",
+   "sum": 2875,
+   "parent": "인천"
+  },
+  {
+   "name": "수성",
+   "sum": 2810,
+   "parent": "대구"
+  },
+  {
+   "name": "영월",
+   "sum": 2810,
+   "parent": "강원"
+  },
+  {
+   "name": "담양",
+   "sum": 2750,
+   "parent": "전남"
+  },
+  {
+   "name": "옥천",
+   "sum": 2745,
+   "parent": "충북"
+  },
+  {
+   "name": "고창",
+   "sum": 2745,
+   "parent": "전북"
+  },
+  {
+   "name": "함안",
+   "sum": 2690,
+   "parent": "경남"
+  },
+  {
+   "name": "청도",
+   "sum": 2670,
+   "parent": "경북"
+  },
+  {
+   "name": "강진",
+   "sum": 2670,
+   "parent": "전남"
+  },
+  {
+   "name": "장수",
+   "sum": 2665,
+   "parent": "전북"
+  },
+  {
+   "name": "문경",
+   "sum": 2655,
+   "parent": "경북"
+  },
+  {
+   "name": "가평",
+   "sum": 2650,
+   "parent": "경기"
+  },
+  {
+   "name": "보성",
+   "sum": 2635,
+   "parent": "전남"
+  },
+  {
+   "name": "인천서구",
+   "sum": 2625,
+   "parent": "인천"
+  },
+  {
+   "name": "창녕",
+   "sum": 2610,
+   "parent": "경남"
+  },
+  {
+   "name": "서천",
+   "sum": 2600,
+   "parent": "충남"
+  },
+  {
+   "name": "순창",
+   "sum": 2595,
+   "parent": "전북"
+  },
+  {
+   "name": "인제",
+   "sum": 2535,
+   "parent": "강원"
+  },
+  {
+   "name": "고양",
+   "sum": 2520,
+   "parent": "경기"
+  },
+  {
+   "name": "부산진",
+   "sum": 2520,
+   "parent": "부산"
+  },
+  {
+   "name": "예천",
+   "sum": 2500,
+   "parent": "경북"
+  },
+  {
+   "name": "양양",
+   "sum": 2450,
+   "parent": "강원"
+  },
+  {
+   "name": "음성",
+   "sum": 2410,
+   "parent": "충북"
+  },
+  {
+   "name": "금천",
+   "sum": 2395,
+   "parent": "서울"
+  },
+  {
+   "name": "울진",
+   "sum": 2340,
+   "parent": "경북"
+  },
+  {
+   "name": "무안",
+   "sum": 2310,
+   "parent": "전남"
+  },
+  {
+   "name": "중랑",
+   "sum": 2295,
+   "parent": "서울"
+  },
+  {
+   "name": "장성",
+   "sum": 2275,
+   "parent": "전남"
+  },
+  {
+   "name": "양천",
+   "sum": 2240,
+   "parent": "서울"
+  },
+  {
+   "name": "부산서구",
+   "sum": 2230,
+   "parent": "부산"
+  },
+  {
+   "name": "완주",
+   "sum": 2135,
+   "parent": "전북"
+  },
+  {
+   "name": "화천",
+   "sum": 2135,
+   "parent": "강원"
+  },
+  {
+   "name": "고흥",
+   "sum": 2130,
+   "parent": "전남"
+  },
+  {
+   "name": "미추홀",
+   "sum": 2120,
+   "parent": "인천"
+  },
+  {
+   "name": "부산북구",
+   "sum": 2120,
+   "parent": "부산"
+  },
+  {
+   "name": "보은",
+   "sum": 2110,
+   "parent": "충북"
+  },
+  {
+   "name": "청양",
+   "sum": 2090,
+   "parent": "충남"
+  },
+  {
+   "name": "함양",
+   "sum": 2090,
+   "parent": "경남"
+  },
+  {
+   "name": "괴산",
+   "sum": 2085,
+   "parent": "충북"
+  },
+  {
+   "name": "완도",
+   "sum": 2050,
+   "parent": "전남"
+  },
+  {
+   "name": "성주",
+   "sum": 2040,
+   "parent": "경북"
+  },
+  {
+   "name": "남해",
+   "sum": 1940,
+   "parent": "경남"
+  },
+  {
+   "name": "영덕",
+   "sum": 1940,
+   "parent": "경북"
+  },
+  {
+   "name": "성북",
+   "sum": 1920,
+   "parent": "서울"
+  },
+  {
+   "name": "양구",
+   "sum": 1905,
+   "parent": "강원"
+  },
+  {
+   "name": "합천",
+   "sum": 1895,
+   "parent": "경남"
+  },
+  {
+   "name": "봉화",
+   "sum": 1875,
+   "parent": "경북"
+  },
+  {
+   "name": "부산동구",
+   "sum": 1875,
+   "parent": "부산"
+  },
+  {
+   "name": "부산중구",
+   "sum": 1845,
+   "parent": "부산"
+  },
+  {
+   "name": "경남고성",
+   "sum": 1830,
+   "parent": "경남"
+  },
+  {
+   "name": "철원",
+   "sum": 1830,
+   "parent": "강원"
+  },
+  {
+   "name": "구례",
+   "sum": 1825,
+   "parent": "전남"
+  },
+  {
+   "name": "진안",
+   "sum": 1815,
+   "parent": "전북"
+  },
+  {
+   "name": "영암",
+   "sum": 1800,
+   "parent": "전남"
+  },
+  {
+   "name": "달성",
+   "sum": 1795,
+   "parent": "대구"
+  },
+  {
+   "name": "의령",
+   "sum": 1785,
+   "parent": "경남"
+  },
+  {
+   "name": "무주",
+   "sum": 1780,
+   "parent": "전북"
+  },
+  {
+   "name": "연수",
+   "sum": 1775,
+   "parent": "인천"
+  },
+  {
+   "name": "단양",
+   "sum": 1735,
+   "parent": "충북"
+  },
+  {
+   "name": "도봉",
+   "sum": 1735,
+   "parent": "서울"
+  },
+  {
+   "name": "청송",
+   "sum": 1725,
+   "parent": "경북"
+  },
+  {
+   "name": "광산",
+   "sum": 1675,
+   "parent": "광주"
+  },
+  {
+   "name": "산청",
+   "sum": 1635,
+   "parent": "경남"
+  },
+  {
+   "name": "정선",
+   "sum": 1635,
+   "parent": "강원"
+  },
+  {
+   "name": "군위",
+   "sum": 1610,
+   "parent": "대구"
+  },
+  {
+   "name": "연제",
+   "sum": 1590,
+   "parent": "부산"
+  },
+  {
+   "name": "연천",
+   "sum": 1570,
+   "parent": "경기"
+  },
+  {
+   "name": "고령",
+   "sum": 1550,
+   "parent": "경북"
+  },
+  {
+   "name": "하동",
+   "sum": 1545,
+   "parent": "경남"
+  },
+  {
+   "name": "달서",
+   "sum": 1545,
+   "parent": "대구"
+  },
+  {
+   "name": "임실",
+   "sum": 1520,
+   "parent": "전북"
+  },
+  {
+   "name": "평창",
+   "sum": 1515,
+   "parent": "강원"
+  },
+  {
+   "name": "진도",
+   "sum": 1475,
+   "parent": "전남"
+  },
+  {
+   "name": "광진",
+   "sum": 1460,
+   "parent": "서울"
+  },
+  {
+   "name": "서울중구",
+   "sum": 1435,
+   "parent": "서울"
+  },
+  {
+   "name": "함평",
+   "sum": 1430,
+   "parent": "전남"
+  },
+  {
+   "name": "남동",
+   "sum": 1420,
+   "parent": "인천"
+  },
+  {
+   "name": "성동",
+   "sum": 1390,
+   "parent": "서울"
+  },
+  {
+   "name": "곡성",
+   "sum": 1375,
+   "parent": "전남"
+  },
+  {
+   "name": "동작",
+   "sum": 1375,
+   "parent": "서울"
+  },
+  {
+   "name": "대덕",
+   "sum": 1310,
+   "parent": "대전"
+  },
+  {
+   "name": "신안",
+   "sum": 1305,
+   "parent": "전남"
+  },
+  {
+   "name": "사하",
+   "sum": 1215,
+   "parent": "부산"
+  },
+  {
+   "name": "영양",
+   "sum": 1205,
+   "parent": "경북"
+  },
+  {
+   "name": "인천동구",
+   "sum": 1170,
+   "parent": "인천"
+  },
+  {
+   "name": "서울강서",
+   "sum": 1120,
+   "parent": "서울"
+  },
+  {
+   "name": "울주",
+   "sum": 1120,
+   "parent": "울산"
+  },
+  {
+   "name": "인천중구",
+   "sum": 1120,
+   "parent": "인천"
+  },
+  {
+   "name": "강원고성",
+   "sum": 1110,
+   "parent": "강원"
+  },
+  {
+   "name": "부산강서",
+   "sum": 1110,
+   "parent": "부산"
+  },
+  {
+   "name": "옹진",
+   "sum": 1110,
+   "parent": "인천"
+  },
+  {
+   "name": "울릉",
+   "sum": 1110,
+   "parent": "경북"
+  }
+ ],
+ "longtail": {
+  "marks": {
+   "50": {
+    "n": 285,
+    "share_of_kw": 1.052281789986708
+   },
+   "80": {
+    "n": 1162,
+    "share_of_kw": 4.290355929700191
+   },
+   "90": {
+    "n": 2581,
+    "share_of_kw": 9.529611578791906
+   }
+  },
+  "zero_like": 21324,
+  "ge1000": 691
+ },
+ "comp": {
+  "base": 2651,
+  "dist": {
+   "높음": 1400,
+   "중간": 1063,
+   "낮음": 188
+  }
+ },
+ "device": {
+  "pc_share_all": 26.682097728702388,
+  "median_mobile_x": 4.466666666666667,
+  "n_big": 691,
+  "pc_heavy": [
+   {
+    "k": "의성치과",
+    "r": "의성",
+    "a": "진료과",
+    "t": "치과",
+    "v": 3970,
+    "pc": 3830,
+    "mo": 140,
+    "c": "낮음"
+   },
+   {
+    "k": "영등포치아교정",
+    "r": "영등포",
+    "a": "병명",
+    "t": "치아교정",
+    "v": 1090,
+    "pc": 1030,
+    "mo": 60,
+    "c": "높음"
+   },
+   {
+    "k": "강남라섹",
+    "r": "강남",
+    "a": "병명",
+    "t": "라섹",
+    "v": 2510,
+    "pc": 2190,
+    "mo": 320,
+    "c": "높음"
+   },
+   {
+    "k": "광주남구정형외과",
+    "r": "광주남구",
+    "a": "진료과",
+    "t": "정형외과",
+    "v": 1160,
+    "pc": 950,
+    "mo": 210,
+    "c": "중간"
+   },
+   {
+    "k": "강남정신건강의학과",
+    "r": "강남",
+    "a": "진료과",
+    "t": "정신건강의학과",
+    "v": 2700,
+    "pc": 2100,
+    "mo": 600,
+    "c": "높음"
+   },
+   {
+    "k": "의정부임플란트",
+    "r": "의정부",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 5240,
+    "pc": 3950,
+    "mo": 1290,
+    "c": "높음"
+   },
+   {
+    "k": "인천정형외과",
+    "r": "인천",
+    "a": "진료과",
+    "t": "정형외과",
+    "v": 4050,
+    "pc": 2910,
+    "mo": 1140,
+    "c": "높음"
+   },
+   {
+    "k": "울산북구정형외과",
+    "r": "울산북구",
+    "a": "진료과",
+    "t": "정형외과",
+    "v": 2950,
+    "pc": 2040,
+    "mo": 910,
+    "c": "중간"
+   },
+   {
+    "k": "영등포치과",
+    "r": "영등포",
+    "a": "진료과",
+    "t": "치과",
+    "v": 3810,
+    "pc": 2620,
+    "mo": 1190,
+    "c": "높음"
+   },
+   {
+    "k": "목포한의원",
+    "r": "목포",
+    "a": "진료과",
+    "t": "한의원",
+    "v": 2050,
+    "pc": 1370,
+    "mo": 680,
+    "c": "중간"
+   },
+   {
+    "k": "대구서구안과",
+    "r": "대구서구",
+    "a": "진료과",
+    "t": "안과",
+    "v": 2310,
+    "pc": 1510,
+    "mo": 800,
+    "c": "중간"
+   },
+   {
+    "k": "부평탈모",
+    "r": "부평",
+    "a": "증상",
+    "t": "탈모",
+    "v": 2330,
+    "pc": 1480,
+    "mo": 850,
+    "c": "높음"
+   }
+  ]
+ },
+ "top": {
+  "all": [
+   {
+    "k": "대구피부과",
+    "r": "대구",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 25600,
+    "pc": 12000,
+    "mo": 13600,
+    "c": "높음"
+   },
+   {
+    "k": "대전피부과",
+    "r": "대전",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 24000,
+    "pc": 10200,
+    "mo": 13800,
+    "c": "높음"
+   },
+   {
+    "k": "안산치과",
+    "r": "안산",
+    "a": "진료과",
+    "t": "치과",
+    "v": 23300,
+    "pc": 12300,
+    "mo": 11000,
+    "c": "높음"
+   },
+   {
+    "k": "부천피부과",
+    "r": "부천",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 22900,
+    "pc": 12000,
+    "mo": 10900,
+    "c": "높음"
+   },
+   {
+    "k": "광주피부과",
+    "r": "광주",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 21800,
+    "pc": 10300,
+    "mo": 11500,
+    "c": "높음"
+   },
+   {
+    "k": "강남피부과",
+    "r": "강남",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 21230,
+    "pc": 6630,
+    "mo": 14600,
+    "c": "높음"
+   },
+   {
+    "k": "울산피부과",
+    "r": "울산",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 20110,
+    "pc": 7710,
+    "mo": 12400,
+    "c": "높음"
+   },
+   {
+    "k": "의정부치과",
+    "r": "의정부",
+    "a": "진료과",
+    "t": "치과",
+    "v": 18390,
+    "pc": 7690,
+    "mo": 10700,
+    "c": "높음"
+   },
+   {
+    "k": "서울이비인후과",
+    "r": "서울",
+    "a": "진료과",
+    "t": "이비인후과",
+    "v": 17780,
+    "pc": 1180,
+    "mo": 16600,
+    "c": "높음"
+   },
+   {
+    "k": "부산성형외과",
+    "r": "부산",
+    "a": "진료과",
+    "t": "성형외과",
+    "v": 17170,
+    "pc": 7900,
+    "mo": 9270,
+    "c": "높음"
+   },
+   {
+    "k": "대전치과",
+    "r": "대전",
+    "a": "진료과",
+    "t": "치과",
+    "v": 16400,
+    "pc": 5100,
+    "mo": 11300,
+    "c": "높음"
+   },
+   {
+    "k": "평택피부과",
+    "r": "평택",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 16220,
+    "pc": 2520,
+    "mo": 13700,
+    "c": "높음"
+   },
+   {
+    "k": "춘천피부과",
+    "r": "춘천",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 15570,
+    "pc": 5650,
+    "mo": 9920,
+    "c": "높음"
+   },
+   {
+    "k": "수원치과",
+    "r": "수원",
+    "a": "진료과",
+    "t": "치과",
+    "v": 15490,
+    "pc": 5710,
+    "mo": 9780,
+    "c": "높음"
+   },
+   {
+    "k": "수원피부과",
+    "r": "수원",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 15330,
+    "pc": 7260,
+    "mo": 8070,
+    "c": "높음"
+   },
+   {
+    "k": "서울안과",
+    "r": "서울",
+    "a": "진료과",
+    "t": "안과",
+    "v": 14910,
+    "pc": 1310,
+    "mo": 13600,
+    "c": "높음"
+   },
+   {
+    "k": "세종피부과",
+    "r": "세종",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 14650,
+    "pc": 5210,
+    "mo": 9440,
+    "c": "높음"
+   },
+   {
+    "k": "울산치과",
+    "r": "울산",
+    "a": "진료과",
+    "t": "치과",
+    "v": 14450,
+    "pc": 6110,
+    "mo": 8340,
+    "c": "높음"
+   },
+   {
+    "k": "의정부피부과",
+    "r": "의정부",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 14380,
+    "pc": 2080,
+    "mo": 12300,
+    "c": "높음"
+   },
+   {
+    "k": "천안피부과",
+    "r": "천안",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 14130,
+    "pc": 4130,
+    "mo": 10000,
+    "c": "높음"
+   },
+   {
+    "k": "청주치과",
+    "r": "청주",
+    "a": "진료과",
+    "t": "치과",
+    "v": 13810,
+    "pc": 3920,
+    "mo": 9890,
+    "c": "중간"
+   },
+   {
+    "k": "부산피부과",
+    "r": "부산",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 13550,
+    "pc": 4020,
+    "mo": 9530,
+    "c": "높음"
+   },
+   {
+    "k": "대구성형외과",
+    "r": "대구",
+    "a": "진료과",
+    "t": "성형외과",
+    "v": 13450,
+    "pc": 5030,
+    "mo": 8420,
+    "c": "높음"
+   },
+   {
+    "k": "광주치과",
+    "r": "광주",
+    "a": "진료과",
+    "t": "치과",
+    "v": 13230,
+    "pc": 4110,
+    "mo": 9120,
+    "c": "높음"
+   },
+   {
+    "k": "안산피부과",
+    "r": "안산",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 13080,
+    "pc": 2880,
+    "mo": 10200,
+    "c": "높음"
+   },
+   {
+    "k": "평택치과",
+    "r": "평택",
+    "a": "진료과",
+    "t": "치과",
+    "v": 12850,
+    "pc": 2050,
+    "mo": 10800,
+    "c": "높음"
+   },
+   {
+    "k": "청주피부과",
+    "r": "청주",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 12780,
+    "pc": 3330,
+    "mo": 9450,
+    "c": "높음"
+   },
+   {
+    "k": "강남성형외과",
+    "r": "강남",
+    "a": "진료과",
+    "t": "성형외과",
+    "v": 12060,
+    "pc": 3020,
+    "mo": 9040,
+    "c": "높음"
+   },
+   {
+    "k": "김해치과",
+    "r": "김해",
+    "a": "진료과",
+    "t": "치과",
+    "v": 11970,
+    "pc": 4440,
+    "mo": 7530,
+    "c": "중간"
+   },
+   {
+    "k": "서울정형외과",
+    "r": "서울",
+    "a": "진료과",
+    "t": "정형외과",
+    "v": 11860,
+    "pc": 1460,
+    "mo": 10400,
+    "c": "높음"
+   },
+   {
+    "k": "창원피부과",
+    "r": "창원",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 11490,
+    "pc": 2170,
+    "mo": 9320,
+    "c": "높음"
+   },
+   {
+    "k": "안양치과",
+    "r": "안양",
+    "a": "진료과",
+    "t": "치과",
+    "v": 11430,
+    "pc": 3140,
+    "mo": 8290,
+    "c": "높음"
+   },
+   {
+    "k": "광주안과",
+    "r": "광주",
+    "a": "진료과",
+    "t": "안과",
+    "v": 11370,
+    "pc": 1790,
+    "mo": 9580,
+    "c": "높음"
+   },
+   {
+    "k": "안양피부과",
+    "r": "안양",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 10640,
+    "pc": 3050,
+    "mo": 7590,
+    "c": "높음"
+   },
+   {
+    "k": "경기광주치과",
+    "r": "경기광주",
+    "a": "진료과",
+    "t": "치과",
+    "v": 10630,
+    "pc": 1030,
+    "mo": 9600,
+    "c": "중간"
+   },
+   {
+    "k": "전주피부과",
+    "r": "전주",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 10180,
+    "pc": 1750,
+    "mo": 8430,
+    "c": "높음"
+   },
+   {
+    "k": "부천치과",
+    "r": "부천",
+    "a": "진료과",
+    "t": "치과",
+    "v": 9590,
+    "pc": 1910,
+    "mo": 7680,
+    "c": "높음"
+   },
+   {
+    "k": "노원피부과",
+    "r": "노원",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 9550,
+    "pc": 2120,
+    "mo": 7430,
+    "c": "높음"
+   },
+   {
+    "k": "원주피부과",
+    "r": "원주",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 9180,
+    "pc": 1240,
+    "mo": 7940,
+    "c": "높음"
+   },
+   {
+    "k": "창원치과",
+    "r": "창원",
+    "a": "진료과",
+    "t": "치과",
+    "v": 9080,
+    "pc": 3690,
+    "mo": 5390,
+    "c": "중간"
+   }
+  ],
+  "진료과": [
+   {
+    "k": "대구피부과",
+    "r": "대구",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 25600,
+    "pc": 12000,
+    "mo": 13600,
+    "c": "높음"
+   },
+   {
+    "k": "대전피부과",
+    "r": "대전",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 24000,
+    "pc": 10200,
+    "mo": 13800,
+    "c": "높음"
+   },
+   {
+    "k": "안산치과",
+    "r": "안산",
+    "a": "진료과",
+    "t": "치과",
+    "v": 23300,
+    "pc": 12300,
+    "mo": 11000,
+    "c": "높음"
+   },
+   {
+    "k": "부천피부과",
+    "r": "부천",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 22900,
+    "pc": 12000,
+    "mo": 10900,
+    "c": "높음"
+   },
+   {
+    "k": "광주피부과",
+    "r": "광주",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 21800,
+    "pc": 10300,
+    "mo": 11500,
+    "c": "높음"
+   },
+   {
+    "k": "강남피부과",
+    "r": "강남",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 21230,
+    "pc": 6630,
+    "mo": 14600,
+    "c": "높음"
+   },
+   {
+    "k": "울산피부과",
+    "r": "울산",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 20110,
+    "pc": 7710,
+    "mo": 12400,
+    "c": "높음"
+   },
+   {
+    "k": "의정부치과",
+    "r": "의정부",
+    "a": "진료과",
+    "t": "치과",
+    "v": 18390,
+    "pc": 7690,
+    "mo": 10700,
+    "c": "높음"
+   },
+   {
+    "k": "서울이비인후과",
+    "r": "서울",
+    "a": "진료과",
+    "t": "이비인후과",
+    "v": 17780,
+    "pc": 1180,
+    "mo": 16600,
+    "c": "높음"
+   },
+   {
+    "k": "부산성형외과",
+    "r": "부산",
+    "a": "진료과",
+    "t": "성형외과",
+    "v": 17170,
+    "pc": 7900,
+    "mo": 9270,
+    "c": "높음"
+   },
+   {
+    "k": "대전치과",
+    "r": "대전",
+    "a": "진료과",
+    "t": "치과",
+    "v": 16400,
+    "pc": 5100,
+    "mo": 11300,
+    "c": "높음"
+   },
+   {
+    "k": "평택피부과",
+    "r": "평택",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 16220,
+    "pc": 2520,
+    "mo": 13700,
+    "c": "높음"
+   },
+   {
+    "k": "춘천피부과",
+    "r": "춘천",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 15570,
+    "pc": 5650,
+    "mo": 9920,
+    "c": "높음"
+   },
+   {
+    "k": "수원치과",
+    "r": "수원",
+    "a": "진료과",
+    "t": "치과",
+    "v": 15490,
+    "pc": 5710,
+    "mo": 9780,
+    "c": "높음"
+   },
+   {
+    "k": "수원피부과",
+    "r": "수원",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 15330,
+    "pc": 7260,
+    "mo": 8070,
+    "c": "높음"
+   },
+   {
+    "k": "서울안과",
+    "r": "서울",
+    "a": "진료과",
+    "t": "안과",
+    "v": 14910,
+    "pc": 1310,
+    "mo": 13600,
+    "c": "높음"
+   },
+   {
+    "k": "세종피부과",
+    "r": "세종",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 14650,
+    "pc": 5210,
+    "mo": 9440,
+    "c": "높음"
+   },
+   {
+    "k": "울산치과",
+    "r": "울산",
+    "a": "진료과",
+    "t": "치과",
+    "v": 14450,
+    "pc": 6110,
+    "mo": 8340,
+    "c": "높음"
+   },
+   {
+    "k": "의정부피부과",
+    "r": "의정부",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 14380,
+    "pc": 2080,
+    "mo": 12300,
+    "c": "높음"
+   },
+   {
+    "k": "천안피부과",
+    "r": "천안",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 14130,
+    "pc": 4130,
+    "mo": 10000,
+    "c": "높음"
+   },
+   {
+    "k": "청주치과",
+    "r": "청주",
+    "a": "진료과",
+    "t": "치과",
+    "v": 13810,
+    "pc": 3920,
+    "mo": 9890,
+    "c": "중간"
+   },
+   {
+    "k": "부산피부과",
+    "r": "부산",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 13550,
+    "pc": 4020,
+    "mo": 9530,
+    "c": "높음"
+   },
+   {
+    "k": "대구성형외과",
+    "r": "대구",
+    "a": "진료과",
+    "t": "성형외과",
+    "v": 13450,
+    "pc": 5030,
+    "mo": 8420,
+    "c": "높음"
+   },
+   {
+    "k": "광주치과",
+    "r": "광주",
+    "a": "진료과",
+    "t": "치과",
+    "v": 13230,
+    "pc": 4110,
+    "mo": 9120,
+    "c": "높음"
+   },
+   {
+    "k": "안산피부과",
+    "r": "안산",
+    "a": "진료과",
+    "t": "피부과",
+    "v": 13080,
+    "pc": 2880,
+    "mo": 10200,
+    "c": "높음"
+   }
+  ],
+  "증상": [
+   {
+    "k": "부평탈모",
+    "r": "부평",
+    "a": "증상",
+    "t": "탈모",
+    "v": 2330,
+    "pc": 1480,
+    "mo": 850,
+    "c": "높음"
+   },
+   {
+    "k": "인천탈모",
+    "r": "인천",
+    "a": "증상",
+    "t": "탈모",
+    "v": 1890,
+    "pc": 900,
+    "mo": 990,
+    "c": "높음"
+   },
+   {
+    "k": "광주탈모",
+    "r": "광주",
+    "a": "증상",
+    "t": "탈모",
+    "v": 1730,
+    "pc": 210,
+    "mo": 1520,
+    "c": "높음"
+   },
+   {
+    "k": "원주어깨통증",
+    "r": "원주",
+    "a": "증상",
+    "t": "어깨통증",
+    "v": 1590,
+    "pc": 20,
+    "mo": 1570,
+    "c": "중간"
+   },
+   {
+    "k": "춘천여드름",
+    "r": "춘천",
+    "a": "증상",
+    "t": "여드름",
+    "v": 1420,
+    "pc": 890,
+    "mo": 530,
+    "c": "높음"
+   },
+   {
+    "k": "대구탈모",
+    "r": "대구",
+    "a": "증상",
+    "t": "탈모",
+    "v": 1400,
+    "pc": 750,
+    "mo": 650,
+    "c": "높음"
+   },
+   {
+    "k": "대전탈모",
+    "r": "대전",
+    "a": "증상",
+    "t": "탈모",
+    "v": 1080,
+    "pc": 430,
+    "mo": 650,
+    "c": "높음"
+   },
+   {
+    "k": "수원탈모",
+    "r": "수원",
+    "a": "증상",
+    "t": "탈모",
+    "v": 1060,
+    "pc": 320,
+    "mo": 740,
+    "c": "높음"
+   },
+   {
+    "k": "인천여드름",
+    "r": "인천",
+    "a": "증상",
+    "t": "여드름",
+    "v": 920,
+    "pc": 400,
+    "mo": 520,
+    "c": "높음"
+   },
+   {
+    "k": "안산탈모",
+    "r": "안산",
+    "a": "증상",
+    "t": "탈모",
+    "v": 840,
+    "pc": 160,
+    "mo": 680,
+    "c": "높음"
+   },
+   {
+    "k": "수원여드름",
+    "r": "수원",
+    "a": "증상",
+    "t": "여드름",
+    "v": 810,
+    "pc": 460,
+    "mo": 350,
+    "c": "높음"
+   },
+   {
+    "k": "대구여드름",
+    "r": "대구",
+    "a": "증상",
+    "t": "여드름",
+    "v": 800,
+    "pc": 460,
+    "mo": 340,
+    "c": "높음"
+   },
+   {
+    "k": "부천탈모",
+    "r": "부천",
+    "a": "증상",
+    "t": "탈모",
+    "v": 790,
+    "pc": 300,
+    "mo": 490,
+    "c": "높음"
+   },
+   {
+    "k": "부산탈모",
+    "r": "부산",
+    "a": "증상",
+    "t": "탈모",
+    "v": 770,
+    "pc": 280,
+    "mo": 490,
+    "c": "높음"
+   },
+   {
+    "k": "부산여드름",
+    "r": "부산",
+    "a": "증상",
+    "t": "여드름",
+    "v": 740,
+    "pc": 430,
+    "mo": 310,
+    "c": "높음"
+   },
+   {
+    "k": "창원탈모",
+    "r": "창원",
+    "a": "증상",
+    "t": "탈모",
+    "v": 720,
+    "pc": 390,
+    "mo": 330,
+    "c": "높음"
+   },
+   {
+    "k": "울산탈모",
+    "r": "울산",
+    "a": "증상",
+    "t": "탈모",
+    "v": 640,
+    "pc": 90,
+    "mo": 550,
+    "c": "높음"
+   },
+   {
+    "k": "노원여드름",
+    "r": "노원",
+    "a": "증상",
+    "t": "여드름",
+    "v": 630,
+    "pc": 410,
+    "mo": 220,
+    "c": "높음"
+   },
+   {
+    "k": "대구목디스크",
+    "r": "대구",
+    "a": "증상",
+    "t": "목디스크",
+    "v": 630,
+    "pc": 350,
+    "mo": 280,
+    "c": "높음"
+   },
+   {
+    "k": "진주탈모",
+    "r": "진주",
+    "a": "증상",
+    "t": "탈모",
+    "v": 620,
+    "pc": 80,
+    "mo": 540,
+    "c": "중간"
+   },
+   {
+    "k": "당진탈모",
+    "r": "당진",
+    "a": "증상",
+    "t": "탈모",
+    "v": 580,
+    "pc": 80,
+    "mo": 500,
+    "c": "중간"
+   },
+   {
+    "k": "부산발기부전",
+    "r": "부산",
+    "a": "증상",
+    "t": "발기부전",
+    "v": 580,
+    "pc": 390,
+    "mo": 190,
+    "c": "높음"
+   },
+   {
+    "k": "김포탈모",
+    "r": "김포",
+    "a": "증상",
+    "t": "탈모",
+    "v": 560,
+    "pc": 240,
+    "mo": 320,
+    "c": "높음"
+   },
+   {
+    "k": "청주여드름",
+    "r": "청주",
+    "a": "증상",
+    "t": "여드름",
+    "v": 560,
+    "pc": 380,
+    "mo": 180,
+    "c": "높음"
+   },
+   {
+    "k": "대전여드름",
+    "r": "대전",
+    "a": "증상",
+    "t": "여드름",
+    "v": 540,
+    "pc": 310,
+    "mo": 230,
+    "c": "높음"
+   }
+  ],
+  "병명": [
+   {
+    "k": "대전임플란트",
+    "r": "대전",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 8600,
+    "pc": 2890,
+    "mo": 5710,
+    "c": "높음"
+   },
+   {
+    "k": "안산임플란트",
+    "r": "안산",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 6160,
+    "pc": 3850,
+    "mo": 2310,
+    "c": "높음"
+   },
+   {
+    "k": "수원임플란트",
+    "r": "수원",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 6030,
+    "pc": 2800,
+    "mo": 3230,
+    "c": "높음"
+   },
+   {
+    "k": "대구임플란트",
+    "r": "대구",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 5360,
+    "pc": 1000,
+    "mo": 4360,
+    "c": "높음"
+   },
+   {
+    "k": "의정부임플란트",
+    "r": "의정부",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 5240,
+    "pc": 3950,
+    "mo": 1290,
+    "c": "높음"
+   },
+   {
+    "k": "노원임플란트",
+    "r": "노원",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 3780,
+    "pc": 800,
+    "mo": 2980,
+    "c": "높음"
+   },
+   {
+    "k": "창원임플란트",
+    "r": "창원",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 3000,
+    "pc": 1010,
+    "mo": 1990,
+    "c": "높음"
+   },
+   {
+    "k": "부평임플란트",
+    "r": "부평",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2960,
+    "pc": 1850,
+    "mo": 1110,
+    "c": "높음"
+   },
+   {
+    "k": "대전치아교정",
+    "r": "대전",
+    "a": "병명",
+    "t": "치아교정",
+    "v": 2830,
+    "pc": 1180,
+    "mo": 1650,
+    "c": "높음"
+   },
+   {
+    "k": "인천임플란트",
+    "r": "인천",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2630,
+    "pc": 1360,
+    "mo": 1270,
+    "c": "높음"
+   },
+   {
+    "k": "울산임플란트",
+    "r": "울산",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2560,
+    "pc": 810,
+    "mo": 1750,
+    "c": "높음"
+   },
+   {
+    "k": "강남라섹",
+    "r": "강남",
+    "a": "병명",
+    "t": "라섹",
+    "v": 2510,
+    "pc": 2190,
+    "mo": 320,
+    "c": "높음"
+   },
+   {
+    "k": "강남임플란트",
+    "r": "강남",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2500,
+    "pc": 600,
+    "mo": 1900,
+    "c": "높음"
+   },
+   {
+    "k": "천안임플란트",
+    "r": "천안",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2490,
+    "pc": 880,
+    "mo": 1610,
+    "c": "높음"
+   },
+   {
+    "k": "강남라식",
+    "r": "강남",
+    "a": "병명",
+    "t": "라식",
+    "v": 2470,
+    "pc": 400,
+    "mo": 2070,
+    "c": "높음"
+   },
+   {
+    "k": "제주임플란트",
+    "r": "제주",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2400,
+    "pc": 110,
+    "mo": 2290,
+    "c": "중간"
+   },
+   {
+    "k": "안양임플란트",
+    "r": "안양",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2340,
+    "pc": 740,
+    "mo": 1600,
+    "c": "높음"
+   },
+   {
+    "k": "부산임플란트",
+    "r": "부산",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2090,
+    "pc": 1260,
+    "mo": 830,
+    "c": "높음"
+   },
+   {
+    "k": "구리임플란트",
+    "r": "구리",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 2060,
+    "pc": 190,
+    "mo": 1870,
+    "c": "높음"
+   },
+   {
+    "k": "청주임플란트",
+    "r": "청주",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 1970,
+    "pc": 800,
+    "mo": 1170,
+    "c": "높음"
+   },
+   {
+    "k": "경주임플란트",
+    "r": "경주",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 1900,
+    "pc": 120,
+    "mo": 1780,
+    "c": "중간"
+   },
+   {
+    "k": "수원치아교정",
+    "r": "수원",
+    "a": "병명",
+    "t": "치아교정",
+    "v": 1900,
+    "pc": 410,
+    "mo": 1490,
+    "c": "높음"
+   },
+   {
+    "k": "춘천임플란트",
+    "r": "춘천",
+    "a": "병명",
+    "t": "임플란트",
+    "v": 1900,
+    "pc": 250,
+    "mo": 1650,
+    "c": "높음"
+   },
+   {
+    "k": "대구라식",
+    "r": "대구",
+    "a": "병명",
+    "t": "라식",
+    "v": 1760,
+    "pc": 690,
+    "mo": 1070,
+    "c": "중간"
+   },
+   {
+    "k": "부산라식",
+    "r": "부산",
+    "a": "병명",
+    "t": "라식",
+    "v": 1720,
+    "pc": 580,
+    "mo": 1140,
+    "c": "중간"
+   }
+  ]
+ }
+}</script>
+<script>
+const D = JSON.parse(document.getElementById('dataset').textContent);
+const nf = n => (n==null?'—':Math.round(n).toLocaleString('ko-KR'));
+const f1 = n => (n==null?'—':n.toFixed(1));
+const $  = id => document.getElementById(id);
+const josa = (w,a,b) => w + (((w.charCodeAt(w.length-1)-0xAC00)%28) ? a : b); // 은/는, 이/가
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* 툴팁 — 막대마다 붙인다 */
+const tip = $('tip');
+function hover(node, html){
+  node.addEventListener('pointerenter', e=>{ tip.innerHTML=html; tip.style.opacity=1; });
+  node.addEventListener('pointermove', e=>{
+    const pad=12, w=tip.offsetWidth, h=tip.offsetHeight;
+    tip.style.left = Math.min(e.clientX+pad, innerWidth-w-8)+'px';
+    tip.style.top  = Math.max(e.clientY-h-pad, 8)+'px';
+  });
+  node.addEventListener('pointerleave', ()=>{ tip.style.opacity=0; });
+}
+
+/* 가로 막대. segs = [{v, color, name}] — 1개면 단일, 2개 이상이면 누적 */
+function bars(items, {max, labelW, fmt} = {}){
+  const M = max ?? Math.max(...items.map(it => it.segs.reduce((a,s)=>a+s.v,0)));
+  const box = document.createElement('div'); box.className='bars';
+  if (labelW) box.style.setProperty('--lw', labelW+'px');
+  for (const it of items){
+    const sum = it.segs.reduce((a,s)=>a+s.v,0);
+    const row = document.createElement('div'); row.className='bar';
+    const fl = it.segs.filter(s=>s.v>0).map(s =>
+      `<i class="fl" style="width:${(s.v/M*100).toFixed(2)}%;background:${s.color}"></i>`).join('');
+    row.innerHTML = `<span class="nm">${esc(it.name)}</span>`
+      + `<span class="tr">${fl}</span>`
+      + `<span class="v">${fmt ? fmt(it) : nf(sum)}</span>`;
+    hover(row, it.tip ?? `<b>${esc(it.name)}</b><br>${nf(sum)}회`);
+    box.appendChild(row);
+  }
+  return box;
+}
+function fig(title, cap, node, extra){
+  const f = document.createElement('figure');
+  f.innerHTML = `<figcaption>${title}</figcaption><p class="cap">${cap}</p>`;
+  if (extra) f.insertAdjacentHTML('beforeend', extra);
+  f.appendChild(node);
+  return f;
+}
+function legend(pairs){
+  return `<div class="legend">` + pairs.map(([c,t])=>
+    `<span><i class="sw" style="background:${c}"></i>${esc(t)}</span>`).join('') + `</div>`;
+}
+const C = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+
+/* ───────── 머리말 ───────── */
+const M = D.meta;
+$('meta').innerHTML = [
+  ['수집일', M.fetched], ['키워드', nf(M.n)+'개'],
+  ['지역', `시도 ${M.regions_sido} · 시군구 ${M.regions_sgg}`],
+  ['용어', `진료과 ${M.terms['진료과']} · 증상 ${M.terms['증상']} · 병명 ${M.terms['병명']}`],
+].map(([k,v])=>`<span><b>${k}</b> ${esc(v)}</span>`).join('');
+
+const sgg = D.sido_vs_sgg;
+const totSido = sgg.reduce((a,x)=>a+x.sido_kw,0);
+const totSgg  = sgg.reduce((a,x)=>a+x.sgg_kw,0);
+const dept1 = D.depts[0];
+$('hero').innerHTML = [
+  [nf(M.n), '측정한 키워드'],
+  [nf(M.total), '월간 검색수 합계 (회)'],
+  [f1(totSgg/M.total*100)+'%', '시군구 이름이 차지하는 비중'],
+  [f1(D.axis[0].share)+'%', '「지역+진료과」 비중'],
+].map(([n,l])=>`<div><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+$('heronote').textContent =
+  `검색광고 키워드도구가 돌려준 PC·모바일 월간 검색수를 그대로 합산했다. `
+  + `상대지수가 아니라 실제 횟수다.`;
+
+/* ───────── 1. 핵심 발견 ───────── */
+const bySido = Object.fromEntries(sgg.map(x=>[x.sido,x]));
+const GG = bySido['경기'], SE = bySido['서울'];
+const topCity = D.cities[0];
+const sidoOnlyTop = [...sgg].sort((a,b)=>b.sido_kw-a.sido_kw)[0];
+$('s-finding').innerHTML = `
+  <h2>한 줄로 줄이면</h2>
+  <p class="lede">지역명 검색량은 인구를 따라가지 않는다. <b>그 지명이 생활권 이름으로
+     쓰이는 정도</b>를 따라간다.</p>
+  <div class="key">
+    <span class="t">측정된 것</span>
+    <p>「경기」를 붙인 키워드 111개를 전부 합쳐도 월 <b>${nf(GG.sido_kw)}회</b>다.
+       그런데 그 안의 시군 이름을 합치면 <b>${nf(GG.sgg_kw)}회</b> —
+       <b>${f1(GG.sgg_kw/Math.max(GG.sido_kw,1))}배</b>다.</p>
+    <p>「서울」도 마찬가지다. 시도 이름으로 ${nf(SE.sido_kw)}회,
+       자치구 이름으로 ${nf(SE.sgg_kw)}회.
+       서울 사람은 「서울피부과」가 아니라 강남·목동·노원으로 검색한다.</p>
+    <p>전국을 합치면 <b>시군구 이름이 ${f1(totSgg/M.total*100)}%</b>,
+       시도 이름은 ${f1(totSido/M.total*100)}%다.</p>
+  </div>
+  <p>그래서 시도 단위 분석은 수요를 보는 게 아니라 <b>지명 사용 습관을 보는 것</b>에 가깝다.
+     이 보고서가 시군구까지 내려간 이유다.</p>
+  <p class="note">단, 시도 이름이 쓸모없다는 뜻은 아니다. ${esc(josa(sidoOnlyTop.sido,'은','는'))}
+     시도 이름만으로 ${nf(sidoOnlyTop.sido_kw)}회가 나온다 —
+     도시 전체가 하나의 생활권인 곳에서는 시 이름이 곧 검색어다.</p>`;
+
+/* ───────── 2. 무엇을 어떻게 쟀나 ───────── */
+$('s-method').innerHTML = `
+  <h2>무엇을 어떻게 쟀나</h2>
+  <p class="lede">지역 × 용어의 모든 조합을 만들어 네이버 검색광고 키워드도구에 그대로 물었다.</p>
+  <div class="grid2">
+    <div class="card"><h4>지역 축 ${M.regions_sido + M.regions_sgg}곳</h4>
+      <p>시도 ${M.regions_sido}곳 + 전국 시군구 ${M.regions_sgg}곳.
+         「중구」「남구」처럼 여러 시도에 중복되는 이름은 상위 지명을 붙여
+         구분했다(부산중구·대구중구). 「수원」처럼 유일한 이름은 그대로 뒀다.</p></div>
+    <div class="card"><h4>용어 축 ${M.terms['진료과']+M.terms['증상']+M.terms['병명']}개</h4>
+      <p>진료과 ${M.terms['진료과']}개(심평원 표시과목) ·
+         증상 ${M.terms['증상']}개 · 병명/시술 ${M.terms['병명']}개.</p></div>
+    <div class="card"><h4>왜 데이터랩이 아닌가</h4>
+      <p>데이터랩 검색어트렌드는 <b>상대지수</b>만 준다. 요청 안의 최대값이 100이라
+         키워드 간 절대 비교가 안 된다. 검색광고 키워드도구는 <b>월간 실제 검색수</b>를
+         준다.</p></div>
+    <div class="card"><h4>측정값 그대로</h4>
+      <p>PC·모바일 검색수를 합산했을 뿐 보정·추정·가중치를 넣지 않았다.
+         검색수가 10 미만인 것은 API가 <code>&lt; 10</code>으로만 알려주므로 5로 셌다.</p></div>
+  </div>`;
+
+/* ───────── 3. 축별 ───────── */
+const AX = D.axis;
+const axFig = bars(AX.map((a,i)=>({
+  name:a.name, segs:[{v:a.sum,color:C[i]}],
+  tip:`<b>지역+${esc(a.name)}</b><br>${nf(a.sum)}회 · 전체의 ${f1(a.share)}%<br>`
+     +`키워드 ${nf(a.n)}개 · 월 1,000회 이상 ${nf(a.ge1000)}개`,
+  })), {labelW:62, fmt:it=>`${nf(it.segs[0].v)} <small>${f1(AX.find(a=>a.name===it.name).share)}%</small>`});
+const axRows = AX.map(a=>`<tr><td>지역+${a.name}</td><td>${nf(a.n)}</td><td><b>${nf(a.sum)}</b></td>
+  <td>${f1(a.share)}%</td><td>${nf(a.median)}</td><td>${nf(a.ge1000)}</td></tr>`).join('');
+const sym = AX.find(a=>a.name==='증상'), dis = AX.find(a=>a.name==='병명');
+$('s-axis').innerHTML = `<h2>수요는 「진료과」에 쏠려 있다</h2>
+  <p class="lede">환자는 증상을 지역명과 묶어 검색하지 않는다.</p>`;
+$('s-axis').appendChild(fig('축별 월간 검색수',
+  `지역 ${M.regions_sido + M.regions_sgg}곳 전체를 합산. 각 축의 용어 수가 달라 총량만 비교한다.`,
+  axFig));
+$('s-axis').insertAdjacentHTML('beforeend', `
+  <div class="key warnbox">
+    <span class="t">앞선 가설을 정정한다</span>
+    <p>이 조사를 설계할 때는 「환자가 진료과명을 모르니 증상으로 검색할 것」이라고 봤다.
+       <b>틀렸다.</b> 지역+증상 ${nf(sym.n)}개 중 월 1,000회를 넘는 건
+       <b>${nf(sym.ge1000)}개</b>뿐이고, 전체의 ${f1(sym.share)}%에 그친다.</p>
+    <p>증상 검색은 분명히 존재하지만 <b>지역명과 붙지 않는다.</b>
+       「허리통증」은 검색해도 「수원허리통증」은 검색하지 않는다.</p>
+  </div>
+  <h3>그래도 지역과 붙는 것들</h3>
+  <p>병명 축(${f1(dis.share)}%)이 증상 축보다 큰 이유는 거기 섞인 <b>시술명</b> 때문이다.
+     임플란트·치아교정·라식처럼 <b>값이 크고 미리 알아보고 고르는 것</b>은 지역과 함께 검색된다.</p>
+  <div class="tags">${D.top['병명'].slice(0,10).map(x=>
+     `<span class="tag hi">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
+  <div class="tags">${D.top['증상'].slice(0,8).map(x=>
+     `<span class="tag">${esc(x.k)} ${nf(x.v)}</span>`).join('')}</div>
+  <details><summary>축별 수치 표</summary><div class="scroll"><table>
+    <thead><tr><th>축</th><th>키워드</th><th>월 검색수</th><th>비중</th><th>중앙값</th><th>1,000회+</th></tr></thead>
+    <tbody>${axRows}</tbody></table></div></details>`);
+
+/* ───────── 4. 시도 이름 vs 시군구 이름 ───────── */
+const placeFig = bars(sgg.map(x=>({
+  name:x.sido,
+  segs:[{v:x.sido_kw,color:C[2]},{v:x.sgg_kw,color:C[0]}],
+  tip:`<b>${esc(x.sido)}</b><br>시도 이름 ${nf(x.sido_kw)}회<br>`
+     +`시군구 이름 ${nf(x.sgg_kw)}회 (${f1(x.sgg_ratio)}%)<br>합계 ${nf(x.total)}회`,
+  })), {labelW:48, fmt:it=>nf(it.segs[0].v+it.segs[1].v)});
+const perFig = bars([...sgg].sort((a,b)=>b.per10k-a.per10k).map(x=>({
+  name:x.sido, segs:[{v:x.per10k,color:C[1]}],
+  tip:`<b>${esc(x.sido)}</b><br>인구 1만명당 ${nf(x.per10k)}회<br>`
+     +`총 ${nf(x.total)}회 · 인구 ${nf(x.pop)}만`,
+  })), {labelW:48, fmt:it=>nf(it.segs[0].v)});
+const noSgg = sgg.filter(x=>x.sgg_ratio<50).map(x=>x.sido);
+const hiSgg = sgg.filter(x=>x.sgg_ratio>=90).map(x=>x.sido);
+$('s-place').innerHTML = `<h2>어느 지명으로 광고를 걸어야 하나</h2>
+  <p class="lede">같은 지역이라도 시도 이름이 먹히는 곳과 시군구 이름만 먹히는 곳이 갈린다.</p>`;
+$('s-place').appendChild(fig('시도 이름 vs 그 안의 시군구 이름',
+  '한 줄이 한 시도. 파란 부분은 시도 이름을 붙인 키워드, 초록은 그 안의 시군구 이름을 붙인 키워드 합계.',
+  placeFig, legend([['var(--c3)','시도 이름 (예: 경기피부과)'],['var(--c1)','시군구 이름 (예: 수원피부과)']])));
+$('s-place').insertAdjacentHTML('beforeend', `
+  <p>시군구 비중이 <b>90% 이상</b>인 곳: ${hiSgg.length ? esc(hiSgg.join(' · ')) : '없음'}.
+     여기서는 시도 이름으로 광고를 걸 이유가 사실상 없다.</p>
+  ${noSgg.length ? `<p>반대로 시도 이름이 절반 넘게 차지하는 곳: <b>${esc(noSgg.join(' · '))}</b>.
+     도시 전체가 하나의 생활권이라 시 이름이 곧 검색어다.</p>` : ''}
+  <div class="key"><span class="t">실무로 옮기면</span>
+    <p>지역 키워드 예산을 시도 단위로 잡으면 ${esc(noSgg.join('·')||'일부 광역시')} 밖에서는
+       거의 빈 키워드에 돈을 쓰게 된다. <b>시군구·상권 단위로 쪼갠 다음</b>
+       그 지역의 실제 검색수를 보고 배분해야 한다.</p></div>`);
+$('s-place').appendChild(fig('인구 1만명당 월 검색수',
+  '검색수를 인구로 나눈 값. 시도 이름과 시군구 이름을 모두 합쳐 계산했다.',
+  perFig));
+const pv = sgg.map(x=>x.per10k), sv = sgg.map(x=>x.sido_per10k).filter(v=>v>0);
+const spreadAll = Math.max(...pv)/Math.min(...pv);
+const spreadSido = Math.max(...sv)/Math.min(...sv);
+$('s-place').insertAdjacentHTML('beforeend', `
+  <div class="key"><span class="t">이것이 이 조사의 결론이다</span>
+    <p>시도 이름만 셌을 때 인구 1만명당 검색수는 지역 간
+       <b>${nf(spreadSido)}배</b>까지 벌어졌다. 경기도는 1만명당 ${f1(bySido['경기'].sido_per10k)}회였다.</p>
+    <p>시군구 이름까지 세자 그 격차가 <b>${f1(spreadAll)}배</b>로 줄었다.
+       전국 어디나 인구당 병원 검색량은 비슷하다는 뜻이다.</p>
+    <p><b>그 ${nf(spreadSido)}배는 수요 차이가 아니라 측정 단위를 잘못 잡아서 생긴 착시였다.</b>
+       지역 수요를 시도 단위로 재면 도 지역을 통째로 놓친다.</p></div>`);
+
+/* ───────── 5. 도시 순위 ───────── */
+const CT = D.cities.slice(0,30);
+const cityFig = bars(CT.map(x=>({
+  name:x.name, segs:[{v:x.sum,color:C[0]}],
+  tip:`<b>${esc(x.name)}</b>${x.parent?` · ${esc(x.parent)}`:''}<br>${nf(x.sum)}회`,
+  })), {labelW:84});
+$('s-city').innerHTML = `<h2>실제로 큰 지역</h2>
+  <p class="lede">시군구 이름 ${nf(D.cities.length)}곳을 검색수로 줄 세웠다. 111개 용어 합산.</p>`;
+const gangnam = D.cities.find(c=>c.name==='강남');
+const aboveGN = gangnam ? D.cities.filter(c=>c.sum>gangnam.sum) : [];
+$('s-city').insertAdjacentHTML('beforeend', aboveGN.length ? `
+  <div class="key"><span class="t">강남보다 큰 지역이 있다</span>
+    <p>「강남」은 ${nf(gangnam.sum)}회로 전국 ${nf(aboveGN.length+1)}위다.
+       그 위에 ${esc(aboveGN.map(c=>c.name).join(' · '))}이 있다.</p>
+    <p>마케팅 경쟁은 강남에 쏠려 있지만 <b>검색 수요의 크기만 보면 그렇지 않다.</b>
+       경쟁 밀도와 수요 크기는 다른 이야기다.</p></div>` : '');
+$('s-city').appendChild(fig('시군구 TOP 30',
+  '한 지역의 진료과·증상·병명 111개 키워드를 모두 더한 값.', cityFig));
+$('s-city').insertAdjacentHTML('beforeend', `
+  <details><summary>전체 ${nf(D.cities.length)}곳 표로 보기</summary><div class="scroll"><table>
+    <thead><tr><th>순위</th><th>지역</th><th>소속</th><th>월 검색수</th></tr></thead><tbody>
+    ${D.cities.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td>
+      <td>${esc(x.parent||'—')}</td><td><b>${nf(x.sum)}</b></td></tr>`).join('')}
+    </tbody></table></div></details>`);
+
+/* ───────── 6. 진료과 ───────── */
+const DP = D.depts.slice(0,20);
+const depFig = bars(DP.map(x=>({
+  name:x.name, segs:[{v:x.sum,color:C[0]}],
+  tip:`<b>${esc(x.name)}</b><br>${nf(x.sum)}회 · 진료과 축의 ${f1(x.share)}%<br>`
+     +`최대 키워드 ${esc(x.top[0].k)} ${nf(x.top[0].v)}회`,
+  })), {labelW:98, fmt:it=>`${nf(it.segs[0].v)} <small>${f1(D.depts.find(d=>d.name===it.name).share)}%</small>`});
+$('s-dept').innerHTML = `<h2>진료과별 수요</h2>
+  <p class="lede">지역명을 붙인 진료과 키워드를 전국에서 합산했다.</p>`;
+$('s-dept').appendChild(fig('진료과 TOP 20',
+  `${M.terms['진료과']}개 표시과목 중 상위 20개. 지역 ${M.regions_sido+M.regions_sgg}곳 합산.`, depFig));
+$('s-dept').insertAdjacentHTML('beforeend', `
+  <div class="scroll"><table>
+    <thead><tr><th>진료과</th><th>월 검색수</th><th>비중</th><th>대표 키워드 1~3위</th></tr></thead><tbody>
+    ${D.depts.slice(0,12).map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${nf(d.sum)}</td>
+      <td>${f1(d.share)}%</td><td style="text-align:left">${
+      d.top.map(t=>`${esc(t.k)} <span style="color:var(--ink-3)">${nf(t.v)}</span>`).join(' · ')}</td></tr>`).join('')}
+    </tbody></table></div>`);
+
+/* ───────── 7. 롱테일·경쟁도·기기 ───────── */
+const LT = D.longtail, CP = D.comp;
+const m50 = LT.marks['50'], m80 = LT.marks['80'];
+const compOrder = ['높음','중간','낮음'];
+const compFig = bars(compOrder.filter(k=>CP.dist[k]).map((k,i)=>({
+  name:k, segs:[{v:CP.dist[k],color:C[i]}],
+  tip:`<b>경쟁 ${esc(k)}</b><br>${nf(CP.dist[k])}개 (${f1(CP.dist[k]/CP.base*100)}%)`,
+  })), {labelW:48, fmt:it=>`${nf(it.segs[0].v)}개 <small>${f1(it.segs[0].v/CP.base*100)}%</small>`});
+const DV = D.device;
+$('s-tail').innerHTML = `<h2>수요가 어디에 몰려 있나</h2>
+  <p class="lede">키워드 수가 많다고 기회가 고르게 퍼져 있는 건 아니다.</p>
+  <div class="key"><span class="t">집중도</span>
+    <p>전체 검색량의 <b>절반</b>이 상위 <b>${nf(m50.n)}개</b> 키워드
+       (전체의 ${f1(m50.share_of_kw)}%)에 들어 있다.
+       80%를 채우는 데는 ${nf(m80.n)}개(${f1(m80.share_of_kw)}%)면 된다.</p>
+    <p>반대쪽 끝에는 월 10회 이하가 <b>${nf(LT.zero_like)}개</b> —
+       전체 ${nf(M.n)}개 중 ${f1(LT.zero_like/M.n*100)}%다.
+       키워드를 늘리는 것보다 <b>어느 것이 살아 있는지 가려내는 것</b>이 일이다.</p></div>`;
+$('s-tail').appendChild(fig('경쟁도 분포',
+  `월 100회 이상 키워드 ${nf(CP.base)}개 기준. 검색광고가 매긴 경쟁정도(compIdx).`, compFig));
+$('s-tail').insertAdjacentHTML('beforeend', `
+  <h3>PC 비중이 튀는 키워드</h3>
+  <p>전체 PC 비중은 <b>${f1(DV.pc_share_all)}%</b>이고, 월 1,000회 이상 키워드의
+     모바일 배수 중앙값은 <b>${f1(DV.median_mobile_x)}배</b>다.
+     그런데 아래 키워드들은 PC가 절반을 넘는다.</p>
+  <div class="tags">${DV.pc_heavy.map(x=>
+    `<span class="tag wa">${esc(x.k)} PC ${f1(x.pc/x.v*100)}%</span>`).join('')}</div>
+  <div class="key warnbox"><span class="t">해석에 주의</span>
+    <p>경쟁이 심한 상업 키워드에 몰려 있다. 순위확인 프로그램 등
+       <b>환자가 아닌 트래픽</b>이 섞였을 가능성이 있다. 원인을 단정할 수는 없으므로,
+       이 키워드들의 검색수는 액면 그대로 환자 수요로 읽지 않는 편이 안전하다.</p></div>`);
+
+/* ───────── 8. AI 검색 ───────── */
+$('s-ai').innerHTML = `<h2>AI 검색이 이 수치를 어떻게 바꾸나</h2>
+  <p class="lede">여기 쌓인 건 「사람이 검색창에 친 말」이다. AI 답변은 그 앞단을 가져간다.</p>
+  <div class="grid2">
+    <div class="card"><h4>지역+진료과는 덜 흔들린다</h4>
+      <p>「수원치과」는 <b>가려는 곳을 찾는 검색</b>이다. 답을 읽고 끝나는 게 아니라
+         목록·지도·예약으로 이어진다. AI가 요약해도 결국 업체를 골라야 한다.</p></div>
+    <div class="card"><h4>증상·병명은 먼저 먹힌다</h4>
+      <p>「허리통증 원인」처럼 <b>설명을 구하는 검색</b>은 AI 답변으로 끝난다.
+         이번 조사에서 지역+증상이 ${f1(sym.share)}%에 그친 것은
+         AI 이전부터 이미 지역과 분리돼 있었다는 뜻이기도 하다.</p></div>
+    <div class="card"><h4>그래서 할 일</h4>
+      <p>증상·질환 콘텐츠는 <b>검색 유입이 아니라 인용되기 위해</b> 쓴다.
+         출처가 분명한 문장, 질문-답변 구조, 저자·의료기관 명시.
+         유입은 지역+진료과에서 받는다.</p></div>
+    <div class="card"><h4>측정은 계속 필요하다</h4>
+      <p>AI 답변의 점유는 검색광고 API로 안 잡힌다. 이 전수조사는
+         <b>재실행 가능한 기준선</b>이다. 같은 수집을 반복해 추이를 보면
+         어떤 축이 먼저 줄어드는지 알 수 있다.</p></div>
+  </div>
+  <p class="note">위 네 가지는 측정값이 아니라 측정값에서 끌어낸 해석이다.
+     AI 답변의 실제 점유율은 이 데이터로 알 수 없다.</p>`;
+
+/* ───────── 9. 한계 ───────── */
+$('s-limit').innerHTML = `<h2>이 수치의 한계</h2>
+  <ul style="max-width:66ch;color:var(--ink-2);padding-left:20px">
+    <li><b>한 달치 스냅샷이다.</b> ${esc(M.fetched)} 기준 직전 30일. 계절성·추세는 담기지 않았다.
+        추세는 같은 수집을 반복해야 보인다.</li>
+    <li><b>지명이 상호와 겹친다.</b> 「세종」「광주」처럼 병원 이름·다른 지명으로도 쓰이는 말은
+        지역 수요가 아닌 검색이 섞인다.</li>
+    <li><b>PC 비중 이상치</b>는 위에 적은 대로 비환자 트래픽일 수 있다.</li>
+    <li><b>세종은 하위 시군구가 없다.</b> 단층제 특별자치시라 비교 대상이 되는
+        시군구 이름 자체가 없다. 시군구 비중 0%는 측정값이 아니라 행정구조 때문이다.</li>
+    <li><b>읍면동은 넣지 않았다.</b> 「정자동」「수지」 같은 생활권 지명은 이 조사 밖이다.
+        시군구보다 더 큰 키워드가 거기 있을 수 있다.</li>
+    <li><b>검색수 10 미만은 5로 셌다.</b> API가 <code>&lt; 10</code>까지만 알려준다.
+        꼬리 쪽 합계는 그만큼 거칠다.</li>
+    <li><b>인구는 비교 분모로만 썼다.</b> 1만명당 수치는 수요 밀도가 아니라
+        지명 사용 습관의 세기로 읽어야 한다.</li>
+  </ul>`;
+</script>
+</body>
+</html>
