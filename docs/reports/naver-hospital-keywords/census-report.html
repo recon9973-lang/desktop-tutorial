@@ -68,6 +68,7 @@ h1{font-size:clamp(28px,5.4vw,44px);margin:0 0 16px;font-weight:700}
 .hero .n{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.15;
   font-family:"Noto Serif KR",serif;color:var(--ink)}
 .hero .l{font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.45}
+.hero .l .cmp{display:block;font-size:11.5px;color:var(--ink-3);opacity:.72;margin-top:2px}
 
 section{padding:44px 0;border-bottom:1px solid var(--rule)}
 section:last-of-type{border-bottom:0}
@@ -4101,12 +4102,18 @@ const dept1 = D.depts[0];
 $('hero').innerHTML = [
   [nf(M.n), '측정한 키워드'],
   [nf(M.total), '월간 검색수 합계 (회)'],
-  [f1(totSgg/M.total*100)+'%', '시군구 이름이 차지하는 비중'],
-  [f1(D.axis[0].share)+'%', '「지역+진료과」 비중'],
+  [f1(totSgg/M.total*100)+'%',
+     `시군구명으로 검색 <span class="cmp">\u2194 시도명 ${f1(totSido/M.total*100)}%</span>`],
+  [f1(D.axis[0].share)+'%',
+     `지명 뒤에 진료과 <span class="cmp">\u2194 병명\u00b7증상 ${f1(D.axis[1].share+D.axis[2].share)}%</span>`],
 ].map(([n,l])=>`<div><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
-$('heronote').textContent =
+$('heronote').innerHTML =
   `검색광고 키워드도구가 돌려준 PC·모바일 월간 검색수를 그대로 합산했다. `
-  + `상대지수가 아니라 실제 횟수다.`;
+  + `상대지수가 아니라 실제 횟수다. `
+  + `<b>뒤의 두 비중은 기준이 다르다</b> — 하나는 <b>어떤 지명으로</b> 검색하는지를, `
+  + `다른 하나는 <b>그 지명 뒤에 무엇을</b> 붙이는지를 쪼갠 값이다. `
+  + `같은 키워드가 양쪽에 모두 들어가므로 <b>둘을 더하면 안 된다.</b> `
+  + `각 축은 그 안에서 100%가 된다.`;
 
 /* ───────── 1. 핵심 발견 ───────── */
 const bySido = Object.fromEntries(sgg.map(x=>[x.sido,x]));
